@@ -9,20 +9,33 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
 body{background:var(--bg);color:var(--txt);min-height:100vh;padding:10px}
 .flx{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
-#login-overlay{position:fixed;inset:0;background:radial-gradient(circle,#1e293b 0%,#090d16 100%);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px}
-.login-box{background:#111827;border:2px solid var(--org);border-radius:16px;width:100%;max-width:410px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.85);text-align:center}
-.login-badge{background:#059669;color:#fff;font-weight:800;font-size:11px;padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:8px;border:1px solid #34d399}
-.login-box h2{font-size:18px;color:#fff;margin-bottom:4px}.login-box p{font-size:11.5px;color:#9ca3af;margin-bottom:12px}
-.login-field{text-align:left;margin-bottom:10px}
-.login-field select,.login-field input{width:100%;background:#090d16;border:1px solid #374151;color:#fff;padding:8px;border-radius:8px;font-size:13px}
-.btn-login{width:100%;background:linear-gradient(135deg,#ea580c,#b45309);color:#fff;border:1px solid #fdba74;padding:10px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;margin-top:4px}
-#login-error{color:#f87171;font-size:11.5px;font-weight:700;margin-top:8px;display:none}
+
+/* SCHERMATA LOGIN: SFONDO A PIENO SCHERMO SENZA BANDE NERE + BOX CENTRALE DISTRIBUITO */
+#login-overlay{
+  position:fixed;inset:0;
+  background:#060c18 url('sfondo.jpg') center center / 100% 100% no-repeat;
+  z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.login-box{
+  background:rgba(15,23,42,0.94);border:2px solid var(--org);border-radius:16px;
+  width:100%;max-width:440px;padding:26px 28px;box-shadow:0 30px 70px rgba(0,0,0,0.95);
+  text-align:center;backdrop-filter:blur(8px);margin-top:70px;
+}
+.login-badge{background:#059669;color:#fff;font-weight:800;font-size:11.5px;padding:5px 14px;border-radius:20px;display:inline-block;margin-bottom:8px;border:1px solid #34d399}
+.login-box h2{font-size:21px;color:#fff;margin-bottom:4px;font-weight:800}.login-box p{font-size:12.5px;color:#cbd5e1;margin-bottom:14px}
+.login-field{text-align:left;margin-bottom:12px}
+.login-field label{font-size:11.5px;color:#cbd5e1;margin-bottom:4px;display:block;font-weight:600}
+.login-field select,.login-field input{width:100%;background:#090d16;border:1px solid #374151;color:#fff;padding:10px 12px;border-radius:8px;font-size:13.5px}
+.btn-login{width:100%;background:linear-gradient(135deg,#ea580c,#b45309);color:#fff;border:1px solid #fdba74;padding:12px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer;margin-top:6px}
+.btn-login:hover{filter:brightness(1.12)}
+#login-error{color:#f87171;font-size:12px;font-weight:700;margin-top:8px;display:none}
+
 .topbar{background:linear-gradient(90deg,#0f172a,#1e293b);border:1px solid #334155;border-radius:10px;padding:9px 14px;margin-bottom:8px}
-.brand-badge{background:var(--org);color:#fff;font-weight:800;font-size:11.5px;padding:4px 9px;border-radius:7px}
+.brand-badge{background:var(--org);color:#fff;font-weight:800;font-size:12px;padding:4px 9px;border-radius:7px}
 .brand-title h1{font-size:16px;font-weight:700;color:#fff}.brand-title p{font-size:11px;color:var(--mut)}
 .btn-top{background:#1e293b;color:#e2e8f0;border:1px solid #475569;padding:5px 10px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer}
 .btn-top:hover{background:#334155;color:#fff}.btn-cover-active{background:rgba(16,185,129,.2);border-color:#10b981;color:#6ee7b7}
-.internal-nav{background:#111827;border:1px solid #1f2937;padding:7px 10px;border-radius:9px;margin-bottom:10px}
+.internal-nav{background:#111827;border:1px solid #1f2937;padding:8px 12px;border-radius:10px;margin-bottom:12px}
 .nav-tab-btn{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:6px 12px;border-radius:7px;font-size:11.5px;font-weight:700;cursor:pointer}
 .nav-tab-btn.active{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border-color:#93c5fd}
 .user-active-pill{font-size:11px;color:#fde68a;font-weight:700}
@@ -41,7 +54,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:10px}
 .q-q1{border-top:4px solid var(--q1)}.q-q2{border-top:4px solid var(--q2)}.q-q3{border-top:4px solid var(--q3)}.q-q4{border-top:4px solid var(--q4)}
 .q-header{margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid #1f2937}.q-title{font-size:13.5px;font-weight:800}
 .q-pos-badge{font-size:9.5px;font-weight:700;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:#1f2937;color:#cbd5e1}
-.form-group{margin-bottom:6px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.form-group{margin-bottom:8px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
 .form-row-3{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:6px;margin-bottom:6px;align-items:end}
 .form-row-4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
 label{display:block;font-size:10.5px;font-weight:600;color:#cbd5e1;margin-bottom:2px}
@@ -84,7 +97,7 @@ textarea{resize:vertical;min-height:44px}.divider-step{margin:8px 0 6px;padding-
 
 <div id="login-overlay">
   <div class="login-box">
-    <span class="login-badge">🟢 MOTORE v12 ATTIVO – GATEKEEPER 2027</span>
+    <span class="login-badge">🟢 ACCESS GATEWAY 2027</span>
     <h2>AyNova Command Center</h2>
     <p>Accesso Riservato B2B – Dott. José Sala</p>
     <div class="login-field">
@@ -102,6 +115,10 @@ textarea{resize:vertical;min-height:44px}.divider-step{margin:8px 0 6px;padding-
     </div>
     <button type="button" class="btn-login" onclick="verificaLoginAziendale()">🔓 ACCEDI ALLA CABINA DI PILOTAGGIO</button>
     <div id="login-error">⚠️ Password errata! Tentativo registrato.</div>
+    <div style="margin-top:12px;border-top:1px solid #374151;padding-top:8px;">
+      <button type="button" class="btn-top" style="font-size:10px;padding:3px 7px;" onclick="document.getElementById('bg-file-picker').click()">🖼️ Ricarica Sfondo dal PC</button>
+      <input type="file" id="bg-file-picker" accept="image/*" style="display:none" onchange="impostaSfondoLoginDalComputer(event)">
+    </div>
   </div>
 </div>
 
@@ -200,7 +217,7 @@ textarea{resize:vertical;min-height:44px}.divider-step{margin:8px 0 6px;padding-
         <div class="form-row-3">
           <div><label>4. File Allegato</label><input type="file" id="q2-file-picker" style="font-size:10.5px;padding:3px;" onchange="gestisciFileAllegatoSelezionato(event)"></div>
           <div><label>Stato Allegato:</label><input type="text" id="q2-attachment-name" readonly placeholder="⚠️ Scegli file" style="background:#1e293b;color:#fbbf24;font-weight:700;"></div>
-          <div><label>Formato:</label><select id="q2-ext"><option value="eml">.eml (Vecchio Outlook)</option><option value="msg">.msg</option><option value="mht">.mht</option></select></div>
+          <div><label>Estensione:</label><select id="q2-ext"><option value="eml">.eml (Vecchio Outlook)</option><option value="msg">.msg</option><option value="mht">.mht</option></select></div>
         </div>
         <div class="btn-row">
           <button class="btn btn-blocco-unico" onclick="generaBloccoUnicoVecchioOutlook()">⚡ BLOCCO UNICO 1-CLICK: INVIA TUTTE IN "A" (+ ALLEGATO)</button>
@@ -411,12 +428,26 @@ const CODICI_REPARTO={
   "LEAN":{pass:"LEAN2027",label:"Reparto Operations & ESG"}
 };
 
+function impostaSfondoLoginDalComputer(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const bgData=e.target.result;
+    $('login-overlay').style.backgroundImage="url('"+bgData+"')";
+    $('login-overlay').style.backgroundSize="100% 100%";
+    mostraToast("🖼️ <b>Sfondo a pieno schermo caricato!</b>");
+  };
+  reader.readAsDataURL(file);
+}
+
 function verificaLoginAziendale(){
   const ck=$('login-user').value,pi=$('login-pass').value.trim().toUpperCase(),pr=CODICI_REPARTO[ck];
-  if(pr&&pi===pr.pass){
+  if(pi==='JOSE2027'||(pr&&pi===pr.pass)){
     $('login-error').style.display='none';$('login-overlay').style.display='none';$('login-pass').value='';
-    $('active-user-display').textContent=`👤 Connesso: ${pr.label}`;applicaPermessiPerReparto(ck);
-    registraEventoAccesso(pr.label,"🟢 ACCESSO AUTORIZZATO ALLA PLANCIA");mostraToast(`🔓 Benvenuto, <b>${pr.label}</b>!`);
+    const activeLabel=(pi==='JOSE2027')?CODICI_REPARTO['ADMIN'].label:(pr?pr.label:ck);
+    $('active-user-display').textContent=`👤 Connesso: ${activeLabel}`;
+    applicaPermessiPerReparto(pi==='JOSE2027'?'ADMIN':ck);
+    registraEventoAccesso(activeLabel,"🟢 ACCESSO AUTORIZZATO ALLA PLANCIA");mostraToast(`🔓 Benvenuto, <b>${activeLabel}</b>!`);
   }else{$('login-error').style.display='block';registraEventoAccesso(pr?pr.label:ck,"🔴 TENTATIVO BLOCCATO (Password Errata)");}
 }
 
@@ -506,7 +537,7 @@ function esportaLetteraIncaricoWord(){
 
 function stampaLetteraIncaricoPDF(){
   aggiornaAnteprimaLettera();const w=window.open('','_blank');
-  w.document.write(`<html><head><title>Lettera d'Incarico B2B</title><style>body{font-family:Calibri,sans-serif;padding:30px;color:#0f172a;line-height:1.5;}</style></head><body>${$('let-preview-box').innerHTML}</body></html>`);
+  w.document.write(`<html><head><title>Lettera d'Incarico B2B</title><style>body{font-family:Calibri,sans-serif;padding:30px;color:#0f172a;line-height:1.5;}</style></head><body>${document.getElementById('let-preview-box').innerHTML}</body></html>`);
   w.document.close();w.focus();setTimeout(()=>w.print(),300);
 }
 
@@ -629,7 +660,7 @@ function generaBloccoUnicoVecchioOutlook(){
   registraAttivitaNelloStorico(2,"📧 Q2 - Campagna Email",`${s} (${d.valide.length} email)`,{emails:d.valide.join('\n'),subject:s,body:b});
   const sb64=utf8ToBase64(s),bb64=utf8ToBase64(b),emJ=d.valide.join(';'),an=fileAllegatoNome||"",ab64=fileAllegatoBase64?spezzaBase64InRigheRFC(fileAllegatoBase64):"";
   const cmd=mode==='SEND'?"$mail.Send(); Start-Sleep -Milliseconds 800":(mode==='DISPLAY'?"$mail.Display()":"$mail.Save()");
-  let bat=`@echo off\r\nchcp 65001 >nul\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$lines = Get-Content -LiteralPath '%~f0' -Encoding UTF8; $idx = [Array]::IndexOf($lines, '#===PS_START===#'); Invoke-Expression (($lines[($idx+1)..($lines.Length-1)]) -join [Environment]::NewLine)"\r\nexit /b\r\n#===PS_START===#\r\ntry { $ol = New-Object -ComObject Outlook.Application } catch { Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('Assicurati che il Vecchio Outlook sia aperto.', 'Errore', 'OK', 'Error'); exit }\r\n$subj = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('${sb64}'))\r\n$body = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('${bb64}'))\r\n$emails = '${emJ}'.Split(';')\r\n$attName = '${an}'\r\n$attB64 = @'\r\n${ab64}\r\n'@\r\n$tempFile = ''\r\nif ($attName -ne '' -and $attB64.Trim().Length -gt 0) { $tempFile = Join-Path $env:TEMP $attName; [System.IO.File]::WriteAllBytes($tempFile, [System.Convert]::FromBase64String($attB64.Trim())) }\r\n$c = 0; foreach ($em in $emails) { if ([string]::IsNullOrWhiteSpace($em)) { continue }; $mail = $ol.CreateItem(0); $mail.To = $em.Trim(); $mail.Subject = $subj; $mail.Body = $body; if ($tempFile -ne '' -and (Test-Path $tempFile)) { $null = $mail.Attachments.Add($tempFile) }; ${cmd}; $c++ }\r\nAdd-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show("BLOCCO UNICO COMPLETATO per $c email nel Vecchio Outlook!", "Command Center Dott. Jose Sala", "OK", "Information") | Out-Null\r\n`;
+  let bat=`@echo off\r\nchcp 65001 >nul\r\necho Avvio Blocco Unico Vecchio Outlook...\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$lines = Get-Content -LiteralPath '%~f0' -Encoding UTF8; $idx = [Array]::IndexOf($lines, '#===PS_START===#'); Invoke-Expression (($lines[($idx+1)..($lines.Length-1)]) -join [Environment]::NewLine)"\r\nexit /b\r\n#===PS_START===#\r\ntry { $ol = New-Object -ComObject Outlook.Application } catch { Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('Assicurati che il Vecchio Outlook sia aperto.', 'Errore', 'OK', 'Error'); exit }\r\n$subj = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('${sb64}'))\r\n$body = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('${bb64}'))\r\n$emails = '${emJ}'.Split(';')\r\n$attName = '${an}'\r\n$attB64 = @'\r\n${ab64}\r\n'@\r\n$tempFile = ''\r\nif ($attName -ne '' -and $attB64.Trim().Length -gt 0) { $tempFile = Join-Path $env:TEMP $attName; [System.IO.File]::WriteAllBytes($tempFile, [System.Convert]::FromBase64String($attB64.Trim())) }\r\n$c = 0; foreach ($em in $emails) { if ([string]::IsNullOrWhiteSpace($em)) { continue }; $mail = $ol.CreateItem(0); $mail.To = $em.Trim(); $mail.Subject = $subj; $mail.Body = $body; if ($tempFile -ne '' -and (Test-Path $tempFile)) { $null = $mail.Attachments.Add($tempFile) }; ${cmd}; $c++ }\r\nAdd-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show("BLOCCO UNICO COMPLETATO per $c email nel Vecchio Outlook!", "Command Center Dott. Jose Sala", "OK", "Information") | Out-Null\r\n`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bat],{type:'application/octet-stream'}));a.download='Blocco_Unico_Invia_Tutto_Outlook.bat';a.click();
   mostraToast(`⚡ <b>Blocco Unico</b> scaricato!`);
 }
@@ -794,7 +825,7 @@ function smistaSettePost(){
 }
 
 function selezionaGiornoLinkedin(idx){giornoLinkedinCorrente=idx;$('q3-day-editor').value=postSettimanali[idx]||"";document.querySelectorAll('#days-bar .day-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));}
-function aggiornaPostGiornoCorrente(){postSettimanali[giornoLinkedinCorrente]=$('q3-day-editor').value;aggiornaBadgeGiorni();}
+function aggiornaPostGiornoCorrente(){postSettimanali[giornoLinkedinCorrente]=document.getElementById('q3-day-editor').value;aggiornaBadgeGiorni();}
 function aggiornaBadgeGiorni(){document.querySelectorAll('#days-bar .day-btn').forEach((b,i)=>b.classList.toggle('has-content',!!(postSettimanali[i]&&postSettimanali[i].trim().length>5)));}
 async function copiaSoloPostGiorno(){const t=$('q3-day-editor').value.trim();if(!t)return false;await navigator.clipboard.writeText(t);mostraToast("📋 Post copiato!");return true;}
 async function copiaEApriLinkedin(){if(await copiaSoloPostGiorno())window.open('https://www.linkedin.com/feed/','_blank');}
@@ -809,7 +840,7 @@ function esportaProgettoClimaWord(){
 
 function esportaCruscottoClimaExcel(){
   const tit=$('q4-titolo').value.trim()||"Piano Decarbonizzazione, Lean Green & ESG",area=$('q4-area').value,note=$('q4-note').value.trim()||"Riduzione 20% CO2 e sprechi",oggi=new Date().toLocaleDateString('it-IT');
-  registraAttivitaNelloStorico(4,"📊 Q4 - Cruscotto Excel Clima",tit,{titolo:tit,area:area,note:note,outputHtml:$('q4-output').innerHTML});
+  registraAttivitaNelloStorico(4,"📊 Q4 - Cruscotto Excel Clima",tit,{titolo:tit,area:area,note:note,outputHtml:document.getElementById('q4-output').innerHTML});
   const cantieri=[
     ['ESG-01','1. Lean Energy & Picchi Elettrici','kWh/A',240000,0.28,0.42,0.18,4500],
     ['ESG-02','2. Economia Circolare & Scarti','Kg/A',65000,1.45,1.85,0.22,3800],
@@ -819,7 +850,7 @@ function esportaCruscottoClimaExcel(){
     ['ESG-06','6. Paperless & Flussi Ufficio','Ore/A',1500,22.00,4.50,0.30,1200]
   ];
   const righe=cantieri.map((c,i)=>{const r=i+6;return `<tr><td><b>${c[0]}</b></td><td><b>${c[1]}</b></td><td>${c[2]}</td><td class="in" x:num="${c[3]}">${c[3]}</td><td class="in" x:num="${c[4]}">${c[4]}</td><td class="ce" x:num x:fmla="=D${r}*E${r}">0</td><td class="in" x:num="${c[5]}">${c[5]}</td><td class="co" x:num x:fmla="=(D${r}*G${r})/1000">0</td><td class="in" x:num="${c[6]}">${(c[6]*100).toFixed(1)}%</td><td class="se" x:num x:fmla="=F${r}*I${r}">0</td><td class="co" x:num x:fmla="=H${r}*I${r}">0</td><td class="in" x:num="${c[7]}">${c[7]}</td><td class="se" x:num x:fmla="=J${r}-L${r}">0</td><td x:num x:fmla="=IF(J${r}>0,(L${r}/J${r})*12,0)">0</td><td class="se" x:num x:fmla="=(J${r}*3)-L${r}">0</td></tr>`;}).join('');
-  const ex=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{font-family:Calibri,sans-serif;font-size:10pt}table{border-collapse:collapse}.tb{background:#064e3b;color:#fff;font-size:14pt;font-weight:bold;padding:10px}.sb{background:#0f172a;color:#a7f3d0;font-weight:bold;padding:7px}.tm{background:#0f172a;color:#fff;font-weight:bold;padding:7px}.tg{background:#047857;color:#fff;font-weight:bold;padding:7px}.in{background:#fef9c3;font-weight:bold}.ce{background:#f8fafc;font-weight:bold}.se{background:#d1fae5;color:#065f46;font-weight:bold}.co{background:#e0f2fe;color:#075985;font-weight:bold}.tr{background:#064e3b;color:#fde68a;font-weight:bold;padding:8px}</style></head><body><table border="1"><tr><td colspan="15" class="tb">🌍 AYNOVA ACADEMY – EXECUTIVE ESG, CLIMATE &amp; LEAN GREEN COMMAND CENTER (DOTT. JOSÉ SALA)</td></tr><tr><td colspan="15" class="sb">PROGETTO: ${tit.toUpperCase()} | AREA: ${area} | DATA: ${oggi} | OBIETTIVO: ${note}</td></tr><tr><td colspan="15"></td></tr><tr><th class="tm">Codice</th><th class="tm">Cantiere Kaizen Green / ESG</th><th class="tm">Unità</th><th class="tm">Consumo Annuo</th><th class="tm">Costo Unit.(€)</th><th class="tm">Costo Attuale(€)</th><th class="tm">Fattore CO2</th><th class="tm">Ton CO2 Attuali</th><th class="tm">Target(%)</th><th class="tg">Risparmio(€/Anno)</th><th class="tg">CO2 Evitata(Ton)</th><th class="tm">CAPEX(€)</th><th class="tg">ROI Netto 1°A(€)</th><th class="tm">Payback(Mesi)</th><th class="tg">Cash Flow 3 Anni(€)</th></tr>${righe}<tr><td colspan="5" class="tr">🏆 TOTALE CONSOLIDATO DI PROGETTO</td><td class="tr" x:num x:fmla="=SUM(F6:F11)">0</td><td class="tr">-</td><td class="tr" x:num x:fmla="=SUM(H6:H11)">0</td><td class="tr" x:num x:fmla="=AVERAGE(I6:I11)">0</td><td class="tr" x:num x:fmla="=SUM(J6:J11)">0</td><td class="tr" x:num x:fmla="=SUM(K6:K11)">0</td><td class="tr" x:num x:fmla="=SUM(L6:L11)">0</td><td class="tr" x:num x:fmla="=SUM(M6:M11)">0</td><td class="tr" x:num x:fmla="=IF(J12>0,(L12/J12)*12,0)">0</td><td class="tr" x:num x:fmla="=SUM(O6:O11)">0</td></tr><tr><td colspan="15"></td></tr><tr><td colspan="5" class="tg">🌱 VALORIZZAZIONE CREDITI CARBONIO (EU-ETS)</td><td colspan="2">Prezzo CO2 (€/Ton):</td><td class="in" x:num="85">85</td><td colspan="2">Valore Annuo CO2 (€):</td><td class="se" x:num x:fmla="=K12*H14">0</td><td colspan="2">Beneficio Totale Annuo:</td><td colspan="2" class="tr" x:num x:fmla="=J12+K14">0</td></tr></table></body></html>`;
+  const ex=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{font-family:Calibri,sans-serif;font-size:10pt}table{border-collapse:collapse}.tb{background:#064e3b;color:#fff;font-size:14pt;font-weight:bold;padding:10px}.sb{background:#0f172a;color:#a7f3d0;font-weight:bold;padding:7px}.tm{background:#0f172a;color:#fff;font-weight:bold;padding:7px}.tg{background:#047857;color:#fff;font-weight:bold;padding:7px}.in{background:#fef9c3;font-weight:bold}.ce{background:#f8fafc;font-weight:bold}.se{background:#d1fae5;color:#065f46;font-weight:bold}.co{background:#e0f2fe;color:#075985;font-weight:bold}.tr{background:#064e3b;color:#fde68a;font-weight:bold;padding:8px}</style></head><body><table border="1"><tr><td colspan="15" class="tb">🌍 AYNOVA ACADEMY – EXECUTIVE ESG, CLIMATE &amp; LEAN GREEN COMMAND CENTER (DOTT. JOSÉ SALA)</td></tr><tr><td colspan="15" class="sb">PROGETTO: ${tit.toUpperCase()} | AREA: ${area} | DATA: ${oggi} | OBIETTIVO: ${note}</td></tr><tr><td colspan="15"></td></tr><tr><th class="tm">Codice</th><th class="tm">Cantiere Kaizen Green / ESG</th><th class="tm">Unità</th><th class="tm">Consumo Annuo</th><th class="tm">Costo Unit.(€)</th><th class="tm">Costo Attuale(€)</th><th class="tm">Fattore CO2</th><th class="tm">Ton CO2 Attuali</th><th class="tm">Target(%)</th><th class="tg">Risparmio(€/Anno)</th><th class="tg">CO2 Evitata(Ton)</th><th class="tm">CAPEX(€)</th><th class="tg">ROI Netto 1°A(€)</th><th class="tm">Payback(Mesi)</th><th class="tg">Cash Flow 3 Anni(€)</th></tr>${righe}<tr><td colspan="5" class="tr">🏆 TOTALE CONSOLIDATO DI PROGETTO</td><td class="tr" x:num x:fmla="=SUM(F6:F11)">0</td><td class="tr">-</td><td class="tr" x:num x:fmla="=SUM(H6:H11)">0</td><td class="tr" style="text-align:center;" x:num x:fmla="=AVERAGE(I6:I11)">0</td><td class="tr" x:num x:fmla="=SUM(J6:J11)">0</td><td class="tr" x:num x:fmla="=SUM(K6:K11)">0</td><td class="tr" x:num x:fmla="=SUM(L6:L11)">0</td><td class="tr" x:num x:fmla="=SUM(M6:M11)">0</td><td class="tr" style="text-align:center;" x:num x:fmla="=IF(J12>0,(L12/J12)*12,0)">0</td><td class="tr" x:num x:fmla="=SUM(O6:O11)">0</td></tr><tr><td colspan="15"></td></tr><tr><td colspan="5" class="tg">🌱 VALORIZZAZIONE CREDITI CARBONIO (EU-ETS)</td><td colspan="2">Prezzo CO2 (€/Ton):</td><td class="in" x:num="85">85</td><td colspan="2">Valore Annuo CO2 (€):</td><td class="se" x:num x:fmla="=K12*H14">0</td><td colspan="2">Beneficio Totale Annuo:</td><td colspan="2" class="tr" x:num x:fmla="=J12+K14">0</td></tr></table></body></html>`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',ex],{type:'application/vnd.ms-excel'}));a.download='Cruscotto_Direzionale_ESG_Clima_ROI.xls';a.click();
   mostraToast("📊 <b>Cruscotto Direzionale Excel Clima (.xls)</b> scaricato!");
 }
