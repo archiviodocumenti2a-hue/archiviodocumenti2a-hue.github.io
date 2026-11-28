@@ -65,8 +65,8 @@ textarea{resize:vertical;min-height:44px}.divider-step{margin:8px 0 6px;padding-
 @media screen and (max-width:768px){
 html,body{overflow-x:hidden!important;width:100%!important;padding:8px!important;-webkit-text-size-adjust:100%!important}
 #login-overlay{width:100vw!important;height:100vh!important;height:100dvh!important;background-color:#060c18!important;background-size:contain!important;background-position:center center!important;background-repeat:no-repeat!important;padding:10px!important;display:flex!important;align-items:center!important;justify-content:center!important}
-.login-box{margin-top:0!important;width:auto!important;min-width:265px!important;max-width:330px!important;padding:0!important;border-radius:10px!important;background:rgba(15,23,42,0.88)!important;border:1.5px solid var(--org)!important;box-shadow:0 10px 30px rgba(0,0,0,0.85)!important}
-#mobile-login-trigger{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;padding:10px 14px!important;color:#fff!important;font-size:12.5px!important;font-weight:800!important;cursor:pointer!important;user-select:none!important}
+.login-box{margin-top:0!important;width:auto!important;min-width:195px!important;max-width:225px!important;padding:0!important;border-radius:9px!important;background:rgba(15,23,42,0.88)!important;border:1.5px solid var(--org)!important;box-shadow:0 8px 24px rgba(0,0,0,0.85)!important}
+#mobile-login-trigger{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;width:100%!important;padding:7px 10px!important;color:#fff!important;font-size:10.8px!important;font-weight:800!important;cursor:pointer!important;user-select:none!important;white-space:nowrap!important}
 #login-box-inner{display:none!important}.login-box.mobile-open{width:94%!important;max-width:380px!important;padding:14px 16px 18px 16px!important;background:rgba(15,23,42,0.96)!important}
 .login-box.mobile-open #mobile-login-trigger{padding:4px 6px 10px 6px!important;margin-bottom:10px!important;border-bottom:1px solid #334155!important;color:#fde68a!important}.login-box.mobile-open #login-box-inner{display:block!important}
 .login-box h2{font-size:18px!important}.login-field select,.login-field input{font-size:16px!important;min-height:42px!important}.btn-login{min-height:44px!important;font-size:13px!important}
@@ -82,7 +82,7 @@ input[type="text"],input[type="number"],input[type="password"],select,textarea,.
 <body>
 <div id="login-overlay">
 <div class="login-box" id="login-box-card">
-<div id="mobile-login-trigger" onclick="toggleMobileLoginBox()"><span id="mobile-login-label">🟢 ACCESSO DASHBOARD 2027</span><span id="mobile-login-arrow">▾</span></div>
+<div id="mobile-login-trigger" onclick="toggleMobileLoginBox()"><span id="mobile-login-label">🟢 ACCESSO DASHBOARD</span><span id="mobile-login-arrow">▾</span></div>
 <div id="login-box-inner">
 <span class="login-badge">🟢 ACCESS GATEWAY 2027</span>
 <h2>AyNova Command Center</h2>
@@ -279,7 +279,7 @@ const $=id=>document.getElementById(id);
 const HISTORY_STORAGE_KEY='JOSESALA_ARCHIVIO_STORICO_2027_V1',ACCESS_STORAGE_KEY='JOSESALA_AUDIT_ACCESSI_2027_V1',COVER_STORAGE_KEY='JOSESALA_WORD_COVER_B64_V1';
 let giornoLinkedinCorrente=0,postSettimanali=["","","","","","",""],fileAllegatoNome="",fileAllegatoMime="application/pdf",fileAllegatoBase64=null,copertinaWordBase64=null,archivioStorico=[],registroAccessi=[];
 const CODICI_REPARTO={"ADMIN":{pass:"JOSE2027",label:"Dott. José Sala (Direzione / Admin)"},"DEMO":{pass:"DEMO2027",label:"Ospite Demo Aziendale B2B"},"SALES":{pass:"SALES2027",label:"Reparto Commerciale & Marketing"},"LEAN":{pass:"LEAN2027",label:"Reparto Operations & ESG"}};
-function toggleMobileLoginBox(){const card=$('login-box-card'),open=card.classList.toggle('mobile-open');$('mobile-login-label').textContent=open?'🔼 CHIUDI E MOSTRA COPERTINA':'🟢 ACCESSO DASHBOARD 2027';$('mobile-login-arrow').textContent=open?'▴':'▾';}
+function toggleMobileLoginBox(){const card=$('login-box-card'),open=card.classList.toggle('mobile-open');$('mobile-login-label').textContent=open?'🔼 CHIUDI E MOSTRA COPERTINA':'🟢 ACCESSO DASHBOARD';$('mobile-login-arrow').textContent=open?'▴':'▾';}
 function impostaSfondoLoginDalComputer(event){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{$('login-overlay').style.backgroundImage="url('"+e.target.result+"')";mostraToast("🖼️ <b>Sfondo a pieno schermo caricato!</b>");};reader.readAsDataURL(file);}
 function verificaLoginAziendale(){
 const ck=$('login-user').value,pi=$('login-pass').value.trim().toUpperCase(),pr=CODICI_REPARTO[ck];
@@ -287,7 +287,7 @@ if(pi==='JOSE2027'||(pr&&pi===pr.pass)){$('login-error').style.display='none';$(
 else{$('login-error').style.display='block';registraEventoAccesso(pr?pr.label:ck,"🔴 TENTATIVO BLOCCATO (Password Errata)");}
 }
 function applicaPermessiPerReparto(ck){const isC=(ck==='SALES'),isO=(ck==='LEAN');$('box-q1').style.display=isC?'none':'flex';$('box-q4').style.display=isC?'none':'flex';$('box-q2').style.display=isO?'none':'flex';$('box-q3').style.display=isO?'none':'flex';$('hub-btn-q1').style.display=isC?'none':'inline-block';$('hub-btn-q4').style.display=isC?'none':'inline-block';$('hub-btn-q2').style.display=isO?'none':'inline-block';$('hub-btn-q3').style.display=isO?'none':'inline-block';$('tab-btn-logs').style.display=(isC||isO)?'none':'inline-block';}
-function bloccaPlanciaLogout(){azzeraTuttiIQuadrantiAllAvvio();cambiaVistaInterna('main');$('login-box-card').classList.remove('mobile-open');$('mobile-login-label').textContent='🟢 ACCESSO DASHBOARD 2027';$('mobile-login-arrow').textContent='▾';$('login-overlay').style.display='flex';mostraToast("🔒 Plancia bloccata e campi azzerati!");}
+function bloccaPlanciaLogout(){azzeraTuttiIQuadrantiAllAvvio();cambiaVistaInterna('main');$('login-box-card').classList.remove('mobile-open');$('mobile-login-label').textContent='🟢 ACCESSO DASHBOARD';$('mobile-login-arrow').textContent='▾';$('login-overlay').style.display='flex';mostraToast("🔒 Plancia bloccata e campi azzerati!");}
 function registraEventoAccesso(u,esito){const d=new Date(),g=String(d.getDate()).padStart(2,'0'),m=String(d.getMonth()+1).padStart(2,'0'),a=String(d.getFullYear()),ora=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');registroAccessi.unshift({giorno:g,mese:m,anno:a,dataCompleta:`${g}/${m}/${a}`,ora:ora,utente:u,esito:esito});try{localStorage.setItem(ACCESS_STORAGE_KEY,JSON.stringify(registroAccessi));}catch(e){}renderizzaTabellaAccessi();}
 function renderizzaTabellaAccessi(){$('nav-log-count').textContent=registroAccessi.length;if(!registroAccessi.length){$('access-logs-tbody').innerHTML=`<tr><td colspan="4" style="text-align:center;color:#6b7280;padding:14px;">Nessun accesso registrato.</td></tr>`;return;}$('access-logs-tbody').innerHTML=registroAccessi.map(r=>`<tr><td><b>${r.dataCompleta}</b></td><td style="color:#9ca3af;">${r.ora}</td><td style="font-weight:700;color:#fde68a;">${r.utente}</td><td>${r.esito}</td></tr>`).join('');}
 function svuotaRegistroAccessi(){if(!confirm("Azzerare il Registro Accessi?"))return;registroAccessi=[];try{localStorage.setItem(ACCESS_STORAGE_KEY,"[]");}catch(e){}renderizzaTabellaAccessi();}
