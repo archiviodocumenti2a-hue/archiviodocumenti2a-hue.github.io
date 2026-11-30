@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Command Center AI & Office 365 – Dott. José Sala</title>
+<title>AOM™ Command Center – Dott. José Sala</title>
 <style>
 :root{--bg:#0b1120;--card:#111827;--bdr:#1f2937;--txt:#f3f4f6;--mut:#9ca3af;--org:#d97757;--q1:#3b82f6;--q2:#06b6d4;--q3:#8b5cf6;--q4:#10b981}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}body{background:var(--bg);color:var(--txt);min-height:100vh;padding:10px}.flx{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
 #login-overlay{position:fixed;inset:0;background:#060c18 url('sfondo.jpg') center/100% 100% no-repeat;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px}#login-overlay.hidden-overlay{display:none!important}
-.login-box{background:rgba(15,23,42,.94);border:2px solid var(--org);border-radius:16px;width:100%;max-width:440px;padding:26px 28px;box-shadow:0 30px 70px rgba(0,0,0,.95);text-align:center;backdrop-filter:blur(8px);margin-top:70px}#mobile-login-trigger{display:none}
+.login-box{background:rgba(15,23,42,.95);border:2px solid var(--org);border-radius:16px;width:100%;max-width:440px;padding:26px 28px;box-shadow:0 30px 70px rgba(0,0,0,.95);text-align:center;backdrop-filter:blur(8px);margin-top:70px}#mobile-login-trigger{display:none}
 .login-badge{background:#059669;color:#fff;font-weight:800;font-size:11.5px;padding:5px 14px;border-radius:20px;display:inline-block;margin-bottom:8px;border:1px solid #34d399}.login-box h2{font-size:21px;color:#fff;margin-bottom:4px;font-weight:800}.login-box p{font-size:12.5px;color:#cbd5e1;margin-bottom:14px}
 .login-field{text-align:left;margin-bottom:12px}.login-field label{font-size:11.5px;color:#cbd5e1;margin-bottom:4px;display:block;font-weight:600}.login-field select,.login-field input{width:100%;background:#090d16;border:1px solid #374151;color:#fff;padding:10px 12px;border-radius:8px;font-size:13.5px}
 .btn-login{width:100%;background:linear-gradient(135deg,#ea580c,#b45309);color:#fff;border:1px solid #fdba74;padding:12px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer;margin-top:6px}#login-error{color:#f87171;font-size:12px;font-weight:700;margin-top:8px;display:none}
@@ -30,7 +30,7 @@ label{display:block;font-size:10.5px;font-weight:600;color:#cbd5e1;margin-bottom
 .status-pill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;background:rgba(16,185,129,.15);color:#34d399;border:1px solid #059669}.status-pill-warn{background:rgba(239,68,68,.15);color:#f87171;border:1px solid #dc2626}.single-emails-box{display:flex;flex-wrap:wrap;gap:4px;max-height:52px;overflow-y:auto;background:#090d16;border:1px solid #1e293b;border-radius:6px;padding:5px;margin-top:5px}
 .btn-single-mail{background:#1e293b;color:#38bdf8;border:1px solid #0284c7;border-radius:5px;padding:2px 7px;font-size:10.5px;font-weight:600;cursor:pointer}
 .history-panel{background:var(--card);border:1px solid #334155;border-top:3px solid #f59e0b;border-radius:10px;padding:12px;margin-top:4px}
-.history-title{font-size:12.5px;font-weight:800;color:#fde68a;display:flex;align-items:center;gap:6px}
+.history-title{font-size:13px;font-weight:800;color:#fde68a;display:flex;align-items:center;gap:6px}
 .history-table-wrap{max-height:190px;overflow-y:auto;border:1px solid #1f2937;border-radius:7px;background:#090d16;margin-top:8px}
 .history-table{width:100%;border-collapse:collapse;font-size:11.5px}
 .history-table th{background:#1e293b;color:#cbd5e1;text-align:left;padding:6px 8px;font-size:10.5px;position:sticky;top:0}
@@ -38,22 +38,15 @@ label{display:block;font-size:10.5px;font-weight:600;color:#cbd5e1;margin-bottom
 .badge-q1,.badge-q2,.badge-q3,.badge-q4{padding:2px 6px;border-radius:5px;font-size:10px;font-weight:700}
 .badge-q1{background:rgba(59,130,246,.2);color:#93c5fd;border:1px solid #3b82f6}.badge-q2{background:rgba(6,182,212,.2);color:#67e8f9;border:1px solid #06b6d4}
 .badge-q3{background:rgba(139,92,246,.2);color:#c4b5fd;border:1px solid #8b5cf6}.badge-q4{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid #10b981}
-.kpi-card{background:#090d16;border:1px solid #334155;border-radius:8px;padding:10px;text-align:center}.kpi-card .kpi-label{font-size:10px;color:#9ca3af;margin-bottom:3px}.kpi-card .kpi-val{font-size:17px;font-weight:800;color:#fff}
-.contract-preview{background:#fff;color:#0f172a;padding:18px;border-radius:8px;max-height:46vh;overflow-y:auto;font-size:11.5px;line-height:1.45;border:2px solid #3b82f6}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.kpi-card{background:#090d16;border:1px solid #334155;border-radius:8px;padding:10px;text-align:center}.kpi-card .kpi-label{font-size:10.5px;color:#9ca3af;margin-bottom:3px}.kpi-card .kpi-val{font-size:18px;font-weight:800;color:#fff}
+.contract-preview{background:#fff;color:#0f172a;padding:18px;border-radius:8px;max-height:46vh;overflow-y:auto;font-size:12px;line-height:1.45;border:2px solid #3b82f6}
 @media(max-width:768px){
-html,body{overflow-x:hidden;width:100%;padding:8px}#login-overlay{width:100vw;height:100vh;background-color:#060c18!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;padding:10px}
-body .login-box{margin-top:0;width:auto;min-width:195px;max-width:225px;padding:0;border-radius:9px;background:rgba(15,23,42,.88);border:1.5px solid var(--org)}
-body #mobile-login-trigger{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:7px 10px;color:#fff;font-size:10.8px;font-weight:800;cursor:pointer;white-space:nowrap}
-body #login-box-inner{display:none}
-body .login-box.mobile-open{width:94%;max-width:380px;padding:14px 16px 18px;background:rgba(15,23,42,.97)}
-body .login-box.mobile-open #mobile-login-trigger{padding:4px 6px 10px;margin-bottom:10px;border-bottom:1px solid #334155;color:#fde68a}
-body .login-box.mobile-open #login-box-inner{display:block}
-body .login-field select,body .login-field input,body input[type="text"],body input[type="number"],body input[type="password"],body select,body textarea,body .hub-input{font-size:16px;min-height:40px}
-body .topbar,body .internal-nav,body .q-header,body .btn-row{flex-direction:column;align-items:stretch;gap:8px}
-body .topbar>.flx:last-child,body .internal-nav>.flx:first-child,body .hub-controls>.flx,body .kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
-body .btn-top,body .nav-tab-btn,body .btn-hub,body .btn-row .btn{width:100%;min-height:40px}body .btn-hub-main{grid-column:1/-1}
-body .cockpit-row,body .form-row,body .form-row-3,body .form-row-4,body .hub-controls{grid-template-columns:1fr;gap:8px}
-body .history-table-wrap{overflow-x:auto}body .history-table{min-width:540px}body #toast{width:92%;max-width:360px}
+html,body{overflow-x:hidden!important;width:100%!important;padding:8px!important}#login-overlay{width:100vw!important;height:100vh!important;background-color:#060c18!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;padding:10px!important}
+.login-box{margin-top:0!important;width:auto!important;min-width:195px!important;max-width:225px!important;padding:0!important;border-radius:9px!important;background:rgba(15,23,42,0.88)!important;border:1.5px solid var(--org)!important}#mobile-login-trigger{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;width:100%!important;padding:7px 10px!important;color:#fff!important;font-size:10.8px!important;font-weight:800!important;cursor:pointer!important;white-space:nowrap!important}
+#login-box-inner{display:none!important}.login-box.mobile-open{width:94%!important;max-width:380px!important;padding:14px 16px 18px!important;background:rgba(15,23,42,0.97)!important}.login-box.mobile-open #mobile-login-trigger{padding:4px 6px 10px!important;margin-bottom:10px!important;border-bottom:1px solid #334155!important;color:#fde68a!important}.login-box.mobile-open #login-box-inner{display:block!important}
+.login-field select,.login-field input,input[type="text"],input[type="number"],input[type="password"],select,textarea,.hub-input{font-size:16px!important;min-height:40px!important}.topbar,.internal-nav,.q-header,.btn-row{flex-direction:column!important;align-items:stretch!important;gap:8px!important}
+.topbar>.flx:last-child,.internal-nav>.flx:first-child,.hub-controls>.flx,.kpi-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;width:100%!important}.btn-top,.nav-tab-btn,.btn-hub,.btn-row .btn{width:100%!important;min-height:40px!important}.btn-hub-main{grid-column:1/-1!important}
+.cockpit-row,.form-row,.form-row-3,.form-row-4,.hub-controls{grid-template-columns:1fr!important;gap:8px!important}.history-table-wrap{overflow-x:auto!important}.history-table{min-width:540px!important}#toast{width:92%!important;max-width:360px!important}
 }
 </style>
 </head>
@@ -71,13 +64,13 @@ body .history-table-wrap{overflow-x:auto}body .history-table{min-width:540px}bod
 <option value="SALES">📧 Reparto Commerciale &amp; Marketing</option>
 <option value="LEAN">🌍 Reparto Operations &amp; ESG</option>
 </select></div>
-<div class="login-field"><label>Nome, Cognome &amp; Azienda (Audit Log Obbligatorio)</label>
-<input type="text" id="login-visitor" placeholder="Es. Mario Rossi - Azienda SpA" autocomplete="off"></div>
+<div class="login-field"><label>Nome, Cognome &amp; Azienda (Opzionale)</label>
+<input type="text" id="login-visitor" placeholder="Es. Dott. José Sala - Admin" autocomplete="off" value="Dott. José Sala"></div>
 <div class="login-field"><label>Password di Sicurezza</label>
 <input type="password" id="login-pass" placeholder="Codice riservato..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter'||event.keyCode===13)verificaLoginAziendale()"></div>
 <button type="button" class="btn-login" onclick="verificaLoginAziendale()">🔓 ACCEDI ALLA CABINA DI PILOTAGGIO</button>
-<div id="login-error">⚠️ Credenziali errate o Nominativo mancante!</div>
-<div class="ip-shield-note">FUTURARCH™ &bull; AOM™ Architecture. Deposito CERN Zenodo ORCID: 0009-0008-3390-8150. Vietata la copia o estensione non autorizzata a terzi/fornitori (Penale € 250.000 ex art. 1382 c.c.).</div>
+<div id="login-error">⚠️ Password errata!</div>
+<div class="ip-shield-note">FUTURARCH™ &bull; AOM™ Architecture. Deposito CERN Zenodo ORCID: 0009-0008-3390-8150. Vietata la copia o estensione non autorizzata (Penale € 250.000 ex art. 1382 c.c.).</div>
 <div style="margin-top:10px;border-top:1px solid #374151;padding-top:6px">
 <button type="button" class="btn-top" style="font-size:10px;padding:3px 7px" onclick="$('bg-file-picker').click()">🖼️ Ricarica Sfondo dal PC</button>
 <input type="file" id="bg-file-picker" accept="image/*" style="display:none" onchange="impostaSfondoLoginDalComputer(event)"></div>
