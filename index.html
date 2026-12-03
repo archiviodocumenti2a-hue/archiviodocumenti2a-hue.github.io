@@ -268,7 +268,7 @@ toast(`🤖 <b>Gemini 2.5 Flash</b> sta perfezionando i testi direttamente nei q
 try{
 const sys=`Sei il Dott. José Sala (Principal Strategist, Lean/Kaizen Consultant, Enterprise Systems Architect AOM, CERN ORCID 0009-0008-3390-8150). Su richiesta: "${t}", restituisci SOLO un JSON valido (senza \`\`\`json) con le chiavi:
 {"q1_md":"Dispensa completa in Markdown con titoli #, ## e 2 tabelle Markdown |...|","q2_subj":"Oggetto email B2B persuasivo sul Cruscotto AOM Zero-Server (zero riferimenti al clima)","q2_body":"Corpo email B2B max 16 righe orientato a Demo Teams 10-15 min","q3_raw":"I 7 post LinkedIn separati esattamente da ===GIORNO 1: LUNEDI=== fino a ===GIORNO 7: DOMENICA=== (stile asciutto, zero simboli commerciali, max 3 hashtag per post)","q4_md":"Dossier Clima ESG in Markdown con 2 tabelle |...|"}`;
-const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:sys}]}],generationConfig:{temperature:0.35}})});
+const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-4-argon:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:sys}]}],generationConfig:{temperature:0.35}})});
 if(r.ok){
 const j=await r.json(),raw=(j?.candidates?.[0]?.content?.parts?.[0]?.text||"").replace(/^```json\s*/i,'').replace(/```\s*$/i,'').trim(),p=JSON.parse(raw);
 if((q===1||q==='ALL')&&p.q1_md)$('q1-output').innerHTML=md2h(p.q1_md);
