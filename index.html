@@ -53,13 +53,13 @@ label{display:block;font-size:10.5px;font-weight:600;color:#cbd5e1;margin-bottom
 <div class="flx"><button id="btn-cover-status" class="btn-top" onclick="$('coverImageInput').click()">🖼️ Imposta Copertina Word</button><input type="file" id="coverImageInput" accept="image/*" style="display:none" onchange="loadCov(event)"><button class="btn-top" onclick="expJ()">💾 Esporta (.json)</button><button class="btn-top" onclick="$('importJsonInput').click()">📂 Carica (.json)</button><input type="file" id="importJsonInput" accept=".json" style="display:none" onchange="impJ(event)"><button class="btn-top" style="border-color:#f59e0b;color:#fde68a" onclick="logout()">🔒 Blocca (Esci)</button></div>
 </header>
 <nav class="internal-nav flx">
-<div class="flx"><button id="tab-btn-main" class="nav-tab-btn active" onclick="goV('main')">🎛️ 1. Plancia Principale</button><button id="tab-btn-prev" class="nav-tab-btn" onclick="goV('prev')">📊 2. Simulatore Preventivi CPQ</button><button id="tab-btn-lett" class="nav-tab-btn" onclick="goV('lett')">⚖️ 3. Lettera d'Incarico MoR</button><button id="tab-btn-logs" class="nav-tab-btn" onclick="goV('logs')">🛡️ 4. Registro Accessi (<span id="nav-log-count">0</span>)</button></div>
+<div class="flx"><button id="tab-btn-clear" class="nav-tab-btn" style="background:#2a1a0a;border-color:#f59e0b;color:#fde68a" onclick="clrAllDash()">🧹 Pulisci Tutto il Cruscotto</button><button id="tab-btn-main" class="nav-tab-btn active" onclick="goV('main')">🎛️ 1. Plancia Principale</button><button id="tab-btn-prev" class="nav-tab-btn" onclick="goV('prev')">📊 2. Simulatore Preventivi CPQ</button><button id="tab-btn-lett" class="nav-tab-btn" onclick="goV('lett')">⚖️ 3. Lettera d'Incarico MoR</button><button id="tab-btn-logs" class="nav-tab-btn" onclick="goV('logs')">🛡️ 4. Registro Accessi (<span id="nav-log-count">0</span>)</button></div>
 <div class="user-active-pill" id="active-user-display">👤 Utente: Dott. José Sala</div>
 </nav>
 <div id="vista-main">
 <div class="cockpit-row">
 <section class="quadrant q-q1" id="box-q1"><div>
-<div class="q-header flx"><div class="q-title" style="color:#60a5fa">📘 1. FABBRICA DISPENSE B2B (Claude ➔ Word + Copertina A4)</div><span class="q-pos-badge">Alto a Sinistra</span></div>
+<div class="q-header flx"><div class="q-title" style="color:#60a5fa">📘 1. FABBRICA DISPENSE B2B (Claude ➔ Word + Copertina A4)</div><div class="flx"><button class="btn-top" style="padding:2px 7px;font-size:10px;border-color:#f59e0b;color:#fde68a" onclick="clrQ1()">🧹 Svuota Modulo</button><span class="q-pos-badge">Alto a Sinistra</span></div></div>
 <div class="form-row"><div><label>Titolo Dispensa</label><input type="text" id="q1-titolo"></div><div><label>Settore Cliente</label><input type="text" id="q1-settore"></div></div>
 <div class="form-row"><div><label>Taglio Documento</label><select id="q1-formato"><option value="Dispensa Operativa Completa (Teoria + Casi + Tabelle)">Dispensa Operativa Completa</option><option value="Playbook Manageriale per Direzione e Capi Reparto">Playbook Manageriale Direzione</option><option value="Manuale Pratico Passo-Passo con Tabelle Operative">Manuale Pratico Passo-Passo</option></select></div><div><label>Destinatari</label><input type="text" id="q1-target"></div></div>
 <div class="form-group"><label>Istruzioni Specifiche</label><input type="text" id="q1-note"></div>
@@ -86,7 +86,7 @@ label{display:block;font-size:10.5px;font-weight:600;color:#cbd5e1;margin-bottom
 </section>
 <div class="cockpit-row">
 <section class="quadrant q-q3" id="box-q3"><div>
-<div class="q-header flx"><div class="q-title" style="color:#a78bfa">📱 3. PIANO EDITORIALE 7 POST LINKEDIN</div><span class="q-pos-badge">Basso a Sinistra</span></div>
+<div class="q-header flx"><div class="q-title" style="color:#a78bfa">📱 3. PIANO EDITORIALE 7 POST LINKEDIN</div><div class="flx"><button class="btn-top" style="padding:2px 7px;font-size:10px;border-color:#f59e0b;color:#fde68a" onclick="clrQ3()">🧹 Svuota Modulo</button><span class="q-pos-badge">Basso a Sinistra</span></div></div>
 <div class="form-row"><div><label>Tema della Settimana</label><input type="text" id="q3-tema"></div><div><label>Call to Action (CTA)</label><input type="text" id="q3-cta"></div></div>
 <div class="btn-row"><button class="btn btn-claude" onclick="askAI(3)">🟠 PASSO 1: Genera Master Prompt "7 Post della Settimana" &amp; Apri Claude</button></div>
 <div class="divider-step flx"><span class="step-label" style="color:#c4b5fd">⬇️ PASSO 2: Incolla i 7 Post e clicca "⚡ Smista":</span><button class="btn-top" style="padding:2px 8px;font-size:10px;background:#6d28d9;color:#fff" onclick="smista7()">⚡ Smista nei 7 Giorni</button></div>
@@ -96,7 +96,7 @@ label{display:block;font-size:10.5px;font-weight:600;color:#cbd5e1;margin-bottom
 <div class="btn-row"><button class="btn btn-linkedin" onclick="cpLI()">📋 Copia Post del Giorno &amp; Apri LinkedIn</button><button class="btn btn-secondary" onclick="cpP()">📄 Solo Copia</button></div>
 </div></section>
 <section class="quadrant q-q4" id="box-q4"><div>
-<div class="q-header flx"><div class="q-title" style="color:#34d399">🌍 4. PROGETTI CLIMA, ESG &amp; CRUSCOTTO EXCEL 15 COLONNE</div><span class="q-pos-badge">Basso a Destra</span></div>
+<div class="q-header flx"><div class="q-title" style="color:#34d399">🌍 4. PROGETTI CLIMA, ESG &amp; CRUSCOTTO EXCEL 15 COLONNE</div><div class="flx"><button class="btn-top" style="padding:2px 7px;font-size:10px;border-color:#f59e0b;color:#fde68a" onclick="clrQ4()">🧹 Svuota Modulo</button><span class="q-pos-badge">Basso a Destra</span></div></div>
 <div class="form-row"><div><label>Titolo Progetto / Azienda</label><input type="text" id="q4-titolo"></div><div><label>Area Strategica Clima &amp; ESG</label><select id="q4-area"><option value="Lean Green & Decarbonizzazione Operativa (CO2 + Sprechi)">Lean Green &amp; Decarbonizzazione (CO2 + Sprechi)</option><option value="Economia Circolare & Sostenibilità Supply Chain">Economia Circolare &amp; Supply Chain</option><option value="Change Management & Transizione Sostenibile (ESG)">Change Management &amp; ESG</option><option value="Adattamento Climatico & Resilienza Operativa">Adattamento Climatico &amp; Resilienza</option></select></div></div>
 <div class="form-group"><label>Obiettivi Misurabili</label><input type="text" id="q4-note"></div>
 <div class="btn-row"><button class="btn btn-claude" onclick="askAI(4)">🟠 PASSO 1: Genera Master Prompt "Progetto Clima" &amp; Apri Claude</button></div>
@@ -210,6 +210,10 @@ else{addHist(2,"📧 Q2 - Campagna Email",`${s} (${d.valide.length} email)`,{ema
 clrQ2(false);
 }
 function clrQ2(showToast){$('q2-emails').value='';$('q2-subject').value='';$('q2-body').value='';$('q2-attachment-name').value='';$('q2-attachment-name').placeholder='⚠️ Scegli file';$('q2-attachment-name').style.color='#fbbf24';$('q2-file-picker').value='';attName='';attB64=null;curQ2Id=null;origBodyQ2='';origDateQ2='';updCnt();if(showToast)toast("🧹 <b>Modulo Email pulito!</b>");}
+function clrQ1(s){$('q1-titolo').value='';$('q1-settore').value='';$('q1-target').value='';$('q1-note').value='';$('q1-formato').selectedIndex=0;$('q1-output').innerHTML='';if(s!==false)toast("🧹 <b>Modulo Q1 (Dispense) pulito!</b>");}
+function clrQ3(s){$('q3-tema').value='';$('q3-cta').value='';$('q3-raw-input').value='';$('q3-day-editor').value='';posts=["","","","","","",""];selD(0);updDays();if(s!==false)toast("🧹 <b>Modulo Q3 (7 Post LinkedIn) pulito!</b>");}
+function clrQ4(s){$('q4-titolo').value='';$('q4-note').value='';$('q4-area').selectedIndex=0;$('q4-output').innerHTML='';if(s!==false)toast("🧹 <b>Modulo Q4 (Progetti Clima & ESG) pulito!</b>");}
+function clrAllDash(){clrQ1(false);clrQ2(false);clrQ3(false);clrQ4(false);$('central-prompt-input').value='';resetAll();toast("🧹 <b>Tutti i 4 Quadranti e l'intera Plancia sono stati puliti!</b>");}
 function genBat(isFU){
 const d=getMails();if(!d.valide.length){alert("Inserisci almeno un indirizzo email valido!");return;}
 if(!isFU&&!attB64&&!confirm("Procedere senza file allegato?"))return;
