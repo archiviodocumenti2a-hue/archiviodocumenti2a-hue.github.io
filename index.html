@@ -237,7 +237,7 @@ function genAllEml(){const d=getMails();if(!d.valide.length){alert("Inserisci al
 function expXlsMail(){const d=getMails();if(!d.valide.length){alert("Nessuna email valida!");return;}const s=$('q2-subject').value.trim()||"Proposta",righe=d.valide.map((em,i)=>`<tr><td>${i+1}</td><td>${em}</td><td>${((em.split('@')[1]||'').split('.')[0]||'').toUpperCase()}</td><td>${s}</td><td>${attName||'Nessuno'}</td></tr>`).join('');dlBlob(['\ufeff',`<html><head><meta charset="UTF-8"><!-- ${IP_DNA} --></head><body><table border="1"><tr style="background:#0e7490;color:#fff;font-weight:bold"><th>ID</th><th>Campo_A</th><th>Azienda</th><th>Oggetto</th><th>Allegato</th></tr>${righe}</table></body></html>`],'application/vnd.ms-excel','Database_Email_Outlook.xls');}
 function onPaste(event,id){event.preventDefault();const cb=event.clipboardData||window.clipboardData,h=cb.getData('text/html'),t=cb.getData('text/plain'),div=$(id);if(h&&(h.includes('<table')||h.includes('<h1')||h.includes('<h2')||h.includes('<h3')||h.includes('<ul')||h.includes('<ol')||h.includes('<strong')||h.includes('<b'))){const doc=new DOMParser().parseFromString(h,'text/html');['script','style','svg','button','nav','header','footer','input','textarea'].forEach(s=>doc.querySelectorAll(s).forEach(el=>el.remove()));const ui=['Modifica','Condividi','Claude è una IA','Claude can make mistakes','La dispensa è pronta, aperta nel documento'];doc.querySelectorAll('div,span,p,a').forEach(el=>{if(ui.includes((el.textContent||'').trim()))el.remove();});doc.body.querySelectorAll('*').forEach(el=>{el.removeAttribute('style');el.removeAttribute('class');el.removeAttribute('id');});div.innerHTML=doc.body.innerHTML;}else div.innerHTML=md2h(t);toast("✨ Documento acquisito!");}
 function updKeyBtn(){const k=LS(K_KEY)||"",b=$('btn-ai-key');if(b){b.innerHTML=k.startsWith('AIza')?"🟢 Gemini AI Connesso":"🔑 Connetti Gemini AI";b.classList.toggle('btn-cover-active',k.startsWith('AIza'));}}
-function setKey(){const c=LS(K_KEY)||"",v=prompt("Inserisci la tua API Key gratuita di Google AI Studio (AIza...)\nLascia vuoto per usare il Motore Generativo Autonomo Interno:",c);if(v===null)return;LS(K_KEY,v.trim());updKeyBtn();toast(v.trim().startsWith('AIza')?"🟢 <b>Gemini 2.5 Flash connesso!</b>":"⚡ <b>Motore Generativo Autonomo Interno attivo!</b>");}
+function setKey(){const c=LS(K_KEY)||"",v=prompt("Inserisci la tua API Key gratuita di Google AI Studio (AIza...)\nLascia vuoto per usare il Motore Generativo Autonomo Interno:",c);if(v===null)return;LS(K_KEY,v.trim());updKeyBtn();toast(v.trim().startsWith('AIza')?"🟢 <b>Gemini 4 Argon connesso!</b>":"⚡ <b>Motore Generativo Autonomo Interno attivo!</b>");}
 function localGen(t,q){
 const arg=t.trim()||"AOM™ Command Center Zero-Server & Lean Operations";
 if(q===1||q==='ALL'){
@@ -264,7 +264,7 @@ async function runAI(t,q){
 localGen(t,q);
 const key=(LS(K_KEY)||"").trim();
 if(!key.startsWith('AIza')){toast(`⚡ <b>Compilazione Automatica completata in pagina!</b>`);return;}
-toast(`🤖 <b>Gemini 2.5 Flash</b> sta perfezionando i testi direttamente nei quadranti...`);
+toast(`🤖 <b>Gemini 4 Argon</b> sta perfezionando i testi direttamente nei quadranti...`);
 try{
 const sys=`Sei il Dott. José Sala (Principal Strategist, Lean/Kaizen Consultant, Enterprise Systems Architect AOM, CERN ORCID 0009-0008-3390-8150). Su richiesta: "${t}", restituisci SOLO un JSON valido (senza \`\`\`json) con le chiavi:
 {"q1_md":"Dispensa completa in Markdown con titoli #, ## e 2 tabelle Markdown |...|","q2_subj":"Oggetto email B2B persuasivo sul Cruscotto AOM Zero-Server (zero riferimenti al clima)","q2_body":"Corpo email B2B max 16 righe orientato a Demo Teams 10-15 min","q3_raw":"I 7 post LinkedIn separati esattamente da ===GIORNO 1: LUNEDI=== fino a ===GIORNO 7: DOMENICA=== (stile asciutto, zero simboli commerciali, max 3 hashtag per post)","q4_md":"Dossier Clima ESG in Markdown con 2 tabelle |...|"}`;
@@ -275,7 +275,7 @@ if((q===1||q==='ALL')&&p.q1_md)$('q1-output').innerHTML=md2h(p.q1_md);
 if((q===2||q==='ALL')&&p.q2_subj){$('q2-subject').value=p.q2_subj;$('q2-body').value=p.q2_body||$('q2-body').value;}
 if((q===3||q==='ALL')&&p.q3_raw){$('q3-raw-input').value=p.q3_raw;smista7();}
 if((q===4||q==='ALL')&&p.q4_md)$('q4-output').innerHTML=md2h(p.q4_md);
-toast(`🟢 <b>Gemini 2.5 Flash:</b> Quadranti compilati in diretta nella pagina!`);
+toast(`🟢 <b>Gemini 4 Argon:</b> Quadranti compilati in diretta nella pagina!`);
 }
 }catch(e){console.warn("Fallback locale attivo",e);}
 }
