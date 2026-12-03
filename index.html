@@ -2,1735 +2,362 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>AOM™ Command Center — Enterprise Executive Router 2027.22-AOM-FINAL</title>
-<meta name="author" content="Dott. José Sala - ORCID 0009-0008-3390-8150">
-<meta name="copyright" content="FUTURARCH-IP-SLAJSO78L20Z605O-ORCID-0009-0008-3390-8150">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AOM™ Command Center – Dott. José Sala</title>
 <style>
-  :root {
-    --bg-dark: #070b14;
-    --bg-card: #0f172a;
-    --bg-input: #090e1a;
-    --border: #1e293b;
-    --gold: #f59e0b;
-    --gold-light: #fbbf24;
-    --cyan: #06b6d4;
-    --green: #10b981;
-    --red: #ef4444;
-    --purple: #8b5cf6;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-  body { background: var(--bg-dark); color: var(--text); min-height: 100vh; overflow-x: hidden; user-select: none; }
-  input, textarea, select { user-select: text; }
-
-  /* ================= LOGIN OVERLAY & SFONDO.JPG ================= */
-  #loginOverlay {
-    position: fixed; inset: 0; z-index: 99999;
-    background: #000 url('sfondo.jpg') no-repeat center center;
-    background-size: cover;
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-    padding-bottom: 28px;
-  }
-  #loginBox {
-    background: rgba(7, 11, 20, 0.88);
-    border: 1.5px solid var(--gold);
-    border-radius: 12px;
-    padding: 14px 18px;
-    width: 310px;
-    box-shadow: 0 12px 35px rgba(0,0,0,0.85);
-    backdrop-filter: blur(8px);
-    text-align: center;
-  }
-  #btnToggleLogin {
-    background: linear-gradient(135deg, #059669, #10b981);
-    color: #fff; font-weight: 800; font-size: 12px;
-    border: 1px solid #34d399; border-radius: 8px;
-    padding: 8px 14px; cursor: pointer; width: 100%;
-    letter-spacing: 0.5px; box-shadow: 0 4px 14px rgba(16,185,129,0.4);
-  }
-  #loginFormWrap {
-    display: none; margin-top: 10px; padding-top: 10px;
-    border-top: 1px solid rgba(245,158,11,0.3);
-  }
-  #loginFormWrap.open { display: block; }
-  .login-title { font-size: 11px; color: var(--gold); font-weight: 800; margin-bottom: 8px; letter-spacing: 0.6px; }
-  .login-field {
-    width: 100%; padding: 7px 9px; margin-bottom: 7px;
-    background: #050811; border: 1px solid #334155; border-radius: 6px;
-    color: #fff; font-size: 12px; text-align: center;
-  }
-  .btn-enter {
-    width: 100%; padding: 8px; background: linear-gradient(135deg, #d97706, #f59e0b);
-    color: #000; font-weight: 900; font-size: 12px; border: none; border-radius: 6px;
-    cursor: pointer; text-transform: uppercase;
-  }
-  #loginMsg { color: #f87171; font-size: 11px; margin-top: 6px; min-height: 15px; font-weight: 700; }
-
-  /* REGOLA FERREA MOBILE: NON MODIFICARE MAI QUESTE MISURE CSS MOBILE */
-  @media (max-width: 768px) {
-    #loginOverlay {
-      background-size: contain !important;
-      background-color: #000 !important;
-      justify-content: flex-end;
-      padding-bottom: 14px;
-    }
-    #loginBox {
-      width: auto;
-      min-width: 195px;
-      max-width: 225px;
-      padding: 0;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      backdrop-filter: none;
-    }
-    #loginFormWrap.open {
-      background: rgba(7, 11, 20, 0.94);
-      border: 1px solid var(--gold);
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 6px;
-    }
-  }
-
-  /* ================= HEADER & TOP BAR ================= */
-  header {
-    background: linear-gradient(90deg, #070b14 0%, #111c35 50%, #070b14 100%);
-    border-bottom: 2px solid var(--gold);
-    padding: 12px 20px;
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-  }
-  .brand-wrap h1 { font-size: 18px; font-weight: 900; color: var(--gold); letter-spacing: 0.6px; }
-  .brand-wrap p { font-size: 11px; color: var(--muted); }
-  .top-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .badge {
-    padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 700;
-    background: #1e293b; border: 1px solid #334155; color: #e2e8f0;
-  }
-  .badge-gold { border-color: var(--gold); color: var(--gold); background: rgba(245,158,11,0.12); }
-  .badge-green { border-color: var(--green); color: #34d399; background: rgba(16,185,129,0.12); }
-  .btn-top {
-    padding: 6px 11px; border-radius: 6px; font-size: 11px; font-weight: 800;
-    cursor: pointer; border: 1px solid #475569; background: #1e293b; color: #fff;
-  }
-  .btn-top:hover { border-color: var(--gold); color: var(--gold); }
-
-  /* ================= MAIN CONTAINER & NUCLEO NLP (TASK 2) ================= */
-  .container { max-width: 1560px; margin: 0 auto; padding: 16px; }
-  .nlp-router {
-    background: linear-gradient(145deg, #131c31, #0b1120);
-    border: 2px solid var(--gold);
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 18px;
-    box-shadow: 0 8px 28px rgba(245,158,11,0.12);
-  }
-  .nlp-header {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 10px; margin-bottom: 10px;
-  }
-  .nlp-title { font-size: 15px; font-weight: 900; color: var(--gold); display: flex; align-items: center; gap: 8px; }
-  .nlp-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .nlp-bar {
-    display: grid; grid-template-columns: 1fr auto; gap: 10px;
-  }
-  @media (max-width: 768px) {
-    .nlp-bar { grid-template-columns: 1fr; }
-  }
-  #nlpInput {
-    width: 100%; padding: 12px 14px; border-radius: 8px;
-    background: #050811; border: 1px solid #334155; color: #fff;
-    font-size: 13px; font-weight: 500;
-  }
-  #nlpInput:focus { outline: none; border-color: var(--gold); }
-  .btn-nlp-run {
-    padding: 12px 22px; border-radius: 8px; border: none;
-    background: linear-gradient(135deg, #d97706, #f59e0b);
-    color: #000; font-weight: 900; font-size: 13px; cursor: pointer;
-    white-space: nowrap; box-shadow: 0 4px 15px rgba(245,158,11,0.35);
-  }
-  .btn-nlp-run:hover { filter: brightness(1.1); }
-  .btn-gemini {
-    padding: 6px 12px; border-radius: 6px; border: 1px solid var(--cyan);
-    background: rgba(6,182,212,0.15); color: #22d3ee; font-size: 11px; font-weight: 800; cursor: pointer;
-  }
-  #nlpLog {
-    margin-top: 10px; font-size: 12px; color: #34d399;
-    background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25);
-    padding: 8px 12px; border-radius: 6px; display: none;
-  }
-
-  /* ================= 4 QUADRANTS GRID ================= */
-  .grid-4q {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px;
-  }
-  @media (max-width: 1024px) {
-    .grid-4q { grid-template-columns: 1fr; }
-  }
-  .q-card {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
-  }
-  .q-card.q1 { border-top: 3px solid var(--cyan); }
-  .q-card.q2 { border-top: 3px solid var(--gold); }
-  .q-card.q3 { border-top: 3px solid var(--purple); }
-  .q-card.q4 { border-top: 3px solid var(--green); }
-
-  .q-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 8px; }
-  .q-head h2 { font-size: 14px; font-weight: 900; letter-spacing: 0.4px; }
-  .q1 .q-head h2 { color: #22d3ee; }
-  .q2 .q-head h2 { color: var(--gold); }
-  .q3 .q-head h2 { color: #a78bfa; }
-  .q4 .q-head h2 { color: #34d399; }
-
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  @media (max-width: 640px) {
-    .row-2, .row-3 { grid-template-columns: 1fr; }
-  }
-
-  label { font-size: 11px; color: var(--muted); font-weight: 700; display: block; margin-bottom: 3px; }
-  input[type="text"], input[type="number"], select, textarea {
-    width: 100%; padding: 8px 10px; border-radius: 6px;
-    background: var(--bg-input); border: 1px solid #26334d;
-    color: var(--text); font-size: 12px;
-  }
-  textarea { resize: vertical; min-height: 110px; line-height: 1.45; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
-
-  .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
-  .btn {
-    padding: 8px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 800;
-    cursor: pointer; border: none; transition: 0.15s;
-  }
-  .btn:hover { filter: brightness(1.12); }
-  .btn-cyan { background: #0891b2; color: #fff; }
-  .btn-gold { background: linear-gradient(135deg, #d97706, #f59e0b); color: #000; }
-  .btn-orange { background: linear-gradient(135deg, #ea580c, #f97316); color: #fff; }
-  .btn-purple { background: #7c3aed; color: #fff; }
-  .btn-green { background: #059669; color: #fff; }
-  .btn-dark { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; }
-  .btn-red { background: #dc2626; color: #fff; }
-
-  /* ================= LINKEDIN 7-DAY GRID (Q3) ================= */
-  .li-days-grid {
-    display: grid; grid-template-columns: 1fr; gap: 8px;
-    max-height: 360px; overflow-y: auto; padding-right: 4px;
-  }
-  .li-day-box {
-    background: #090e1a; border: 1px solid #1e293b; border-radius: 8px; padding: 8px;
-  }
-  .li-day-head {
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;
-  }
-  .li-day-tag { font-size: 11px; font-weight: 900; color: #c4b5fd; }
-  .li-day-box textarea { min-height: 74px; font-size: 11.5px; }
-
-  /* ================= CPQ & MOR ESTONIA BOX (INSIDE Q4) ================= */
-  .mor-box {
-    margin-top: 8px; padding-top: 10px; border-top: 1px dashed #334155;
-  }
-  .mor-title { font-size: 12px; font-weight: 900; color: var(--gold); margin-bottom: 8px; }
-  .cpq-result {
-    background: #050811; border: 1px solid var(--gold); border-radius: 6px;
-    padding: 8px 10px; font-size: 11.5px; color: #fde68a; font-weight: 700; margin-top: 6px;
-  }
-
-  /* ================= HISTORICAL REGISTRY & LOGS ================= */
-  .panel-bottom {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 16px; margin-bottom: 16px;
-  }
-  .panel-head {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 10px; margin-bottom: 12px; border-bottom: 1px solid #1e293b; padding-bottom: 8px;
-  }
-  .panel-head h3 { font-size: 14px; font-weight: 900; color: var(--gold); }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #1e293b; }
-  th { background: #090e1a; color: var(--muted); font-size: 11px; text-transform: uppercase; }
-  tr:hover { background: rgba(255,255,255,0.02); }
-
-  footer {
-    text-align: center; padding: 14px; font-size: 11px; color: var(--muted);
-    border-top: 1px solid #1e293b; background: #050811;
-  }
+:root{--bg:#0b1120;--card:#111827;--bdr:#1f2937;--txt:#f3f4f6;--mut:#9ca3af;--org:#d97757;--q1:#3b82f6;--q2:#06b6d4;--q3:#8b5cf6;--q4:#10b981}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}body{background:var(--bg);color:var(--txt);min-height:100vh;padding:10px}table{border-collapse:collapse}.flx{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+#login-overlay{position:fixed;inset:0;background:#060c18 url('sfondo.jpg') center/100% 100% no-repeat;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px}#login-overlay.hidden-overlay{display:none!important}
+.login-box{background:rgba(15,23,42,.95);border:2px solid var(--org);border-radius:16px;width:100%;max-width:440px;padding:26px 28px;box-shadow:0 30px 70px rgba(0,0,0,.95);text-align:center;backdrop-filter:blur(8px);margin-top:70px}#mobile-login-trigger{display:none}
+.login-badge{background:#059669;color:#fff;font-weight:800;font-size:11.5px;padding:5px 14px;border-radius:20px;display:inline-block;margin-bottom:8px;border:1px solid #34d399}.login-box h2{font-size:21px;color:#fff;margin-bottom:4px;font-weight:800}.login-box p{font-size:12.5px;color:#cbd5e1;margin-bottom:14px}
+.login-field{text-align:left;margin-bottom:12px}.login-field label{font-size:11.5px;color:#cbd5e1;margin-bottom:4px;display:block;font-weight:600}.login-field select,.login-field input{width:100%;background:#090d16;border:1px solid #374151;color:#fff;padding:10px 12px;border-radius:8px;font-size:13.5px}
+.btn-login{width:100%;background:linear-gradient(135deg,#ea580c,#b45309);color:#fff;border:1px solid #fdba74;padding:12px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer;margin-top:6px}#login-error{color:#f87171;font-size:12px;font-weight:700;margin-top:8px;display:none}.ip-shield-note{font-size:10px;color:#94a3b8;margin-top:10px;line-height:1.35}
+.topbar{background:linear-gradient(90deg,#0f172a,#1e293b);border:1px solid #334155;border-radius:10px;padding:9px 14px;margin-bottom:8px}.brand-badge{background:var(--org);color:#fff;font-weight:800;font-size:12px;padding:4px 9px;border-radius:7px}.brand-title h1{font-size:16px;font-weight:700;color:#fff}.brand-title p{font-size:11px;color:var(--mut)}
+.btn-top{background:#1e293b;color:#e2e8f0;border:1px solid #475569;padding:5px 10px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer}.btn-top:hover{background:#334155;color:#fff}.btn-cover-active{background:rgba(16,185,129,.2);border-color:#10b981;color:#6ee7b7}
+.internal-nav{background:#111827;border:1px solid #1f2937;padding:8px 12px;border-radius:10px;margin-bottom:12px}.nav-tab-btn{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:6px 12px;border-radius:7px;font-size:11.5px;font-weight:700;cursor:pointer}.nav-tab-btn.active{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border-color:#93c5fd}.user-active-pill{font-size:11px;color:#fde68a;font-weight:700}
+#toast{display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#d97757,#b45309);color:#fff;padding:10px 20px;border-radius:10px;font-weight:700;font-size:13px;z-index:9999;box-shadow:0 10px 25px rgba(0,0,0,.8);border:2px solid #fde68a;text-align:center}
+.cockpit-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.central-hub{background:radial-gradient(circle,#271713 0%,#111827 85%);border:2px solid var(--org);border-radius:12px;padding:10px 14px;margin-bottom:10px}.hub-title{font-size:14px;font-weight:800;color:#fed7aa}.claude-pill{background:rgba(217,119,87,.2);border:1px solid var(--org);color:#fdba74;font-size:10.5px;padding:2px 8px;border-radius:16px;font-weight:700}
+.hub-controls{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch;margin-top:6px}.hub-input{width:100%;background:#090d16;border:1px solid #9a3412;color:#fff;border-radius:7px;padding:7px 10px;font-size:12.5px;min-height:42px}
+.btn-hub{border:none;padding:8px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;color:#fff}.btn-hub-main{background:linear-gradient(135deg,#ea580c,#c2410c);border:1px solid #fdba74}.btn-hub-q1{background:#1d4ed8}.btn-hub-q2{background:#0e7490}.btn-hub-q3{background:#6d28d9}.btn-hub-q4{background:#047857}.btn-hub-pr{background:#b45309}
+.quadrant{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between}.q-q1{border-top:4px solid var(--q1)}.q-q2{border-top:4px solid var(--q2)}.q-q3{border-top:4px solid var(--q3)}.q-q4{border-top:4px solid var(--q4)}
+.q-header{margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid #1f2937}.q-title{font-size:13.5px;font-weight:800}.q-pos-badge{font-size:9.5px;font-weight:700;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:#1f2937;color:#cbd5e1}
+.form-group{margin-bottom:8px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}.form-row-3{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:6px;margin-bottom:6px;align-items:end}.form-row-4,.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+label{display:block;font-size:10.5px;font-weight:600;color:#cbd5e1;margin-bottom:2px}input:not([type=file]),select,textarea{width:100%;background:#090d16;border:1px solid #374151;color:#f3f4f6;padding:5px 8px;border-radius:6px;font-size:11.5px}textarea{resize:vertical;min-height:44px}.divider-step{margin:8px 0 6px;padding-top:6px;border-top:1px dashed #374151}.step-label{font-size:11px;font-weight:800;color:#93c5fd}
+.rich-editor{width:100%;background:#090d16;border:1.5px solid #3b82f6;color:#f3f4f6;padding:8px 10px;border-radius:7px;font-size:11.5px;height:100px;overflow-y:auto;line-height:1.4;margin-bottom:6px}.rich-editor:empty:before{content:attr(data-placeholder);color:#6b7280}.rich-editor table{width:100%;margin:4px 0;font-size:10.5px}.rich-editor th{background:#1e3a8a;color:#fff;padding:3px;border:1px solid #475569}.rich-editor td{padding:3px;border:1px solid #374151}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.btn{border:none;padding:7px 10px;border-radius:7px;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;color:#fff;flex:1}.btn-claude{background:linear-gradient(135deg,#d97757,#b45309);border:1px solid #fdba74}.btn-word{background:#2563eb}.btn-outlook{background:#0284c7}.btn-blocco-unico{background:linear-gradient(135deg,#0284c7,#1d4ed8);border:1px solid #38bdf8}.btn-followup{background:linear-gradient(135deg,#d97706,#b45309);border:1px solid #fde68a}.btn-excel{background:#059669}.btn-linkedin{background:#4f46e5}.btn-secondary{background:#374151;color:#e5e7eb;flex:0 0 auto}
+.days-bar{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:5px 0}.day-btn{background:#1f2937;border:1px solid #374151;color:#9ca3af;padding:4px 2px;border-radius:5px;font-size:10px;font-weight:700;cursor:pointer;text-align:center}.day-btn.active{background:var(--q3);color:#fff;border-color:#c4b5fd}.day-btn.has-content{border-bottom:3px solid #10b981}
+.status-pill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;background:rgba(16,185,129,.15);color:#34d399;border:1px solid #059669}.status-pill-warn{background:rgba(239,68,68,.15);color:#f87171;border:1px solid #dc2626}.single-emails-box{display:flex;flex-wrap:wrap;gap:4px;max-height:52px;overflow-y:auto;background:#090d16;border:1px solid #1e293b;border-radius:6px;padding:5px;margin-top:5px}.btn-single-mail{background:#1e293b;color:#38bdf8;border:1px solid #0284c7;border-radius:5px;padding:2px 7px;font-size:10.5px;font-weight:600;cursor:pointer}
+.history-panel{background:var(--card);border:1px solid #334155;border-top:3px solid #f59e0b;border-radius:10px;padding:12px;margin-top:4px}.history-title{font-size:12.5px;font-weight:800;color:#fde68a;display:flex;align-items:center;gap:6px}.history-table-wrap{max-height:190px;overflow-y:auto;border:1px solid #1f2937;border-radius:7px;background:#090d16;margin-top:8px}.history-table{width:100%;font-size:11.5px}.history-table th{background:#1e293b;color:#cbd5e1;text-align:left;padding:6px 8px;font-size:10.5px;position:sticky;top:0}.history-table td{padding:6px 8px;border-bottom:1px solid #1f2937;color:#e2e8f0}
+.badge-q1,.badge-q2,.badge-q3,.badge-q4{padding:2px 6px;border-radius:5px;font-size:10px;font-weight:700;background:rgba(59,130,246,.2);color:#93c5fd;border:1px solid #3b82f6}.badge-q2{color:#67e8f9;border-color:#06b6d4}.badge-q3{color:#c4b5fd;border-color:#8b5cf6}.badge-q4{color:#6ee7b7;border-color:#10b981}
+.kpi-card{background:#090d16;border:1px solid #334155;border-radius:8px;padding:10px;text-align:center}.kpi-card .kpi-label{font-size:10px;color:#9ca3af;margin-bottom:3px}.kpi-card .kpi-val{font-size:17px;font-weight:800;color:#fff}.contract-preview{background:#fff;color:#0f172a;padding:18px;border-radius:8px;max-height:46vh;overflow-y:auto;font-size:11.5px;line-height:1.45;border:2px solid #3b82f6}
+@media(max-width:768px){html,body{overflow-x:hidden!important;width:100%!important;padding:8px!important}#login-overlay{width:100vw!important;height:100vh!important;background-color:#060c18!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;padding:10px!important}body .login-box{margin-top:0;width:auto;min-width:195px;max-width:225px;padding:0;border-radius:9px;background:rgba(15,23,42,.88);border:1.5px solid var(--org)}body #mobile-login-trigger{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:7px 10px;color:#fff;font-size:10.8px;font-weight:800;cursor:pointer;white-space:nowrap}body #login-box-inner{display:none}body .login-box.mobile-open{width:94%;max-width:380px;padding:14px 16px 18px;background:rgba(15,23,42,.97)}body .login-box.mobile-open #mobile-login-trigger{padding:4px 6px 10px;margin-bottom:10px;border-bottom:1px solid #334155;color:#fde68a}body .login-box.mobile-open #login-box-inner{display:block}input,select,textarea,.hub-input{font-size:16px!important;min-height:40px}.topbar,.internal-nav,.q-header,.btn-row{flex-direction:column;align-items:stretch;gap:8px}.topbar>.flx:last-child,.internal-nav>.flx:first-child,.hub-controls>.flx,.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}.btn-top,.nav-tab-btn,.btn-hub,.btn-row .btn{width:100%;min-height:40px}.btn-hub-main{grid-column:1/-1}.cockpit-row,.form-row,.form-row-3,.form-row-4,.hub-controls{grid-template-columns:1fr;gap:8px}.history-table-wrap{overflow-x:auto}.history-table{min-width:540px}#toast{width:92%;max-width:360px}}
 </style>
 </head>
-<body>
-
-<!-- ================= OVERLAY LOGIN MULTI-REPARTO BLINDATO ================= -->
-<div id="loginOverlay">
-  <div id="loginBox">
-    <button type="button" id="btnToggleLogin" onclick="toggleLoginBox()">🟢 ACCESSO DASHBOARD</button>
-    <div id="loginFormWrap">
-      <div class="login-title">🛡️ AOM™ EXECUTIVE SECURITY GATE</div>
-      <select id="loginDept" class="login-field">
-        <option value="ADMIN">ADMIN (Principal Architect)</option>
-        <option value="DEMO">DEMO (Executive Presentation)</option>
-        <option value="SALES">SALES (B2B & CPQ Desk)</option>
-        <option value="LEAN">LEAN (Operations & Kaizen)</option>
-      </select>
-      <input type="password" id="loginPass" class="login-field" placeholder="Codice di Accesso..." onkeydown="if(event.key==='Enter')doLogin()">
-      <button type="button" class="btn-enter" onclick="doLogin()">SBLOCCA CRUSCOTTO</button>
-      <div id="loginMsg"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= HEADER ISTITUZIONALE ================= -->
-<header>
-  <div class="brand-wrap">
-    <h1>🛡️ AOM™ COMMAND CENTER — ZERO-SERVER ENTERPRISE SUITE</h1>
-    <p>Dott. José Sala | CERN/Zenodo Global Record ORCID: 0009-0008-3390-8150 | MoR: Remotify.co OÜ (EE102524840)</p>
-  </div>
-  <div class="top-badges">
-    <span id="roleBadge" class="badge badge-gold">REPARTO: NON AUTENTICATO</span>
-    <span id="aiStatusBadge" class="badge badge-green">⚡ Motore Autonomo Locale + Gemini Ready</span>
-    <button class="btn-top" onclick="exportBackupJSON()">📥 Backup .JSON</button>
-    <button class="btn-top" onclick="document.getElementById('importFile').click()">📤 Ripristina .JSON</button>
-    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackupJSON(event)">
-    <button class="btn-top" onclick="doLogout()">🔒 Blocca</button>
-  </div>
+<body oncontextmenu="return blk(event,'Tasto Destro')">
+<div id="login-overlay"><div class="login-box" id="login-box-card">
+<div id="mobile-login-trigger" onclick="togM()"><span id="mobile-login-label">🟢 ACCESSO DASHBOARD</span><span id="mobile-login-arrow">▾</span></div>
+<div id="login-box-inner">
+<span class="login-badge">🛡️ PROTECTED IP • CERN ORCID 0009-0008-3390-8150</span>
+<h2>AOM™ Command Center</h2><p>Autonomous Operations Matrix – Dr. José Sala</p>
+<div class="login-field"><label>Profilo / Reparto Autorizzato</label><select id="login-user"><option value="ADMIN">👑 Dott. José Sala (Direzione / Admin)</option><option value="DEMO">🏢 Ospite Demo Aziendale B2B (Tracciato)</option><option value="SALES">📧 Reparto Commerciale &amp; Marketing</option><option value="LEAN">🌍 Reparto Operations &amp; ESG</option></select></div>
+<div class="login-field"><label>Nome, Cognome &amp; Azienda (Audit Log Obbligatorio)</label><input type="text" id="login-visitor" placeholder="Es. Mario Rossi - Azienda SpA" autocomplete="off"></div>
+<div class="login-field"><label>Password di Sicurezza</label><input type="password" id="login-pass" placeholder="Codice riservato..." autocomplete="off" onkeydown="if(event.key==='Enter'||event.keyCode===13)doLogin()"></div>
+<button type="button" class="btn-login" onclick="doLogin()">🔓 ACCEDI ALLA CABINA DI PILOTAGGIO</button>
+<div id="login-error">⚠️ Credenziali errate o Nominativo mancante!</div>
+<div class="ip-shield-note">FUTURARCH™ &bull; AOM™ Architecture. Deposito CERN Zenodo ORCID: 0009-0008-3390-8150. Vietata la copia o estensione non autorizzata a terzi/fornitori (Penale € 250.000 ex art. 1382 c.c.).</div>
+<div style="margin-top:10px;border-top:1px solid #374151;padding-top:6px"><button type="button" class="btn-top" style="font-size:10px;padding:3px 7px" onclick="$('bg-file-picker').click()">🖼️ Ricarica Sfondo dal PC</button><input type="file" id="bg-file-picker" accept="image/*" style="display:none" onchange="setBg(event)"></div>
+</div></div></div>
+<div id="toast"></div>
+<header class="topbar flx">
+<div class="brand-title flx"><span class="brand-badge">AOM™ COMMAND CENTER 2027</span><div><h1>Autonomous Operations Matrix &bull; Dr. José Sala</h1><p>Protected IP (CERN ORCID: 0009-0008-3390-8150) &bull; Zero-Server AI-to-Office 365 Architecture</p></div></div>
+<div class="flx"><button id="btn-cover-status" class="btn-top" onclick="$('coverImageInput').click()">🖼️ Imposta Copertina Word</button><input type="file" id="coverImageInput" accept="image/*" style="display:none" onchange="loadCov(event)"><button class="btn-top" onclick="expJ()">💾 Esporta (.json)</button><button class="btn-top" onclick="$('importJsonInput').click()">📂 Carica (.json)</button><input type="file" id="importJsonInput" accept=".json" style="display:none" onchange="impJ(event)"><button class="btn-top" style="border-color:#f59e0b;color:#fde68a" onclick="logout()">🔒 Blocca (Esci)</button></div>
 </header>
-
-<div class="container">
-
-  <!-- ================= 🟠 NUCLEO CENTRALE NLP — AOM™ EXECUTIVE ROUTER (TASK 2) ================= -->
-  <section class="nlp-router">
-    <div class="nlp-header">
-      <div class="nlp-title">
-        🟠 NUCLEO CENTRALE NLP – AOM™ EXECUTIVE ROUTER (COMPILAZIONE AUTOMATICA 4 QUADRANTI + CPQ)
-      </div>
-      <div class="nlp-controls">
-        <button type="button" class="btn-gemini" id="btnGeminiKey" onclick="cfgGemini()">🔑 Connetti Gemini AI</button>
-        <button type="button" class="btn-top" onclick="demoFillNLP()">⚡ Carica Comando B2B Demo</button>
-      </div>
-    </div>
-    <div class="nlp-bar">
-      <input type="text" id="nlpInput" placeholder="Scrivi qui l'ordine strategico (es: 'Prepara campagna AOM Zero-Server per 50 CFO manifatturieri, dispensa Lean/AOM con tabella KPI, 7 post LinkedIn, dossier ESG e preventivo 5 giornate per Metallurgica Rossi SpA a 1200 euro/gg')..." onkeydown="if(event.key==='Enter')runNLP()">
-      <button type="button" class="btn-nlp-run" id="btnRunNLP" onclick="runNLP()">🎯 Esegui & Smista</button>
-    </div>
-    <div id="nlpLog"></div>
-  </section>
-
-  <!-- ================= GRIGLIA 4 QUADRANTI OPERATIVI ================= -->
-  <div class="grid-4q">
-
-    <!-- ================= QUADRANTE 1: DISPENSA WORD & FORMAZIONE ================= -->
-    <div class="q-card q1" id="boxQ1">
-      <div class="q-head">
-        <h2>📘 QUADRANTE 1 — DISPENSA WORD, TABELLE KPI & EXECUTIVE EDUCATION</h2>
-        <span class="badge">AyNova Academy</span>
-      </div>
-      <div class="row-2">
-        <div>
-          <label>Titolo Dispensa / Monografia</label>
-          <input type="text" id="q1_title" placeholder="Es: Architettura AOM™ Zero-Server & Lean Operations">
-        </div>
-        <div>
-          <label>Modulo / Target Executive</label>
-          <input type="text" id="q1_mod" placeholder="Es: Executive Master Operations & CFO / IT Governance">
-        </div>
-      </div>
-      <div>
-        <label>Testo Completo Dispensa (Supporta Tabelle Markdown/HTML convertite in Tabelle Word native)</label>
-        <textarea id="q1_body" rows="8" placeholder="Il Nucleo Centrale NLP compilerà qui la dispensa completa strutturata in capitoli, framework operativi e tabelle KPI..."></textarea>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-cyan" onclick="exportQ1Word()">📄 Genera Dispensa Word (.doc)</button>
-        <button type="button" class="btn btn-green" onclick="saveTask('Q1', true)">💾 Salva Task & 🧹 Pulisci</button>
-        <button type="button" class="btn btn-dark" onclick="clearQ1()">🧹 Svuota</button>
-      </div>
-    </div>
-
-    <!-- ================= QUADRANTE 2: MOTORE EMAIL OUTLOOK + SOLLECITI + EXCEL ================= -->
-    <div class="q-card q2" id="boxQ2">
-      <div class="q-head">
-        <h2>📨 QUADRANTE 2 — MOTORE EMAIL OUTLOOK BLOCCO UNICO & SOLLECITI 1-CLICK</h2>
-        <span class="badge badge-gold">Two-Stage Commit + Report Excel</span>
-      </div>
-      <div class="row-3">
-        <div>
-          <label>Nome Blocco / Campagna</label>
-          <input type="text" id="q2_campName" placeholder="Es: Blocco 5 - 50 PMI Direzione">
-        </div>
-        <div>
-          <label>Allegato su Desktop</label>
-          <input type="text" id="q2_att" value="Dashboard.pdf">
-        </div>
-        <div>
-          <label>Seleziona Firma Istituzionale</label>
-          <select id="q2_sig">
-            <option value="2">🏛️ Firma 2: Corporate CERN, FUTURARCH™ & WEF UpLink</option>
-            <option value="1">🎓 Firma 1: Formazione & AyNova (GIF nativa Outlook)</option>
-          </select>
-        </div>
-      </div>
-      <div class="row-2">
-        <div>
-          <label>Destinatari (Separati da virgola, punto e virgola o a capo — Zero info@)</label>
-          <textarea id="q2_to" rows="2" placeholder="direzione@azienda1.it; cfo@azienda2.it; commerciale@azienda3.com"></textarea>
-        </div>
-        <div>
-          <label>Oggetto Email + Data 1° Invio (per Solleciti)</label>
-          <input type="text" id="q2_subj" placeholder="Oggetto della comunicazione B2B..." style="margin-bottom:6px;">
-          <input type="text" id="q2_origDate" placeholder="Data 1° invio (auto-compilata dal Follow-Up)">
-        </div>
-      </div>
-      <div>
-        <label>Corpo Email B2B (Verticale sul Cruscotto AOM™ Zero-Server)</label>
-        <textarea id="q2_body" rows="6" placeholder="Testo dell'email commerciale o di sollecito..."></textarea>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-gold" onclick="genBat(false)">🚀 LANCIA BLOCCO OUTLOOK (.BAT)</button>
-        <button type="button" class="btn btn-orange" onclick="genBat(true)">🔄 SOLLECITO 1-CLICK (+ Report Excel)</button>
-        <button type="button" class="btn btn-green" onclick="saveQ2AndClean()">💾 Salva Task & 🧹 Pulisci</button>
-        <button type="button" class="btn btn-dark" onclick="cleanQ2()">🧹 Svuota Modulo</button>
-      </div>
-    </div>
-
-    <!-- ================= QUADRANTE 3: PIANO EDITORIALE 7 POST LINKEDIN (LUN-DOM) ================= -->
-    <div class="q-card q3" id="boxQ3">
-      <div class="q-head">
-        <h2>📢 QUADRANTE 3 — PIANO EDITORIALE LINKEDIN 7 GIORNI (LUN-DOM)</h2>
-        <span class="badge">Algoritmo Reach 3x (Max 3 Hashtag)</span>
-      </div>
-      <div>
-        <label>Focus Strategico Settimanale</label>
-        <input type="text" id="q3_topic" placeholder="Es: Eliminazione Canoni SaaS, Architettura AOM Zero-Server & Governance OEE">
-      </div>
-      <div class="li-days-grid">
-        <div class="li-day-box">
-          <div class="li-day-head">
-            <span class="li-day-tag">📅 LUNEDÌ — Vision & Disruption</span>
-            <div>
-              <button type="button" class="btn btn-purple" style="padding:3px 8px;font-size:10px;" onclick="copyLI(0)">📋 Copia Post</button>
-              <button type="button" class="btn btn-dark" style="padding:3px 8px;font-size:10px;" onclick="copyLIComment(0)">💬 1° Commento AyNova</button>
-            </div>
-          </div>
-          <textarea id="li_0" placeholder="Post Lunedì..."></textarea>
-        </div>
-        <div class="li-day-box">
-          <div class="li-day-head">
-            <span class="li-day-tag">📅 MARTEDÌ — Deep Tech & Zero-Server</span>
-            <div>
-              <button type="button" class="btn btn-purple" style="padding:3px 8px;font-size:10px;" onclick="copyLI(1)">📋 Copia Post</button>
-              <button type="button" class="btn btn-dark" style="padding:3px 8px;font-size:10px;" onclick="copyLIComment(1)">💬 1° Commento AyNova</button>
-            </div>
-          </div>
-          <textarea id="li_1" placeholder="Post Martedì..."></textarea>
-        </div>
-        <div class="li-day-box">
-          <div class="li-day-head">
-            <span class="li-day-tag">📅 MERCOLEDÌ — Lean/Kaizen & Cost Reduction</span>
-            <div>
-              <button type="button" class="btn btn-purple" style="padding:3px 8px;font-size:10px;" onclick="copyLI(2)">📋 Copia Post</button>
-              <button type="button" class="btn btn-dark" style="padding:3px 8px;font-size:10px;" onclick="copyLIComment(2)">💬 1° Commento AyNova</button>
-            </div>
-          </div>
-          <textarea id="li_2" placeholder="Post Mercoledì..."></textarea>
-        </div>
-        <div class="li-day-box">
-          <div class="li-day-head">
-            <span class="li-day-tag">📅 GIOVEDÌ — Caso Studio & ROI Misurabile</span>
-            <div>
-              <button type="button" class="btn btn-purple" style="padding:3px 8px;font-size:10px;" onclick="copyLI(3)">📋 Copia Post</button>
-              <button type="button" class="btn btn-dark" style="padding:3px 8px;font-size:10px;" onclick="copyLIComment(3)">💬 1° Commento AyNova</button>
-            </div>
-          </div>
-          <textarea id="li_3" placeholder="Post Giovedì..."></textarea>
-        </div>
-        <div class="li-day-box">
-          <div class="li-day-head">
-            <span class="li-day-tag">📅 VENERDÌ — Cybersecurity & Tutela IP</span>
-            <div>
-              <button type="button" class="btn btn-purple" style="padding:3px 8px;font-size:10px;" onclick="copyLI(4)">📋 Copia Post</button>
-              <button type="button" class="btn btn-dark" style="padding:3px 8px;font-size:10px;" onclick="copyLIComment(4)">💬 1° Commento AyNova</button>
-            </div>
-          </div>
-          <textarea id="li_4" placeholder="Post Venerdì..."></textarea>
-        </div>
-        <div class="li-day-box">
-          <div class="li-day-head">
-            <span class="li-day-tag">📅 SABATO — Executive Book & CERN/Zenodo Research</span>
-            <div>
-              <button type="button" class="btn btn-purple" style="padding:3px 8px;font-size:10px;" onclick="copyLI(5)">📋 Copia Post</button>
-              <button type="button" class="btn btn-dark" style="padding:3px 8px;font-size:10px;" onclick="copyLIComment(5)">💬 1° Commento AyNova</button>
-            </div>
-          </div>
-          <textarea id="li_5" placeholder="Post Sabato..."></textarea>
-        </div>
-        <div class="li-day-box">
-          <div class="li-day-head">
-            <span class="li-day-tag">📅 DOMENICA — Strategic Outlook Della Settimana</span>
-            <div>
-              <button type="button" class="btn btn-purple" style="padding:3px 8px;font-size:10px;" onclick="copyLI(6)">📋 Copia Post</button>
-              <button type="button" class="btn btn-dark" style="padding:3px 8px;font-size:10px;" onclick="copyLIComment(6)">💬 1° Commento AyNova</button>
-            </div>
-          </div>
-          <textarea id="li_6" placeholder="Post Domenica..."></textarea>
-        </div>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-purple" onclick="exportQ3Word()">📄 Esporta Piano 7 Giorni (.doc)</button>
-        <button type="button" class="btn btn-green" onclick="saveTask('Q3', true)">💾 Salva Task & 🧹 Pulisci</button>
-        <button type="button" class="btn btn-dark" onclick="clearQ3()">🧹 Svuota</button>
-      </div>
-    </div>
-
-    <!-- ================= QUADRANTE 4: DOSSIER CLIMA/ESG + CPQ & CONTRATTO MOR ================= -->
-    <div class="q-card q4" id="boxQ4">
-      <div class="q-head">
-        <h2>🌍 QUADRANTE 4 — DOSSIER CLIMA/ESG & SIMULATORE CPQ / CONTRATTO MoR ESTONIA</h2>
-        <span class="badge badge-green">Remotify.co OÜ — Reverse Charge 0%</span>
-      </div>
-      <div class="row-2">
-        <div>
-          <label>Titolo Dossier ESG / Decarbonizzazione & Operations</label>
-          <input type="text" id="q4_title" placeholder="Es: Dossier ESG, Scope 1-2-3 & Resource Efficiency">
-        </div>
-        <div>
-          <label>Ente / Corporate Destinataria</label>
-          <input type="text" id="q4_org" placeholder="Es: Board of Directors / Sustainability Committee">
-        </div>
-      </div>
-      <div>
-        <label>Contenuto Dossier Strategico Clima & Operations</label>
-        <textarea id="q4_body" rows="4" placeholder="Analisi tecnica ESG, metriche di decarbonizzazione e impatto operativo..."></textarea>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-green" onclick="exportQ4Word()">🌍 Esporta Dossier Clima (.doc)</button>
-        <button type="button" class="btn btn-dark" onclick="saveTask('Q4', true)">💾 Salva Dossier & 🧹 Pulisci</button>
-      </div>
-
-      <!-- SIMULATORE PREVENTIVI CPQ & LETTERA D'INCARICO B2B MOR ESTONIA -->
-      <div class="mor-box">
-        <div class="mor-title">⚖️ SIMULATORE PREVENTIVI CPQ & LETTERA D'INCARICO BLINDATA (MoR Remotify.co OÜ - P.IVA EE102524840)</div>
-        <div class="row-3">
-          <div>
-            <label>Ragione Sociale Cliente B2B</label>
-            <input type="text" id="cpq_client" placeholder="Es: Rossi Industrial SpA">
-          </div>
-          <div>
-            <label>P.IVA / VAT Cliente</label>
-            <input type="text" id="cpq_piva" placeholder="Es: IT01234567890">
-          </div>
-          <div>
-            <label>Sede Legale Cliente</label>
-            <input type="text" id="cpq_addr" placeholder="Es: Via Manzoni 10, Milano">
-          </div>
-        </div>
-        <div class="row-3" style="margin-top:6px;">
-          <div>
-            <label>Giornate / Licenze</label>
-            <input type="number" id="cpq_days" value="5" min="1" oninput="calcCPQ()">
-          </div>
-          <div>
-            <label>Tariffa Giornaliera (€)</label>
-            <input type="number" id="cpq_rate" value="1200" min="100" step="50" oninput="calcCPQ()">
-          </div>
-          <div>
-            <label>Codice Promo (es. FIRSTFREE)</label>
-            <input type="text" id="cpq_bonus" placeholder="FIRSTFREE = 1ª gg omaggio" oninput="calcCPQ()">
-          </div>
-        </div>
-        <div style="margin-top:6px;">
-          <label>Oggetto Fornitura (Licenza Cruscotto AOM™ Custom + Executive Advisory)</label>
-          <input type="text" id="cpq_desc" value="Licenza d'uso Enterprise AOM™ Command Center Zero-Server + Customizzazione Flussi & Executive Training">
-        </div>
-        <div id="cpq_total_box" class="cpq-result">
-          Imponibile B2B: € 6.000,00 | IVA 0% (Reverse Charge Art. 17 / TD17) | Totale Bonifico SEPA Anticipato: € 6.000,00
-        </div>
-        <div class="btn-row" style="margin-top:8px;">
-          <button type="button" class="btn btn-gold" onclick="exportCPQWord()">💶 Genera Preventivo CPQ (.doc)</button>
-          <button type="button" class="btn btn-orange" onclick="exportMoRWord()">⚖️ Genera Lettera d'Incarico MoR (.doc)</button>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ================= REGISTRO STORICO CAMPAGNE & SOLLECITI 1-CLICK ================= -->
-  <section class="panel-bottom">
-    <div class="panel-head">
-      <h3>📚 REGISTRO STORICO CAMPAGNE & TASK (CON PULSANTE ARANCIONE 🔄 FOLLOW-UP IN THREAD)</h3>
-      <div class="btn-row">
-        <button type="button" class="btn btn-red" onclick="clearAllHistory()">🗑️ Svuota Storico</button>
-      </div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Data / Ora</th>
-            <th>Quadrante</th>
-            <th>Titolo / Campagna</th>
-            <th>Dettagli / Destinatari</th>
-            <th>Azioni Rapide & Follow-Up</th>
-          </tr>
-        </thead>
-        <tbody id="histBody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= REGISTRO ACCESSI & CYBERSECURITY AUDIT ================= -->
-  <section class="panel-bottom">
-    <div class="panel-head">
-      <h3>🛡️ REGISTRO ACCESSI MULTI-REPARTO & AUDIT TRAIL</h3>
-      <button type="button" class="btn btn-dark" onclick="clearSecLog()">🧹 Pulisci Log Accessi</button>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Timestamp</th>
-            <th>Reparto</th>
-            <th>Esito</th>
-            <th>Dettaglio Sicurezza</th>
-          </tr>
-        </thead>
-        <tbody id="secLogBody"></tbody>
-      </table>
-    </div>
-  </section>
-
+<nav class="internal-nav flx">
+<div class="flx"><button id="tab-btn-main" class="nav-tab-btn active" onclick="goV('main')">🎛️ 1. Plancia Principale</button><button id="tab-btn-prev" class="nav-tab-btn" onclick="goV('prev')">📊 2. Simulatore Preventivi CPQ</button><button id="tab-btn-lett" class="nav-tab-btn" onclick="goV('lett')">⚖️ 3. Lettera d'Incarico MoR</button><button id="tab-btn-logs" class="nav-tab-btn" onclick="goV('logs')">🛡️ 4. Registro Accessi (<span id="nav-log-count">0</span>)</button></div>
+<div class="user-active-pill" id="active-user-display">👤 Utente: Dott. José Sala</div>
+</nav>
+<div id="vista-main">
+<div class="cockpit-row">
+<section class="quadrant q-q1" id="box-q1"><div>
+<div class="q-header flx"><div class="q-title" style="color:#60a5fa">📘 1. FABBRICA DISPENSE B2B (Claude ➔ Word + Copertina A4)</div><span class="q-pos-badge">Alto a Sinistra</span></div>
+<div class="form-row"><div><label>Titolo Dispensa</label><input type="text" id="q1-titolo"></div><div><label>Settore Cliente</label><input type="text" id="q1-settore"></div></div>
+<div class="form-row"><div><label>Taglio Documento</label><select id="q1-formato"><option value="Dispensa Operativa Completa (Teoria + Casi + Tabelle)">Dispensa Operativa Completa</option><option value="Playbook Manageriale per Direzione e Capi Reparto">Playbook Manageriale Direzione</option><option value="Manuale Pratico Passo-Passo con Tabelle Operative">Manuale Pratico Passo-Passo</option></select></div><div><label>Destinatari</label><input type="text" id="q1-target"></div></div>
+<div class="form-group"><label>Istruzioni Specifiche</label><input type="text" id="q1-note"></div>
+<div class="btn-row"><button class="btn btn-claude" onclick="askAI(1)">🟠 PASSO 1: Copia Master Prompt Dispensa &amp; Apri Claude</button></div>
+<div class="divider-step flx"><span class="step-label">⬇️ PASSO 2: Clicca sotto, premi CTRL+V e scarica WORD:</span><div class="flx"><button class="btn-top" style="padding:2px 7px;font-size:10px" onclick="$('coverImageInput').click()">🖼️ Copertina</button><button class="btn-top" style="padding:2px 7px;font-size:10px" onclick="clrEd('q1-output')">🧹 Svuota</button></div></div>
+<div id="q1-output" class="rich-editor" contenteditable="true" data-placeholder="Incolla qui la dispensa (CTRL+V)..." onpaste="onPaste(event,'q1-output')"></div>
+<div class="btn-row"><button class="btn btn-word" onclick="expW1()">📄 PASSO 2: Scarica Dispensa in WORD (.doc) + Salva Storico</button></div>
+</div></section>
+<section class="quadrant q-q2" id="box-q2"><div>
+<div class="q-header flx"><div class="q-title" style="color:#22d3ee">📧 2. CENTRALE EMAIL B2B &amp; FOLLOW-UP THREAD OUTLOOK</div><div class="flx"><button class="btn-top" style="padding:2px 7px;font-size:10px;border-color:#f59e0b;color:#fde68a" onclick="clrQ2(true)">🧹 Svuota Modulo</button><span class="q-pos-badge">Alto a Destra</span></div></div>
+<div class="form-group"><div class="flx"><label style="margin:0">1. Lista Email (Incolla o Carica File Excel):</label><div class="flx"><button class="btn-top" style="padding:2px 8px;font-size:10px;background:#059669;border-color:#10b981;color:#fff" onclick="$('q2-excel-import').click()">📊 Carica Excel (.xlsx/.xls/.csv)</button><input type="file" id="q2-excel-import" accept=".xlsx,.xls,.csv,.txt" style="display:none" onchange="digXls(event)"><span id="q2-warn" class="status-pill status-pill-warn" style="display:none">0 Refusi</span><span id="q2-counter" class="status-pill">0 Email valide</span></div></div><textarea id="q2-emails" oninput="updCnt()"></textarea></div>
+<div class="form-row"><div><label>2. Oggetto Email B2B</label><input type="text" id="q2-subject"></div><div><label>Azione Blocco Unico (Vecchio Outlook)</label><select id="q2-batch-mode"><option value="SEND">🚀 INVIA SUBITO TUTTE IN AUTOMATICO (1-Click)</option><option value="DISPLAY">👁️ APRI TUTTE LE FINESTRE SU SCHERMO (Test)</option><option value="SAVE">🛡️ SALVA TUTTE NELLE BOZZE DI OUTLOOK</option></select></div></div>
+<div class="form-group"><label style="color:#fde68a">3. Scegli Firma Email da Applicare nel Blocco Unico:</label><select id="q2-sig-mode" style="border-color:#0284c7;color:#38bdf8;font-weight:700"><option value="OUTLOOK_NATIVE">🎓 Firma 1: Formazione &amp; AyNova (Usa Firma Dinamica con GIF già in Outlook)</option><option value="CERN_CORPORATE">🏛️ Firma 2: Corporate CERN, FUTURARCH™ &amp; WEF UpLink (Tabella HTML + Disclaimer)</option></select></div>
+<div class="form-group"><div class="flx"><label>4. Corpo Email (o Testo di Sollecito Follow-Up):</label><button class="btn-top" style="padding:2px 7px;font-size:10px;border-color:#d97757;color:#fdba74" onclick="askAI(2)">🟠 Fai scrivere a Claude</button></div><textarea id="q2-body" style="min-height:46px"></textarea></div>
+<div class="form-row-3"><div><label>5. File Allegato</label><input type="file" id="q2-file-picker" style="font-size:10.5px;padding:3px" onchange="onAtt(event)"></div><div><label>Stato Allegato:</label><input type="text" id="q2-attachment-name" readonly placeholder="⚠️ Scegli file" style="background:#1e293b;color:#fbbf24;font-weight:700"></div><div><label>Estensione:</label><select id="q2-ext"><option value="eml">.eml (Vecchio Outlook)</option><option value="msg">.msg</option><option value="mht">.mht</option></select></div></div>
+<div class="btn-row"><button class="btn btn-blocco-unico" onclick="genBat(false)">⚡ 1° INVIO BLOCCO UNICO</button><button class="btn btn-followup" onclick="genBat(true)">🔄 SOLLECITO 1-CLICK (+ Report Excel)</button><button class="btn btn-excel" style="flex:0 0 auto" onclick="saveAndClearQ2()">💾 Salva Task &amp; 🧹 Pulisci</button><button class="btn btn-secondary" onclick="genAllEml()">✉️ .eml</button><button class="btn btn-excel" style="flex:0 0 auto;background:#0e7490" onclick="expXlsMail()">📊 Excel</button></div>
+<div id="q2-single-buttons" class="single-emails-box" style="display:none"></div>
+</div></section>
 </div>
-
-<footer>
-  <div>AOM™ Command Center — Enterprise Zero-Server Architecture | Dott. José Sala</div>
-  <div id="dna-lock" style="font-size:10px; color:#64748b; margin-top:4px;">
-    DNA CRITTOGRAFICO: FUTURARCH-IP-SLAJSO78L20Z605O-ORCID-0009-0008-3390-8150 | Portale Ufficiale: https://aynovaacademy.github.io/AyNova-Academy/en/
-  </div>
-</footer>
+<section class="central-hub">
+<div class="flx"><div class="hub-title">🟠 NUCLEO CENTRALE NLP – AOM™ EXECUTIVE ROUTER</div><div class="flx"><button type="button" id="btn-ai-key" class="btn-top" style="border-color:#10b981;color:#6ee7b7" onclick="setKey()">🔑 Connetti Gemini AI</button><span class="claude-pill">⚡ Esempio: "Preventivo Attal SpA corso AI 12 ore 8 persone 1950 euro"</span></div></div>
+<div class="hub-controls"><textarea id="central-prompt-input" class="hub-input"></textarea>
+<div class="flx"><button class="btn-hub btn-hub-main" onclick="smista('AUTO')">🎯 Esegui &amp; Smista</button><button id="hub-btn-q1" class="btn-hub btn-hub-q1" onclick="smista(1)">📘 Q1 Dispensa</button><button id="hub-btn-q2" class="btn-hub btn-hub-q2" onclick="smista(2)">📧 Q2 Email</button><button id="hub-btn-q3" class="btn-hub btn-hub-q3" onclick="smista(3)">📱 Q3 7 Post</button><button id="hub-btn-q4" class="btn-hub btn-hub-q4" onclick="smista(4)">🌍 Q4 Clima</button><button class="btn-hub btn-hub-pr" onclick="smista('PREV')">📊 ➔ Preventivo</button><button class="btn-hub btn-hub-q3" onclick="smista('LETT')">⚖️ ➔ Lettera MoR</button></div></div>
+</section>
+<div class="cockpit-row">
+<section class="quadrant q-q3" id="box-q3"><div>
+<div class="q-header flx"><div class="q-title" style="color:#a78bfa">📱 3. PIANO EDITORIALE 7 POST LINKEDIN</div><span class="q-pos-badge">Basso a Sinistra</span></div>
+<div class="form-row"><div><label>Tema della Settimana</label><input type="text" id="q3-tema"></div><div><label>Call to Action (CTA)</label><input type="text" id="q3-cta"></div></div>
+<div class="btn-row"><button class="btn btn-claude" onclick="askAI(3)">🟠 PASSO 1: Genera Master Prompt "7 Post della Settimana" &amp; Apri Claude</button></div>
+<div class="divider-step flx"><span class="step-label" style="color:#c4b5fd">⬇️ PASSO 2: Incolla i 7 Post e clicca "⚡ Smista":</span><button class="btn-top" style="padding:2px 8px;font-size:10px;background:#6d28d9;color:#fff" onclick="smista7()">⚡ Smista nei 7 Giorni</button></div>
+<textarea id="q3-raw-input" style="min-height:40px;margin-bottom:4px"></textarea>
+<div class="days-bar" id="days-bar"><button class="day-btn active" onclick="selD(0)">LUN</button><button class="day-btn" onclick="selD(1)">MAR</button><button class="day-btn" onclick="selD(2)">MER</button><button class="day-btn" onclick="selD(3)">GIO</button><button class="day-btn" onclick="selD(4)">VEN</button><button class="day-btn" onclick="selD(5)">SAB</button><button class="day-btn" onclick="selD(6)">DOM</button></div>
+<textarea id="q3-day-editor" style="min-height:62px;margin-bottom:5px" oninput="updP()"></textarea>
+<div class="btn-row"><button class="btn btn-linkedin" onclick="cpLI()">📋 Copia Post del Giorno &amp; Apri LinkedIn</button><button class="btn btn-secondary" onclick="cpP()">📄 Solo Copia</button></div>
+</div></section>
+<section class="quadrant q-q4" id="box-q4"><div>
+<div class="q-header flx"><div class="q-title" style="color:#34d399">🌍 4. PROGETTI CLIMA, ESG &amp; CRUSCOTTO EXCEL 15 COLONNE</div><span class="q-pos-badge">Basso a Destra</span></div>
+<div class="form-row"><div><label>Titolo Progetto / Azienda</label><input type="text" id="q4-titolo"></div><div><label>Area Strategica Clima &amp; ESG</label><select id="q4-area"><option value="Lean Green & Decarbonizzazione Operativa (CO2 + Sprechi)">Lean Green &amp; Decarbonizzazione (CO2 + Sprechi)</option><option value="Economia Circolare & Sostenibilità Supply Chain">Economia Circolare &amp; Supply Chain</option><option value="Change Management & Transizione Sostenibile (ESG)">Change Management &amp; ESG</option><option value="Adattamento Climatico & Resilienza Operativa">Adattamento Climatico &amp; Resilienza</option></select></div></div>
+<div class="form-group"><label>Obiettivi Misurabili</label><input type="text" id="q4-note"></div>
+<div class="btn-row"><button class="btn btn-claude" onclick="askAI(4)">🟠 PASSO 1: Genera Master Prompt "Progetto Clima" &amp; Apri Claude</button></div>
+<div class="divider-step flx"><span class="step-label" style="color:#6ee7b7">⬇️ PASSO 2: Clicca sotto, premi CTRL+V e scarica Word / Excel:</span><button class="btn-top" style="padding:2px 7px;font-size:10px" onclick="clrEd('q4-output')">🧹 Svuota</button></div>
+<div id="q4-output" class="rich-editor" contenteditable="true" style="border-color:#10b981" data-placeholder="Incolla qui il Progetto Clima (CTRL+V)..." onpaste="onPaste(event,'q4-output')"></div>
+<div class="btn-row"><button class="btn btn-word" onclick="expW4()">📗 Scarica Dossier WORD (.doc) con Copertina</button><button class="btn btn-excel" onclick="expX4()">📊 Scarica Cruscotto Clima EXCEL (.xls)</button></div>
+</div></section>
+</div>
+<section class="history-panel">
+<div class="flx"><div class="history-title"><span>🗂️ REGISTRO STORICO CRONOLOGICO PROGETTI &amp; ATTIVITÀ (.JSON LOCALE ZERO-CLOUD)</span><span id="history-count-badge" class="status-pill">0 Progetti</span></div><div class="flx"><button class="btn-top" onclick="expJ()">💾 Scarica Storico (.json)</button><button class="btn-top" onclick="$('importJsonInput').click()">📂 Carica (.json)</button><button class="btn-top" style="border-color:#dc2626;color:#fca5a5" onclick="clrH()">🗑️ Svuota</button></div></div>
+<div class="history-table-wrap"><table class="history-table"><thead><tr><th style="width:110px">Giorno/Mese/Anno</th><th style="width:65px">Ora</th><th style="width:180px">Quadrante / Attività</th><th>Titolo del Progetto / Dispensa / Campagna</th><th style="width:230px;text-align:right">Azioni</th></tr></thead><tbody id="history-tbody"></tbody></table></div>
+</section>
+</div>
+<div id="vista-prev" style="display:none"><section class="quadrant q-q1">
+<div class="q-header flx"><div class="q-title" style="color:#60a5fa">📊 SIMULATORE PREVENTIVI CPQ B2B</div><span class="status-pill">🎁 Bonus FIRSTFREE</span></div>
+<div class="form-row-4"><div><label>Azienda Cliente</label><input type="text" id="prev-cliente" oninput="calcP()"></div><div><label>Titolo Progetto B2B</label><input type="text" id="prev-titolo" oninput="calcP()"></div><div><label>Modalità Quotazione</label><select id="prev-mode" onchange="calcP()"><option value="FORFAIT">1. Forfait a Corpo</option><option value="AULA">2. Tariffa Oraria d'Aula</option><option value="PERSONA">3. Tariffa per Persona</option></select></div><div><label>Commissione MoR</label><select id="prev-mor-fee" onchange="calcP()"><option value="FIRSTFREE">🎁 Bonus FIRSTFREE (0% primi 2.000 €)</option><option value="STANDARD">Scaglioni Standard (4%..2.5%)</option><option value="XOLO">Xolo Go OÜ Backup (5%)</option></select></div></div>
+<div class="form-row-4"><div><label>Importo (€)</label><input type="number" id="prev-importo" oninput="calcP()"></div><div><label>Monte Ore</label><input type="number" id="prev-ore" oninput="calcP()"></div><div><label>N. Partecipanti</label><input type="number" id="prev-partecipanti" oninput="calcP()"></div><div><label>Ore Assessment</label><input type="number" id="prev-assessment" oninput="calcP()"></div></div>
+<div class="kpi-grid"><div class="kpi-card" style="border-color:#3b82f6"><div class="kpi-label">TOTALE FATTURA (IVA 0%)</div><div class="kpi-val" id="kpi-lordo" style="color:#60a5fa">€ 0,00</div></div><div class="kpi-card" style="border-color:#f59e0b"><div class="kpi-label">COMMISSIONE MoR</div><div class="kpi-val" id="kpi-fee" style="color:#fbbf24">€ 0,00 (0%)</div></div><div class="kpi-card" style="border-color:#10b981"><div class="kpi-label">NETTO REVOLUT EUR</div><div class="kpi-val" id="kpi-netto" style="color:#34d399">€ 0,00</div></div><div class="kpi-card" style="border-color:#8b5cf6"><div class="kpi-label">NETTO/ORA &amp; PERSONA</div><div class="kpi-val" id="kpi-oraria" style="color:#c4b5fd;font-size:15px">€ 0,00/h</div></div></div>
+<div class="btn-row"><button class="btn btn-claude" onclick="toLet()">⚖️ 1-Click: Trasferisci nella Lettera MoR</button><button class="btn btn-excel" onclick="expXP()">📊 Scarica Preventivo EXCEL (.xls)</button><button class="btn btn-word" onclick="saveP()">💾 Salva nello Storico</button></div>
+</section></div>
+<div id="vista-lett" style="display:none"><section class="quadrant q-q3">
+<div class="q-header flx"><div class="q-title" style="color:#c4b5fd">⚖️ GENERATORE LETTERA D'INCARICO B2B CORPORATE (PENALE € 250.000 EX ART. 1382 C.C.)</div><span class="status-pill">🇪🇺 VIES EE102524840 + IBAN LU94 4080 0000 5219 5203</span></div>
+<div class="form-row-4"><div><label>Ragione Sociale Committente</label><input type="text" id="let-azienda" oninput="updL()"></div><div><label>Sede Legale Committente</label><input type="text" id="let-sede" oninput="updL()"></div><div><label>Partita IVA / C.F.</label><input type="text" id="let-piva" oninput="updL()"></div><div><label>Firmatario (CEO)</label><input type="text" id="let-ceo" oninput="updL()"></div></div>
+<div class="form-row-4"><div><label>Titolo Percorso / Incarico</label><input type="text" id="let-titolo" oninput="updL()"></div><div><label>N. Partecipanti</label><input type="text" id="let-partecipanti" oninput="updL()"></div><div><label>Monte Ore Totale</label><input type="text" id="let-ore" oninput="updL()"></div><div><label>Corrispettivo (€)</label><input type="text" id="let-compenso" oninput="updL()"></div></div>
+<div class="form-group"><div class="flx"><label style="color:#fde68a">📋 Stringa Causale Obbligatoria Remotify.co OÜ:</label><button class="btn-top" style="padding:2px 9px;font-size:10.5px;border-color:#f59e0b;color:#fde68a" onclick="cpRem()">📋 Copia Stringa</button></div><input type="text" id="let-remotify-string" readonly style="background:#1e293b;color:#6ee7b7;font-weight:700"></div>
+<div id="let-preview-box" class="contract-preview"></div>
+<div class="btn-row" style="margin-top:8px"><button class="btn btn-word" onclick="expWL()">📄 Scarica Lettera in WORD (.doc)</button><button class="btn btn-outlook" onclick="prtL()">🖨️ Stampa / Salva in PDF</button><button class="btn btn-excel" style="flex:0 0 auto" onclick="cpRem()">📋 Copia Causale</button></div>
+</section></div>
+<div id="vista-logs" style="display:none"><section class="history-panel" style="border-top-color:#3b82f6">
+<div class="flx"><div class="history-title" style="color:#93c5fd"><span>🛡️ REGISTRO DI SICUREZZA DEGLI ACCESSI</span></div><div class="flx"><button class="btn-top" onclick="expJ()">💾 Esporta JSON</button><button class="btn-top" style="border-color:#dc2626;color:#fca5a5" onclick="clrL()">🗑️ Pulisci</button></div></div>
+<div class="history-table-wrap" style="max-height:55vh"><table class="history-table"><thead><tr><th style="width:130px">Giorno/Mese/Anno</th><th style="width:95px">Ora</th><th style="width:260px">Utente</th><th>Esito Sicurezza</th></tr></thead><tbody id="access-logs-tbody"></tbody></table></div>
+</section></div>
 <script>
-/* ============================================================================
-   1. CYBERSECURITY, KILL-SWITCH IP & LOGIN MULTI-REPARTO BLINDATO
-   ============================================================================ */
-const DNA_REQ = "FUTURARCH-IP-SLAJSO78L20Z605O-ORCID-0009-0008-3390-8150";
-let currentRole = null;
-
-function chkIP() {
-  const dnaEl = document.getElementById("dna-lock");
-  const titleOk = document.title && document.title.indexOf("AOM") !== -1;
-  const dnaOk = dnaEl && dnaEl.innerText.indexOf(DNA_REQ) !== -1;
-  if (!titleOk || !dnaOk) {
-    document.body.innerHTML = "<div style='background:#000;color:#ef4444;height:100vh;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:20px;text-align:center;padding:20px;'>🚨 KILL-SWITCH ATTIVATO: VIOLAZIONE PROPRIETÀ INTELLETTUALE AOM™ / FUTURARCH™.<br>DNA CRITTOGRAFICO ALTERATO.</div>";
-    throw new Error("IP Violation");
-  }
+const $=id=>document.getElementById(id),LS=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v);}catch(e){return null;}},K_HIST='JOSESALA_ARCHIVIO_STORICO_2027_V1',K_ACC='JOSESALA_AUDIT_ACCESSI_2027_V1',K_COV='JOSESALA_WORD_COVER_B64_V1',K_KEY='JOSESALA_GEMINI_API_KEY_2027',CT='Content-Type: ',TE='Content-Transfer-Encoding: ',IP_DNA='FUTURARCH-IP-SLAJSO78L20Z605O-ORCID-0009-0008-3390-8150',FF='font-family:Calibri,Arial,sans-serif;',MW="xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'",LK="style='color:#1e3a8a;font-weight:bold;text-decoration:none'";
+let curDay=0,posts=["","","","","","",""],attName="",attMime="application/pdf",attB64=null,covB64=null,histArr=[],logArr=[],curQ2Id=null,origBodyQ2="",origDateQ2="";
+const REPARTI={ADMIN:{pass:"JOSE2027",label:"Dott. José Sala (Direzione / Admin)"},DEMO:{pass:"DEMO2027",label:"Ospite Demo Aziendale B2B"},SALES:{pass:"SALES2027",label:"Reparto Commerciale & Marketing"},LEAN:{pass:"LEAN2027",label:"Reparto Operations & ESG"}};
+const SIG_CERN_TOP=`<br><br><table cellpadding="0" cellspacing="0" border="0" style="${FF}color:#0f172a"><tr><td valign="top" style="border-left:2.2pt solid #1e3a8a;padding-left:14px"><div style="font-size:13.5pt;font-weight:bold">Dr. José Sala</div><div style="font-size:9.5pt;font-weight:bold;color:#1e3a8a">FUTURARCH™ &bull; NEXT-ERA SYSTEMS ARCHITECT</div><div style="font-size:9pt;font-weight:bold;color:#334155;margin-bottom:6px">Strategic Foresight &bull; CERN &amp; WEF UpLink Climate-Tech Innovator</div><div style="background:#f1f5f9;border-left:2.5pt solid #1e3a8a;padding:4px 10px;font-size:8.5pt;font-weight:bold;margin-bottom:8px"><a href="https://orcid.org/0009-0008-3390-8150" ${LK}>ORCID: 0009-0008-3390-8150 (CERN / Zenodo Global Record)</a></div><div style="font-size:9pt;line-height:1.45;margin-bottom:10px"><b>Email:</b> <a href="mailto:sala.jose@outlook.com" ${LK}>sala.jose@outlook.com</a><br><b>Mobile:</b> +39 3926177510 | +971 0542866483<br><b>Web:</b> <a href="https://aynovaacademy.github.io/AyNova-Academy/en/" ${LK}>aynovaacademy.github.io/AyNova-Academy/en/</a><br><b>Base:</b> Europe | Middle East</div><table cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#1e3a8a" style="background:#1e3a8a;border-radius:3px;padding:5px 13px"><a href="https://www.linkedin.com/in/dr-jose-sala" style="font-size:8.5pt;font-weight:bold;color:#fff;text-decoration:none">LinkedIn &#8599;</a></td><td width="8">&nbsp;</td><td bgcolor="#15803d" style="background:#15803d;border-radius:3px;padding:5px 13px"><a href="https://wa.me/971542866483" style="font-size:8.5pt;font-weight:bold;color:#fff;text-decoration:none">WhatsApp &#128172;</a></td></tr></table></td></tr></table>`;
+const SIG_CERN_DISC=`<div style="border-top:1px solid #d1d5db;margin-top:8px;padding-top:8px;font-family:Verdana,Arial,sans-serif;font-size:8.5pt;color:#4b5563;line-height:1.4">IMPORTANT: The contents of this email and any attachments are confidential. They are intended for the named recipient(s) only. If you have received this email by mistake, please notify the sender immediately and do not disclose the contents to anyone or make copies thereof.</div>`;
+function chkIP(){if(!document.title.includes('AOM')||!IP_DNA.includes('0009-0008-3390-8150')){document.body.innerHTML='<h2 style="color:red;padding:40px;text-align:center">⛔ VIOLAZIONE IP FUTURARCH™</h2>';throw new Error('IP');}}
+function blk(e,t){e.preventDefault();addLog($('active-user-display').textContent||'Visitatore',`🚨 TENTATIVO BLOCCATO (${t})`);toast("🛡️ <b>PROPRIETÀ INTELLETTUALE PROTETTA (CERN ORCID 0009-0008-3390-8150)</b>");return false;}
+document.addEventListener('keydown',e=>{const k=(e.key||'').toUpperCase();if(e.keyCode===123||(e.ctrlKey&&e.shiftKey&&(k==='I'||k==='J'||k==='C'))||(e.ctrlKey&&(k==='U'||k==='S')))return blk(e,'Tasto '+k);});
+function toast(m){const t=$('toast');t.innerHTML=m;t.style.display='block';setTimeout(()=>t.style.display='none',5000);}
+function togM(){const o=$('login-box-card').classList.toggle('mobile-open');$('mobile-login-label').textContent=o?'🔼 CHIUDI E MOSTRA COPERTINA':'🟢 ACCESSO DASHBOARD';$('mobile-login-arrow').textContent=o?'▴':'▾';}
+function setBg(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{$('login-overlay').style.backgroundImage="url('"+ev.target.result+"')";toast("🖼️ <b>Sfondo caricato!</b>");};r.readAsDataURL(f);}
+function doLogin(){
+chkIP();const ck=$('login-user').value,vis=($('login-visitor').value||'').trim(),raw=($('login-pass').value||'').replace(/[éèêëÉÈÊË]/g,'E').replace(/[^a-zA-Z0-9]/g,'').toUpperCase(),pr=REPARTI[ck];
+const isJ=(raw==='JOSE2027'||raw==='J0SE2027'),isR=(pr&&(raw===pr.pass||raw===pr.pass.replace('O','0')));
+if(ck!=='ADMIN'&&vis.length<3){$('login-error').textContent='⚠️ Inserisci Nome, Cognome e Azienda!';$('login-error').style.display='block';return;}
+if(raw.length>0&&((ck==='ADMIN')?isJ:(isJ||isR))){
+  $('login-error').style.display='none';$('login-overlay').classList.add('hidden-overlay');$('login-overlay').style.display='none';$('login-pass').value='';
+  const bL=isJ&&ck==='ADMIN'?REPARTI.ADMIN.label:(pr?pr.label:ck),lbl=vis?`${bL} [${vis}]`:bL;
+  $('active-user-display').textContent=`👤 Connesso: ${lbl}`;setPerm(isJ&&ck==='ADMIN'?'ADMIN':ck);addLog(lbl,"🟢 ACCESSO AUTORIZZATO ALLA PLANCIA AOM™");toast(`🔓 Benvenuto, <b>${lbl}</b>!`);
+}else{$('login-error').textContent='⚠️ Password errata! Tentativo registrato.';$('login-error').style.display='block';addLog((pr?pr.label:ck)+(vis?' ['+vis+']':''),"🔴 TENTATIVO BLOCCATO (Password Errata)");}
 }
-
-document.addEventListener("contextmenu", e => e.preventDefault());
-document.addEventListener("keydown", e => {
-  if (
-    e.key === "F12" ||
-    (e.ctrlKey && e.shiftKey && ["I","J","C","i","j","c"].includes(e.key)) ||
-    (e.ctrlKey && ["U","S","u","s"].includes(e.key))
-  ) {
-    e.preventDefault();
-    return false;
-  }
-});
-
-function toggleLoginBox() {
-  const wrap = document.getElementById("loginFormWrap");
-  wrap.classList.toggle("open");
-  if (wrap.classList.contains("open")) {
-    setTimeout(() => document.getElementById("loginPass").focus(), 80);
-  }
+function setPerm(ck){const isC=(ck==='SALES'),isO=(ck==='LEAN');[1,4].forEach(n=>{$('box-q'+n).style.display=isC?'none':'flex';$('hub-btn-q'+n).style.display=isC?'none':'inline-block';});[2,3].forEach(n=>{$('box-q'+n).style.display=isO?'none':'flex';$('hub-btn-q'+n).style.display=isO?'none':'inline-block';});$('tab-btn-logs').style.display=(isC||isO)?'none':'inline-block';}
+function logout(){resetAll();goV('main');$('login-box-card').classList.remove('mobile-open');$('mobile-login-label').textContent='🟢 ACCESSO DASHBOARD';$('mobile-login-arrow').textContent='▾';$('login-overlay').classList.remove('hidden-overlay');$('login-overlay').style.display='flex';toast("🔒 Plancia bloccata!");}
+function addLog(u,esito){const d=new Date(),p=n=>String(n).padStart(2,'0'),g=p(d.getDate()),m=p(d.getMonth()+1),a=String(d.getFullYear()),ora=`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;logArr.unshift({giorno:g,mese:m,anno:a,dataCompleta:`${g}/${m}/${a}`,ora,utente:u,esito});LS(K_ACC,JSON.stringify(logArr));drawLog();}
+function drawLog(){$('nav-log-count').textContent=logArr.length;$('access-logs-tbody').innerHTML=logArr.length?logArr.map(r=>`<tr><td><b>${r.dataCompleta}</b></td><td style="color:#9ca3af">${r.ora}</td><td style="font-weight:700;color:#fde68a">${r.utente}</td><td>${r.esito}</td></tr>`).join(''):`<tr><td colspan="4" style="text-align:center;color:#6b7280;padding:14px">Nessun accesso registrato.</td></tr>`;}
+function clrL(){if(!confirm("Azzerare il Registro Accessi?"))return;logArr=[];LS(K_ACC,"[]");drawLog();}
+function goV(v){['main','prev','lett','logs'].forEach(x=>{$('vista-'+x).style.display=(x===v)?'block':'none';$('tab-btn-'+x).classList.toggle('active',x===v);});if(v==='prev')calcP();if(v==='lett')updL();}
+function calcP(){
+const mode=$('prev-mode').value,fm=$('prev-mor-fee').value,imp=parseFloat($('prev-importo').value)||0,ore=parseFloat($('prev-ore').value)||0,part=parseFloat($('prev-partecipanti').value)||0;
+let lordo=mode==='AULA'?imp*ore:(mode==='PERSONA'?imp*ore*part:imp),fee=fm==='FIRSTFREE'?Math.max(0,lordo-2000)*0.04:(fm==='XOLO'?lordo*0.05:lordo*(lordo<=3000?0.04:(lordo<=10000?0.035:(lordo<=20000?0.03:0.025))));
+const netto=lordo-fee,no=ore>0?netto/ore:0,cp=(ore>0&&part>0)?lordo/(ore*part):0,pe=lordo>0?((fee/lordo)*100).toFixed(1):"0.0",fmt=n=>n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+$('kpi-lordo').textContent=`€ ${fmt(lordo)}`;$('kpi-fee').textContent=`€ ${fmt(fee)} (${pe}%)`;$('kpi-netto').textContent=`€ ${fmt(netto)}`;$('kpi-oraria').textContent=`€ ${no.toFixed(2)}/h (€ ${cp.toFixed(2)}/p)`;
+return{lordo,fee,netto,ore,part};
 }
-
-function logAccess(dept, status, detail) {
-  const logs = JSON.parse(localStorage.getItem("aom_sec_log") || "[]");
-  logs.unshift({
-    ts: new Date().toLocaleString("it-IT"),
-    dept: dept,
-    status: status,
-    detail: detail
-  });
-  localStorage.setItem("aom_sec_log", JSON.stringify(logs.slice(0, 100)));
-  renderSecLog();
+function toLet(){const c=calcP(),ass=$('prev-assessment').value;$('let-azienda').value=$('prev-cliente').value.trim();$('let-titolo').value=$('prev-titolo').value.trim();$('let-partecipanti').value=c.part>0?`n. ${c.part} partecipanti complessivi`:'';$('let-ore').value=c.ore>0?`${c.ore} ore complessive${ass?' (incluse '+ass+' ore Assessment)':''}`:'';$('let-compenso').value=c.lordo>0?c.lordo.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2}):'';goV('lett');toast("⚖️ Dati trasferiti nella <b>Lettera MoR</b>!");}
+function saveP(){const c=calcP(),cl=$('prev-cliente').value.trim()||"Cliente B2B",ti=$('prev-titolo').value.trim()||"Preventivo";addHist(1,"📊 Preventivo B2B",`${cl} - ${ti} (€ ${c.lordo.toFixed(2)})`,{});toast("💾 Preventivo salvato!");}
+function expXP(){const c=calcP(),cl=$('prev-cliente').value.trim()||"Cliente",ti=$('prev-titolo').value.trim()||"Intervento B2B";saveP();dlBlob(['\ufeff',`<html><head><meta charset="UTF-8"><!-- ${IP_DNA} --></head><body><h2>SIMULATORE PREVENTIVO B2B &amp; PAYOUT MoR ESTONIA – DOTT. JOSÉ SALA</h2><table border="1" cellpadding="7"><tr style="background:#1e3a8a;color:#fff;font-weight:bold"><th>Cliente</th><th>Progetto</th><th>Monte Ore</th><th>Partecipanti</th><th>Totale Fattura (€)</th><th>Commissione MoR (€)</th><th>Netto Revolut (€)</th><th>Netto/Ora (€/h)</th></tr><tr><td>${cl}</td><td>${ti}</td><td x:num="${c.ore}">${c.ore}</td><td x:num="${c.part}">${c.part}</td><td x:num="${c.lordo}">${c.lordo}</td><td x:num="${c.fee}">${c.fee}</td><td x:num x:fmla="=E3-F3">0</td><td x:num x:fmla="=IF(C3>0,G3/C3,0)">0</td></tr></table></body></html>`],'application/vnd.ms-excel',`Preventivo_B2B_${cl.replace(/[^a-zA-Z0-9]/g,'_')}.xls`);}
+function updL(){
+const az=$('let-azienda').value.trim(),sede=$('let-sede').value.trim(),piva=$('let-piva').value.trim(),ceo=$('let-ceo').value.trim(),tit=$('let-titolo').value.trim(),part=$('let-partecipanti').value.trim(),ore=$('let-ore').value.trim(),comp=$('let-compenso').value.trim(),oggi=new Date().toLocaleDateString('it-IT');
+if(!az&&!tit&&!comp){$('let-remotify-string').value='';$('let-preview-box').innerHTML=`<div style="text-align:center;color:#64748b;padding:24px">Campi vuoti: scrivi l'ordine nel <b>Nucleo Centrale</b> per compilare il contratto.</div>`;return;}
+$('let-remotify-string').value=`${tit||'[Titolo]'} - Rif. Lettera d'Incarico del ${oggi} - Services performed by Dr. José Sala on behalf of Remotify.co OÜ`;
+$('let-preview-box').innerHTML=`<div style="border-bottom:2px solid #1e3a8a;padding-bottom:6px;margin-bottom:10px;display:flex;justify-content:space-between"><div><b>DOTT. JOSÉ SALA</b> – Strategic Foresight Advisor (CERN ORCID: 0009-0008-3390-8150)</div><div>Data: <b>${oggi}</b></div></div><h3 style="text-align:center;color:#1e3a8a;margin-bottom:8px">LETTERA D'INCARICO PROFESSIONALE B2B &amp; LICENZA D'USO LIMITATA AOM™</h3><p><b>TRA:</b> <b>${az||'___'}</b> (${sede||'___'}, P.IVA ${piva||'___'}), in persona di <b>${ceo||'Legale Rappresentante'}</b> ("Committente");<br><b>E:</b> <b>Dott. José Sala</b>, C.F. SLAJSO78L20Z605O, Patente n. U1W036270C, operante tramite <b>Remotify.co OÜ</b> (P.IVA VIES <b>EE102524840</b>, Reg. Code 16435585), Tartu mnt 67/1-13b, 10115 Tallinn, Estonia ("Prestatore").</p><p style="margin-top:8px"><b>Art. 1 (Oggetto):</b> Erogazione di <b>"${tit||'___'}"</b> per ${part||'___'}, esclusa cessione sorgenti o reperibilità extra-aula.<br><b>Art. 2 &amp; 3 (Durata e Compenso):</b> Durata <b>${ore||'___'}</b> Live Remote. Corrispettivo a corpo <b>€ ${comp||'___'}</b> con pagamento <b>100% anticipato</b> (art. 1460 c.c.).<br><b>Art. 4 (Fatturazione MoR Estonia):</b> Fattura emessa da <b>Remotify.co OÜ (VIES EE102524840)</b> quale Merchant of Record (Art. 28 Dir. 2006/112/CE). Bonifico SEPA su <b>IBAN LU94 4080 0000 5219 5203 – BIC BCIRLULL</b> (Artt. 1188 e 1705 c.c.). Regime <b>Reverse Charge IVA 0% (TD17)</b>.<br><b>Art. 5 (Proprietà Intellettuale AOM™ &amp; Penale € 250.000,00 ex Art. 1382 c.c.):</b> L'architettura AOM™, i sorgenti e le matrici restano di proprietà esclusiva del Dott. José Sala (CERN/Zenodo ORCID 0009-0008-3390-8150). Vietata copia o estensione a terzi, sotto <b>penale irriducibile ex art. 1382 c.c. di € 250.000,00</b>, salvo maggior danno.<br><b>Art. 6 (Foro):</b> Art. 2222 c.c.; disdetta &lt;48h addebitata; Foro esclusivo di Milano.</p><div style="margin-top:14px;display:flex;justify-content:space-between;border-top:1px solid #cbd5e1;padding-top:8px"><div>Il Committente (<b>${az||'___'}</b>) ___________________</div><div>Il Prestatore (<b>Dott. José Sala</b>) ___________________</div></div>`;
 }
-
-function doLogin() {
-  chkIP();
-  const dept = document.getElementById("loginDept").value;
-  const pass = (document.getElementById("loginPass").value || "").trim();
-  const msg = document.getElementById("loginMsg");
-
-  const validMap = {
-    "ADMIN": ["JOSE2027", "J0SE2027"],
-    "DEMO":  ["DEMO2027"],
-    "SALES": ["SALES2027"],
-    "LEAN":  ["LEAN2027"]
-  };
-
-  if (!pass || !validMap[dept] || !validMap[dept].includes(pass)) {
-    msg.innerText = "⛔ ACCESSO NEGATO: Password errata o vuota!";
-    logAccess(dept, "BLOCCATO", "Tentativo con credenziale non valida");
-    return;
-  }
-
-  currentRole = dept;
-  document.getElementById("roleBadge").innerText = "REPARTO ATTIVO: " + dept;
-  document.getElementById("loginPass").value = "";
-  msg.innerText = "";
-  document.getElementById("loginOverlay").style.display = "none";
-  logAccess(dept, "AUTORIZZATO", "Sessione avviata con successo");
+async function cpRem(){await navigator.clipboard.writeText($('let-remotify-string').value);toast("📋 <b>Stringa Causale Remotify</b> copiata!");}
+function expWL(){updL();const az=$('let-azienda').value.trim()||"Cliente";addHist(3,"⚖️ Lettera d'Incarico MoR",`Contratto B2B - ${az}`,{});dlBlob(['\ufeff',`<html ${MW}><head><meta charset='utf-8'><!-- ${IP_DNA} --><style>@page{size:21cm 29.7cm;margin:2cm}body{${FF}font-size:11pt;color:#0f172a}</style></head><body>${$('let-preview-box').innerHTML}</body></html>`],'application/msword;charset=utf-8',`Lettera_Incarico_${az.replace(/[^a-zA-Z0-9]/g,'_')}.doc`);toast("📄 Lettera Word scaricata!");}
+function prtL(){updL();const w=window.open('','_blank');w.document.write(`<html><head><title>Lettera d'Incarico B2B</title><style>body{${FF}padding:30px;color:#0f172a;line-height:1.5}</style></head><body>${$('let-preview-box').innerHTML}</body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),300);}
+function clrEd(id){$(id).innerHTML='';toast("🧹 Riquadro svuotato!");}
+function resetAll(){document.querySelectorAll('input:not([type=file]),textarea').forEach(e=>e.value='');$('q1-output').innerHTML='';$('q4-output').innerHTML='';attName="";attB64=null;updCnt();posts=["","","","","","",""];selD(0);updDays();calcP();updL();curQ2Id=null;origBodyQ2="";origDateQ2="";}
+function addHist(qNum,tipo,tit,dati){const d=new Date(),p=n=>String(n).padStart(2,'0'),g=p(d.getDate()),m=p(d.getMonth()+1),a=String(d.getFullYear()),ora=`${p(d.getHours())}:${p(d.getMinutes())}`;histArr.unshift({id:d.getTime(),giorno:g,mese:m,anno:a,dataFormattata:`${g}/${m}/${a}`,ora,quadrante:qNum,tipo,titolo:tit||"Progetto",dati});LS(K_HIST,JSON.stringify(histArr));drawHist();}
+function drawHist(){$('history-count-badge').textContent=`${histArr.length} Progetti`;$('history-tbody').innerHTML=histArr.length?histArr.map((item,idx)=>`<tr><td><b>${item.dataFormattata}</b></td><td style="color:#9ca3af">${item.ora||''}</td><td><span class="badge-q${item.quadrante||1}">${item.tipo}</span></td><td style="font-weight:700;color:#f8fafc">${item.titolo}</td><td style="text-align:right">${item.quadrante===2?`<button class="btn-top" style="padding:3px 8px;font-size:11px;background:#b45309;border-color:#fde68a;color:#fff" onclick="prepFU(${idx})">🔄 Follow-Up</button> `:''}<button class="btn-top" style="padding:3px 8px;font-size:11px;border-color:#3b82f6;color:#93c5fd" onclick="openH(${idx})">📂 Riapri</button> <button class="btn-top" style="padding:3px 7px;font-size:11px;border-color:#dc2626;color:#fca5a5" onclick="delH(${idx})">🗑️</button></td></tr>`).join(''):`<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:14px">Nessun progetto registrato.</td></tr>`;}
+function openH(idx){const rec=histArr[idx];if(!rec||!rec.dati)return;goV('main');const d=rec.dati;if(rec.quadrante===1){$('q1-titolo').value=d.titolo||'';$('q1-settore').value=d.settore||'';if(d.formato)$('q1-formato').value=d.formato;$('q1-target').value=d.target||'';$('q1-note').value=d.note||'';$('q1-output').innerHTML=d.outputHtml||'';curQ2Id=null;}else if(rec.quadrante===2){curQ2Id=rec.id;origBodyQ2=d.origBody||d.body||'';origDateQ2=rec.dataFormattata||'';$('q2-emails').value=d.emails||'';$('q2-subject').value=d.subject||'';$('q2-body').value=d.body||'';updCnt();}else if(rec.quadrante===3){curQ2Id=null;$('q3-tema').value=d.tema||'';$('q3-cta').value=d.cta||'';$('q3-raw-input').value=d.rawInput||'';if(Array.isArray(d.postSettimanali)){posts=[...d.postSettimanali];selD(0);updDays();}}else if(rec.quadrante===4){curQ2Id=null;$('q4-titolo').value=d.titolo||'';if(d.area)$('q4-area').value=d.area;$('q4-note').value=d.note||'';$('q4-output').innerHTML=d.outputHtml||'';}toast(`📂 Progetto <b>"${rec.titolo}"</b> ricaricato!`);}
+function prepFU(idx){
+const rec=histArr[idx];if(!rec||!rec.dati)return;goV('main');const d=rec.dati;
+curQ2Id=rec.id;origBodyQ2=d.origBody||d.body||'';origDateQ2=rec.dataFormattata||new Date().toLocaleDateString('it-IT');
+$('q2-emails').value=d.emails||'';$('q2-subject').value='RE: '+(d.subject||'Proposta Operativa').replace(/^(RE:\s*)+/i,'');
+$('q2-body').value=`Alla cortese attenzione della Direzione,\n\nmi permetto di riallacciarmi alla mia precedente comunicazione del ${origDateQ2} (riportata in calce) in merito al progetto AOM™ Command Center.\n\nConsapevole dei vostri intensi impegni operativi, volevo verificare se avete avuto modo di visionare la proposta e se può essere di vostro interesse calendarizzare una breve Demo operativa di 10-15 minuti via Teams nella prossima settimana.\n\nResto a vostra disposizione e vi porgo i miei più cordiali saluti.\n\nDr. José Sala`;
+updCnt();$('box-q2').scrollIntoView({behavior:'smooth'});toast(`🔄 <b>Follow-Up pronto!</b> Clicca su <b>🔄 SOLLECITO 1-CLICK (+ Report Excel)</b>!`);
 }
-
-function doLogout() {
-  currentRole = null;
-  document.getElementById("roleBadge").innerText = "REPARTO: NON AUTENTICATO";
-  document.getElementById("loginFormWrap").classList.remove("open");
-  document.getElementById("loginOverlay").style.display = "flex";
+function delH(idx){histArr.splice(idx,1);LS(K_HIST,JSON.stringify(histArr));drawHist();}
+function clrH(){if(!confirm("Svuotare il Registro Storico?"))return;histArr=[];LS(K_HIST,"[]");drawHist();}
+function updCovBtn(){const b=$('btn-cover-status');b.innerHTML=covB64?"🖼️ ✅ Copertina Word Attiva":"🖼️ Imposta Copertina Word";b.classList.toggle('btn-cover-active',!!covB64);}
+function loadCov(event){const f=event.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=904;c.height=1280;const ctx=c.getContext('2d');ctx.fillStyle="#fff";ctx.fillRect(0,0,904,1280);ctx.drawImage(img,0,0,904,1280);covB64=c.toDataURL('image/jpeg',0.90).split(',')[1];LS(K_COV,covB64);updCovBtn();toast("🖼️ <b>Copertina A4 memorizzata!</b>");};img.src=e.target.result;};r.readAsDataURL(f);}
+async function digXls(event){const file=event.target.files[0];if(!file)return;try{const buf=await file.arrayBuffer(),b=new Uint8Array(buf);let t=(b.length>4&&b[0]===0x50&&b[1]===0x4B)?await readZip(buf,b):new TextDecoder('utf-8').decode(b)+"\n"+new TextDecoder('utf-16le').decode(b);const tr=t.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g)||[],un=[...new Set(tr.map(e=>e.toLowerCase().trim()))];if(!un.length){alert("Nessuna email trovata.");return;}$('q2-emails').value=un.join('\n');updCnt();toast(`📊 Estratte <b>${getMails().valide.length} Email</b>!`);}catch(err){alert("Errore Excel: "+err.message);}finally{event.target.value="";}}
+async function readZip(buf,b){const v=new DataView(buf);let tot="",eocd=-1;for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--){if(v.getUint32(i,true)===0x06054b50){eocd=i;break;}}if(eocd===-1)return new TextDecoder('utf-8').decode(b);const n=v.getUint16(eocd+10,true);let cd=v.getUint32(eocd+16,true);for(let e=0;e<n;e++){if(cd+46>b.length||v.getUint32(cd,true)!==0x02014b50)break;const m=v.getUint16(cd+10,true),cs=v.getUint32(cd+20,true),nl=v.getUint16(cd+28,true),el=v.getUint16(cd+30,true),cl=v.getUint16(cd+32,true),lo=v.getUint32(cd+42,true),fn=new TextDecoder('utf-8').decode(b.subarray(cd+46,cd+46+nl));cd+=46+nl+el+cl;if(fn.endsWith('.xml')||fn.endsWith('.rels')){const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true),cdat=b.subarray(ds,ds+cs);let xt="";if(m===0)xt=new TextDecoder('utf-8').decode(cdat);else if(m===8&&typeof DecompressionStream!=='undefined'){try{const d=new DecompressionStream('deflate-raw'),w=d.writable.getWriter();w.write(cdat);w.close();xt=new TextDecoder('utf-8').decode(await new Response(d.readable).arrayBuffer());}catch(err){}}tot+=" "+xt.replace(/<[^>]+>/g," ");}}return tot;}
+function getMails(){const raw=$('q2-emails').value,tr=raw.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g)||[],ref=['con','cmo','coom','comm','cpm','cm','coomm','ti','iit','og','ne','xml','rels','png','jpg'],val=[];let sc=0;tr.forEach(em=>{const p=em.toLowerCase().trim(),pt=p.split('@');if(pt.length!==2)return;const est=pt[1].split('.').pop();if(ref.includes(est)||est.length<2)sc++;else val.push(p);});return{valide:[...new Set(val)],refusi:sc};}
+function updCnt(){const r=getMails();$('q2-counter').textContent=`${r.valide.length} Email valide`;const w=$('q2-warn');w.style.display=r.refusi>0?'inline-block':'none';w.textContent=`⚠️ ${r.refusi} Scartate`;const sb=$('q2-single-buttons');if(r.valide.length>0){sb.style.display='flex';sb.innerHTML=r.valide.map((em,i)=>`<button class="btn-single-mail" onclick="dlOneEml('${em}',${i+1})">✉️ ${i+1}. ${em}</button>`).join('');}else{sb.style.display='none';sb.innerHTML='';}}
+function dlBlob(parts,type,name){chkIP();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type}));a.download=name;a.click();}
+function u2b(s){const b=new TextEncoder().encode(s);let r="";for(let i=0;i<b.byteLength;i++)r+=String.fromCharCode(b[i]);return btoa(r);}
+function wrapB64(b64){if(!b64)return'';const r=b64.replace(/[\r\n]+/g,'').match(/.{1,76}/g);return r?r.join('\r\n'):b64;}
+function toQP(str){const lines=str.replace(/\r?\n/g,'\r\n').split('\r\n'),out=[],enc=new TextEncoder();for(let l=0;l<lines.length;l++){const bytes=enc.encode(lines[l]);let cur='';for(let i=0;i<bytes.length;i++){const b=bytes[i],tr=(b===32||b===9)&&(i===bytes.length-1),tok=(b>=33&&b<=126&&b!==61&&!tr)||((b===32||b===9)&&!tr)?String.fromCharCode(b):'='+b.toString(16).toUpperCase().padStart(2,'0');if(cur.length+tok.length>73){out.push(cur+'=');cur=tok;}else cur+=tok;}out.push(cur);}return out.join('\r\n');}
+function onAtt(event){const f=event.target.files[0];if(!f)return;attName=(f.name||"Allegato.pdf").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\x20-\x7E]/g,"_").replace(/["\\/:*?<>|';]/g,"_");const ext=attName.split('.').pop().toLowerCase(),map={pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};attMime=map[ext]||'application/octet-stream';$('q2-attachment-name').value="✅ "+attName;$('q2-attachment-name').style.color="#34d399";const r=new FileReader();r.onload=e=>{attB64=e.target.result.split(',')[1];toast(`📎 Allegato <b>${attName}</b> pronto!`);};r.readAsDataURL(f);}
+function saveAndClearQ2(){
+const s=$('q2-subject').value.trim()||"Proposta Operativa",b=$('q2-body').value.trim(),d=getMails();if(!d.valide.length&&!b){alert("Nessun dato da salvare.");return;}
+if(curQ2Id){const idx=histArr.findIndex(x=>x.id===curQ2Id);if(idx!==-1){histArr[idx].titolo=`${s} (${d.valide.length} email)`;histArr[idx].dati={emails:d.valide.join('\n'),subject:s,body:b,origBody:origBodyQ2||b,attName};LS(K_HIST,JSON.stringify(histArr));drawHist();toast("💾 <b>Task Aggiornata</b> nello Storico!");}}
+else{addHist(2,"📧 Q2 - Campagna Email",`${s} (${d.valide.length} email)`,{emails:d.valide.join('\n'),subject:s,body:b,origBody:b,attName});toast("💾 <b>Nuova Task Salvata</b> nello Storico!");}
+clrQ2(false);
 }
-
-function renderSecLog() {
-  const tbody = document.getElementById("secLogBody");
-  if (!tbody) return;
-  const logs = JSON.parse(localStorage.getItem("aom_sec_log") || "[]");
-  tbody.innerHTML = logs.map(l => `
-    <tr>
-      <td>${l.ts}</td>
-      <td><b>${l.dept}</b></td>
-      <td style="color:${l.status === 'AUTORIZZATO' ? '#34d399' : '#f87171'};font-weight:800;">${l.status}</td>
-      <td>${l.detail}</td>
-    </tr>
-  `).join("");
+function clrQ2(showToast){$('q2-emails').value='';$('q2-subject').value='';$('q2-body').value='';$('q2-attachment-name').value='';$('q2-attachment-name').placeholder='⚠️ Scegli file';$('q2-attachment-name').style.color='#fbbf24';$('q2-file-picker').value='';attName='';attB64=null;curQ2Id=null;origBodyQ2='';origDateQ2='';updCnt();if(showToast)toast("🧹 <b>Modulo Email pulito!</b>");}
+function genBat(isFU){
+const d=getMails();if(!d.valide.length){alert("Inserisci almeno un indirizzo email valido!");return;}
+if(!isFU&&!attB64&&!confirm("Procedere senza file allegato?"))return;
+let s=$('q2-subject').value.trim()||"Proposta di Collaborazione - Dott. Jose Sala";if(isFU&&!/^RE:/i.test(s))s='RE: '+s;
+const b=$('q2-body').value.trim()||(isFU?"Gentile Direzione,\n\nmi permetto di riallacciarmi alla mia precedente comunicazione in calce.\n\nCordiali saluti,\nDr. José Sala":"Gentile Direzione,\n\nvi trasmetto in allegato la proposta operativa.\n\nCordiali saluti,\nDott. José Sala"),mode=$('q2-batch-mode').value||'SEND',sigMode=$('q2-sig-mode').value||'OUTLOOK_NATIVE';
+const oBody=origBodyQ2||b,oDate=origDateQ2||new Date().toLocaleDateString('it-IT');
+addHist(2,isFU?"🔄 Q2 - Follow-Up Thread":"📧 Q2 - Campagna Email",`${s} (${d.valide.length} email)`,{emails:d.valide.join('\n'),subject:s,body:b,origBody:oBody,attName});curQ2Id=histArr[0].id;
+const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r?\n/g,'<br>');
+const bHtml=`<div style="${FF}font-size:11pt;color:#0f172a;line-height:1.45">${esc(b)}</div>`,fbQuote=`<hr style="border:none;border-top:1px solid #B5C4DF;margin:18px 0 8px"><div style="${FF}font-size:10pt;color:#0f172a"><b>Da:</b> Dr. José Sala<br><b>Inviato:</b> ${oDate}<br><b>Oggetto:</b> ${esc(s.replace(/^RE:\s*/i,''))}</div><br><div style="${FF}font-size:10.5pt;color:#334155">${esc(oBody)}</div>`;
+const sb64=u2b(s),bHtmlB64=u2b(bHtml),fbQB64=u2b(fbQuote),sigTopB64=u2b(SIG_CERN_TOP),sigDiscB64=u2b(SIG_CERN_DISC),emJ=d.valide.join(';'),an=attName||"",ab64=attB64?wrapB64(attB64):"";
+const cmd=mode==='SEND'?"Send-Aom $mail":(mode==='DISPLAY'?"$mail.Display()":"$mail.Save()");
+let bat=`@echo off\r\nchcp 65001 >nul\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$lines = Get-Content -LiteralPath '%~f0' -Encoding UTF8; $idx = [Array]::IndexOf($lines, '#===PS_START===#'); Invoke-Expression (($lines[($idx+1)..($lines.Length-1)]) -join [Environment]::NewLine)"\r\nexit /b\r\n#===PS_START===#\r\nAdd-Type -AssemblyName System.Windows.Forms\r\nfunction d64($s){[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($s))}\r\nfunction rel($o){if($null -ne $o){try{[Runtime.InteropServices.Marshal]::ReleaseComObject($o)|Out-Null}catch{}}}\r\ntry{$ol=New-Object -ComObject Outlook.Application;$ns=$ol.GetNamespace('MAPI')}catch{[System.Windows.Forms.MessageBox]::Show('Apri il Vecchio Outlook.','Errore');exit}\r\nfunction Send-Aom($m){$m.Save();$eid=$m.EntryID;rel $m;sleep -m 250;try{$m2=$ns.GetItemFromID($eid);$m2.Send();rel $m2}catch{try{$m3=$ns.GetItemFromID($eid);if($ol.Session.Accounts.Count -gt 0){$m3.SendUsingAccount=$ol.Session.Accounts.Item(1)};$null=$m3.GetInspector;$m3.Save();$m3.Send();rel $m3}catch{$m4=$ns.GetItemFromID($eid);$i4=$m4.GetInspector;$i4.Activate();sleep -m 450;try{$i4.CommandBars.ExecuteMso('SendDefault')}catch{[System.Windows.Forms.SendKeys]::SendWait('%{s}')};sleep -m 500}};sleep -m 800}\r\n$isFU='${isFU?1:0}';$subj=d64 '${sb64}';$bh=d64 '${bHtmlB64}';$fbQ=d64 '${fbQB64}';$sT=d64 '${sigTopB64}';$sD=d64 '${sigDiscB64}';$sM='${sigMode}';$ems='${emJ}'.Split(';');$an='${an}'\r\n$ab64=@'\r\n${ab64}\r\n'@\r\n$tf='';if($an -ne '' -and $ab64.Trim().Length -gt 0){$tf=Join-Path $env:TEMP $an;[IO.File]::WriteAllBytes($tf,[Convert]::FromBase64String($ab64.Trim()))}\r\n$s2='';$sd=Join-Path $env:APPDATA 'Microsoft\\Signatures'\r\nif($sM -eq 'CERN_CORPORATE' -and (Test-Path $sd)){foreach($h in (dir $sd -Filter '*.htm*' -EA 0)){$txt=gc $h.FullName -Raw -EA 0;if($txt -match 'FUTURARCH|ORCID'){foreach($m in ([regex]::Matches($txt,'src=["'']([^"'']+\\.(?:png|jpg|jpeg))["'']','IgnoreCase'))){$p=Join-Path $sd ([Uri]::UnescapeDataString($m.Groups[1].Value).Replace('/','\\'));if(Test-Path $p){$s2=$p;break}}};if($s2 -ne ''){break}};if($s2 -eq ''){Add-Type -AssemblyName System.Drawing;foreach($f in (dir $sd -Recurse -Include *.png,*.jpg,*.jpeg -EA 0)){try{$im=[System.Drawing.Image]::FromFile($f.FullName);$r=$im.Width/[double]$im.Height;$w=$im.Width;$im.Dispose();if($w -ge 240 -and $r -ge 2.0){$s2=$f.FullName;break}}catch{}}}}\r\n$rp=@{};$sm=@{};$rr='';$nId=0\r\nif($isFU -eq '1'){\r\ntry{$inb=$ns.GetDefaultFolder(6).Items;$inb.Sort('[ReceivedTime]',$true);$k=0;foreach($it in $inb){$k++;if($k -gt 300){break};try{$se=($it.SenderEmailAddress+'').ToLower();if($se -notmatch '@'){try{$se=($it.PropertyAccessor.GetProperty('http://schemas.microsoft.com/mapi/proptag/0x39FE001F')+'').ToLower()}catch{}};if($se -and -not $rp.ContainsKey($se)){$bd=(($it.Body+'') -replace '[\\r\\n\\t]+',' ').Trim();if($bd.Length -gt 120){$bd=$bd.Substring(0,120)+'...'};$bd=$bd.Replace('&','&amp;').Replace('<','&lt;').Replace('>','&gt;');$sbR=($it.Subject+'').Replace('&','&amp;').Replace('<','&lt;').Replace('>','&gt;');$rp[$se]=@{Dt=$it.ReceivedTime.ToString('dd/MM/yyyy HH:mm');Sb=$sbR;Bd=$bd}}}catch{}}}catch{}\r\ntry{$snt=$ns.GetDefaultFolder(5).Items;$snt.Sort('[SentOn]',$true);$k=0;foreach($it in $snt){$k++;if($k -gt 350){break};try{$to=($it.To -replace '\\s+','').ToLower();if($to -and -not $sm.ContainsKey($to)){$dt=$it.SentOn.ToString('dd/MM/yyyy HH:mm');$sb=$it.Subject;$b0=$it.HTMLBody;$sm[$to]='<hr style=\"border:none;border-top:1px solid #B5C4DF;margin:18px 0 8px\"><div style=\"${FF}font-size:10pt;color:#0f172a\"><b>Da:</b> Dr. José Sala<br><b>Inviato:</b> '+$dt+'<br><b>A:</b> '+$to+'<br><b>Oggetto:</b> '+$sb+'</div><br>'+$b0}}catch{}}}catch{}\r\n}\r\n$c=0;$sk=0;foreach($em in $ems){$ce=($em -replace '\\s+','').Trim(';',',').ToLower();if([string]::IsNullOrWhiteSpace($ce)){continue};$nId++;$az=(($ce.Split('@')[1]+'').Split('.')[0]+'').ToUpper();if($isFU -eq '1' -and $rp.ContainsKey($ce)){$sk++;$ri=$rp[$ce];$rr+=\"<tr><td>$nId</td><td><b>$ce</b></td><td><b>$az</b></td><td style='background:#dcfce7;color:#166534;font-weight:bold'>HA GIA RISPOSTO (Saltato)</td><td>$($ri.Dt)</td><td><b>$($ri.Sb)</b> - $($ri.Bd)</td></tr>\";continue};$qH='';if($isFU -eq '1'){if($sm.ContainsKey($ce)){$qH=$sm[$ce]}else{$qH=$fbQ}};$mail=$ol.CreateItem(0);$mail.Subject=$subj;if($sM -eq 'OUTLOOK_NATIVE'){$null=$mail.GetInspector;$mail.HTMLBody=$bh+'<br>'+$mail.HTMLBody+$qH;if($tf -ne '' -and (Test-Path $tf)){$null=$mail.Attachments.Add($tf,1)}}else{$hI=($s2 -ne '' -and (Test-Path $s2));$iT=if($hI){'<div style=\"margin:6px 0 10px\"><img src=\"cid:futurarch_banner\" width=\"420\" style=\"width:420px;max-width:100%;height:auto;display:block;border:0\"></div>'}else{''};$mail.BodyFormat=2;$mail.HTMLBody='<html><body>'+$bh+$sT+$iT+$sD+$qH+'</body></html>';if($hI){$ia=$mail.Attachments.Add($s2,1);$pa=$ia.PropertyAccessor;$pa.SetProperty('http://schemas.microsoft.com/mapi/proptag/0x3712001F','futurarch_banner');rel $pa;rel $ia};if($tf -ne '' -and (Test-Path $tf)){$ta=$mail.Attachments.Add($tf,1);rel $ta}};$rec=$mail.Recipients.Add($ce);$rec.Type=1;$null=$mail.Recipients.ResolveAll();rel $rec;${cmd};$c++;if($isFU -eq '1'){$nS=(Get-Date).ToString('dd/MM/yyyy HH:mm');$rr+=\"<tr><td>$nId</td><td>$ce</td><td><b>$az</b></td><td style='background:#fef9c3;color:#1e3a8a;font-weight:bold'>SOLLECITATO OGGI</td><td>$nS</td><td>Follow-Up inviato in Thread</td></tr>\"}}\r\nif($isFU -eq '1'){try{$dsk=[Environment]::GetFolderPath('Desktop');$rf=Join-Path $dsk ('Report_Risposte_FollowUp_AOM_'+(Get-Date).ToString('yyyyMMdd_HHmm')+'.xls');$xr=\"<html><head><meta charset='UTF-8'></head><body style='${FF}font-size:10.5pt'><table border='1' cellspacing='0' cellpadding='6' style='border-collapse:collapse'><tr style='background:#0f172a;color:#fff;font-weight:bold'><td colspan='6' style='font-size:13pt;padding:10px'>REPORT RISPOSTE &amp; SOLLECITI FOLLOW-UP - AOM COMMAND CENTER</td></tr><tr style='background:#1e3a8a;color:#fff;font-weight:bold'><td colspan='6'>Analizzate: $nId | Hanno Gia Risposto (Saltati): $sk | Sollecitati Oggi: $c</td></tr><tr style='background:#0e7490;color:#fff;font-weight:bold'><th>ID</th><th>Email Cliente</th><th>Azienda</th><th>Stato</th><th>Data/Ora</th><th>Oggetto &amp; Anteprima Risposta</th></tr>$rr</table></body></html>\";[IO.File]::WriteAllText($rf,$xr,[Text.Encoding]::UTF8);Start-Process $rf}catch{}}\r\n$msg=if($isFU -eq '1'){"FOLLOW-UP COMPLETATO: $c solleciti inviati ($sk gia risposto)! Report Excel aperto sul Desktop."}else{"BLOCCO UNICO COMPLETATO per $c email!"}\r\n[System.Windows.Forms.MessageBox]::Show($msg,"Command Center","OK","Information")|Out-Null\r\n`;
+dlBlob([bat],'application/octet-stream',isFU?'Blocco_Unico_FollowUp_Thread_Outlook.bat':'Blocco_Unico_Invia_Tutto_Outlook.bat');toast(isFU?`🔄 <b>Blocco Follow-Up + Report Excel</b> scaricato!`:`⚡ <b>Blocco Unico</b> scaricato!`);
 }
-
-function clearSecLog() {
-  localStorage.removeItem("aom_sec_log");
-  renderSecLog();
+function mkEml(em,s,b){
+const ts=new Date().getTime()+"_"+Math.floor(Math.random()*1000),mB="----=_NextPart_000_"+ts,aB="----=_NextPart_001_"+ts,isCern=($('q2-sig-mode')&&$('q2-sig-mode').value==='CERN_CORPORATE');
+const sigExtra=isCern?(SIG_CERN_TOP+SIG_CERN_DISC):'',pQP=toQP(b),hQP=toQP(`<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></head><body style="${FF}font-size:11pt;color:#000">${b.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r?\n/g,'<br>\r\n')}${sigExtra}</body></html>`);
+let eml=`MIME-Version: 1.0\r\nX-Unsent: 1\r\nTo: ${em}\r\nSubject: =?utf-8?B?${u2b(s)}?=\r\n`;
+if(attB64&&attName)eml+=`${CT}multipart/mixed; boundary="${mB}"\r\n\r\n--${mB}\r\n${CT}multipart/alternative; boundary="${aB}"\r\n\r\n--${aB}\r\n${CT}text/plain; charset="utf-8"\r\n${TE}quoted-printable\r\n\r\n${pQP}\r\n\r\n--${aB}\r\n${CT}text/html; charset="utf-8"\r\n${TE}quoted-printable\r\n\r\n${hQP}\r\n\r\n--${aB}--\r\n\r\n--${mB}\r\n${CT}${attMime}; name="${attName}"\r\n${TE}base64\r\nContent-Disposition: attachment; filename="${attName}"\r\n\r\n${wrapB64(attB64)}\r\n\r\n--${mB}--\r\n`;
+else eml+=`${CT}text/html; charset="utf-8"\r\n${TE}quoted-printable\r\n\r\n${hQP}\r\n`;
+return eml;
 }
-
-/* ============================================================================
-   2. TASK 2: NUCLEO CENTRALE NLP — AOM™ EXECUTIVE ROUTER + GEMINI AI + LOCALGEN
-   ============================================================================ */
-function updateAIBadge() {
-  const key = localStorage.getItem("aom_gemini_key");
-  const badge = document.getElementById("aiStatusBadge");
-  const btn = document.getElementById("btnGeminiKey");
-  if (key && key.startsWith("AIza")) {
-    badge.innerText = "🟢 Gemini 2.5 Flash Connesso + Fallback Locale";
-    btn.innerText = "🔑 Gemini AI Attivo (Cambia Key)";
-  } else {
-    badge.innerText = "⚡ Motore Autonomo Locale Attivo (Offline-Ready)";
-    btn.innerText = "🔑 Connetti Gemini AI";
-  }
+function dlOneEml(em,num){const s=$('q2-subject').value.trim()||"Proposta di Collaborazione - Dott. Jose Sala",b=$('q2-body').value.trim()||"Gentile Direzione,\n\nvi trasmetto in allegato la proposta operativa.\n\nCordiali saluti,\nDott. José Sala",ext=$('q2-ext').value||'eml';dlBlob([mkEml(em,s,b)],'message/rfc822',`Email_${num}_A_${em.replace(/[^a-zA-Z0-9]/g,'_')}.${ext}`);}
+function genAllEml(){const d=getMails();if(!d.valide.length){alert("Inserisci almeno un'email valida!");return;}if(!attB64&&!confirm("Procedere senza allegato?"))return;const s=$('q2-subject').value.trim()||"Proposta di Collaborazione";addHist(2,"📧 Q2 - Campagna Email",`${s} (${d.valide.length} email)`,{emails:d.valide.join('\n'),subject:s,body:$('q2-body').value});d.valide.forEach((em,idx)=>setTimeout(()=>dlOneEml(em,idx+1),idx*400));toast(`🚀 Generate <b>${d.valide.length} Email</b>!`);}
+function expXlsMail(){const d=getMails();if(!d.valide.length){alert("Nessuna email valida!");return;}const s=$('q2-subject').value.trim()||"Proposta",righe=d.valide.map((em,i)=>`<tr><td>${i+1}</td><td>${em}</td><td>${((em.split('@')[1]||'').split('.')[0]||'').toUpperCase()}</td><td>${s}</td><td>${attName||'Nessuno'}</td></tr>`).join('');dlBlob(['\ufeff',`<html><head><meta charset="UTF-8"><!-- ${IP_DNA} --></head><body><table border="1"><tr style="background:#0e7490;color:#fff;font-weight:bold"><th>ID</th><th>Campo_A</th><th>Azienda</th><th>Oggetto</th><th>Allegato</th></tr>${righe}</table></body></html>`],'application/vnd.ms-excel','Database_Email_Outlook.xls');}
+function onPaste(event,id){event.preventDefault();const cb=event.clipboardData||window.clipboardData,h=cb.getData('text/html'),t=cb.getData('text/plain'),div=$(id);if(h&&(h.includes('<table')||h.includes('<h1')||h.includes('<h2')||h.includes('<h3')||h.includes('<ul')||h.includes('<ol')||h.includes('<strong')||h.includes('<b'))){const doc=new DOMParser().parseFromString(h,'text/html');['script','style','svg','button','nav','header','footer','input','textarea'].forEach(s=>doc.querySelectorAll(s).forEach(el=>el.remove()));const ui=['Modifica','Condividi','Claude è una IA','Claude can make mistakes','La dispensa è pronta, aperta nel documento'];doc.querySelectorAll('div,span,p,a').forEach(el=>{if(ui.includes((el.textContent||'').trim()))el.remove();});doc.body.querySelectorAll('*').forEach(el=>{el.removeAttribute('style');el.removeAttribute('class');el.removeAttribute('id');});div.innerHTML=doc.body.innerHTML;}else div.innerHTML=md2h(t);toast("✨ Documento acquisito!");}
+function updKeyBtn(){const k=LS(K_KEY)||"",b=$('btn-ai-key');if(b){b.innerHTML=k.startsWith('AIza')?"🟢 Gemini AI Connesso":"🔑 Connetti Gemini AI";b.classList.toggle('btn-cover-active',k.startsWith('AIza'));}}
+function setKey(){const c=LS(K_KEY)||"",v=prompt("Inserisci la tua API Key gratuita di Google AI Studio (AIza...)\nLascia vuoto per usare il Motore Generativo Autonomo Interno:",c);if(v===null)return;LS(K_KEY,v.trim());updKeyBtn();toast(v.trim().startsWith('AIza')?"🟢 <b>Gemini 2.5 Flash connesso!</b>":"⚡ <b>Motore Generativo Autonomo Interno attivo!</b>");}
+function localGen(t,q){
+const arg=t.trim()||"AOM™ Command Center Zero-Server & Lean Operations";
+if(q===1||q==='ALL'){
+$('q1-titolo').value=arg;$('q1-settore').value="PMI Manifatturiera, Corporate & Operations";$('q1-target').value="Direzione Generale, CFO, COO e Capi Reparto";$('q1-note').value="Approccio Lean/Kaizen e architettura Zero-Server AOM™ con tabelle KPI, matrice operativa e ROI.";
+const md1=`# ${arg}\n## 1. Executive Summary & Paradigma Operativo\nIl presente playbook esecutivo definisce il protocollo applicativo sviluppato dal Dott. José Sala (CERN / Zenodo Global Record ORCID: 0009-0008-3390-8150) per l'efficientamento strutturale dei processi su **${arg}**. L'integrazione tra metodologia Lean/Kaizen e architettura Zero-Server consente di eliminare gli sprechi operativi (Muda) e azzerare i costi ricorrenti di licenze SaaS.\n\n## 2. Matrice Operativa di Implementazione (WBS & Governance)\n| Fase | Cantiere Operativo | Strumento / Metodo | Responsabile | Output Misurabile |\n|---|---|---|---|---|\n| Fase 1 | Assessment & Value Stream | Gemba Walk + Audit Flussi | Direzione / Lean Lead | Mappa sprechi e colli di bottiglia |\n| Fase 2 | Deploy Cruscotto AOM™ | Nodo HTML5 Zero-Server + Office 365 | Operations & IT | Automazione 1-Click Word/Excel/Outlook |\n| Fase 3 | Standardizzazione Kaizen | Poka-Yoke & SOP Operative | Capi Reparto | Zero errori manuali e riduzione tempi |\n| Fase 4 | Audit ROI & Consolidamento | Cruscotto KPI 15 Colonne | Board / CFO | Report certificazione risparmi |\n\n## 3. Tabella KPI, Impatto Economico e ROI\n| Indicatore Strategico (KPI) | Baseline Pre-Intervento | Target Post-Intervento AOM™ | Delta / Beneficio Netto |\n|---|---|---|---|\n| Tempo Gestione Reportistica & Email | 14,5 ore / settimana | 1,5 ore / settimana | -89% tempo amministrativo |\n| Costi Canoni Software Cloud / SaaS | € 18.000 / anno | € 0 (Zero-Server Locale) | 100% risparmio OPEX |\n| OEE / Efficienza Operativa Processo | 64% | 84% | +20 punti percentuali |\n| Payback Period Investimento | 14 mesi | < 2 mesi | ROI > 350% nel 1° anno |\n\n## 4. Checklist Esecutiva per la Direzione\n- Validazione perimetro di progetto e allineamento KPI con la Direzione.\n- Attivazione immediata del Cruscotto AOM™ in locale senza installazioni server.\n- Formazione operativa del team e monitoraggio settimanale delle metriche di ritorno.`;
+$('q1-output').innerHTML=md2h(md1);
 }
-
-function cfgGemini() {
-  const curr = localStorage.getItem("aom_gemini_key") || "";
-  const input = prompt("Inserisci la tua API Key gratuita di Google AI Studio (inizia con AIza...).\nLascia vuoto per usare solo il Motore Generativo Autonomo Interno:", curr);
-  if (input === null) return;
-  const clean = input.trim();
-  if (clean) {
-    localStorage.setItem("aom_gemini_key", clean);
-    alert("✅ Chiave Gemini AI salvata in localStorage! Il Nucleo NLP userà Gemini 2.5 Flash in diretta.");
-  } else {
-    localStorage.removeItem("aom_gemini_key");
-    alert("⚡ Chiave rimossa. Il Nucleo NLP userà il Motore Generativo Autonomo Interno istantaneo.");
-  }
-  updateAIBadge();
+if(q===2||q==='ALL'){
+$('q2-subject').value=`Cruscotto Direzionale AOM™ Zero-Server: automazione Office 365 e ${arg.substring(0,45)}`;
+$('q2-body').value=`Alla cortese attenzione della Direzione,\n\nla maggior parte delle aziende oggi sostiene costi ricorrenti elevati per piattaforme SaaS e CRM complessi, disperdendo comunque ore preziose in attività manuali tra Outlook, Word ed Excel.\n\nIn qualità di Principal Strategist e Systems Architect (deposito CERN/Zenodo ORCID 0009-0008-3390-8150), ho sviluppato AOM™ Command Center: un cruscotto direzionale Zero-Server racchiuso in un singolo file locale blindato che automatizza in 1 clic i flussi su ${arg}, la generazione documentale/contrattuale e il follow-up commerciale nativo su Outlook con reportistica Excel automatica.\n\nIn allegato vi trasmetto la scheda esecutiva del progetto.\n\nSarebbe di vostro interesse valutare lo strumento in una breve Demo live di 10-15 minuti su Teams nella prossima settimana?\n\nResto a disposizione e porgo i miei più cordiali saluti.\n\nDr. José Sala`;
 }
-
-function demoFillNLP() {
-  document.getElementById("nlpInput").value = "Lancia campagna B2B Cruscotto AOM Zero-Server per 50 Direzioni Generali e CFO manifatturieri, genera dispensa Lean & AOM Architecture con tabella KPI, 7 post LinkedIn LUN-DOM, dossier ESG Scope 1-2-3 e preventivo CPQ da 5 giornate a 1200 euro/gg per Officine Meccaniche Rossi SpA con bonus FIRSTFREE";
+if(q===3||q==='ALL'){
+$('q3-tema').value=arg;$('q3-cta').value="Nel primo commento il link diretto al portale AyNova Academy e ai paper CERN/Zenodo.";
+const raw7=`===GIORNO 1: LUNEDI===\nPagare decine di migliaia di euro all'anno in abbonamenti SaaS per operazioni che Office 365 può eseguire in locale a costo zero è il primo spreco digitale nelle imprese.\n\nApplicare una visione Lean su ${arg} significa rimuovere la complessità inutile e riportare il controllo dei dati al 100% dentro l'azienda con un'architettura Zero-Server.\n\nZero canoni ricorrenti, esecuzione istantanea e sovranità totale sul dato.\n\n#LeanManagement #OperationsExcellence #EnterpriseArchitecture\n===GIORNO 2: MARTEDI===\nPerché molti progetti di digitalizzazione rallentano l'operatività invece di accelerarla?\n\nPerché introducono nuovi database esterni, permessi IT complessi e mesi di integrazione.\nQuando lo strumento operativo vive in un unico nodo locale che dialoga nativamente con Outlook, Word ed Excel, il tempo di adozione scende da 6 mesi a 24 ore.\n\nSu ${arg} la velocità di esecuzione fa la differenza sul margine.\n\n#DigitalTransformation #ProcessImprovement #ITGovernance\n===GIORNO 3: MERCOLEDI===\nNel metodo Kaizen ogni passaggio manuale che non aggiunge valore per il cliente finale è Muda.\n\nAutomatizzare in un clic la verifica delle risposte in Posta in Arrivo, l'invio dei solleciti in thread nativo e la generazione del report Excel sul Desktop trasforma 3 ore di lavoro frammentato in 30 secondi.\n\nL'efficienza reale si misura in ore restituite alle attività ad alto valore.\n\n#Kaizen #LeanOperations #BusinessEfficiency\n===GIORNO 4: GIOVEDI===\nI risultati operativi parlano sempre attraverso i numeri.\n\nNelle recenti implementazioni su ${arg}:\n- Tempo di preparazione documentale e reportistica ridotto dell'89%\n- Zero costi di licenze server o cloud esterni\n- Tracciabilità completa delle attività direzionali e commerciali\n\nUn sistema solido si ripaga nelle prime settimane di utilizzo.\n\n#B2BStrategy #OperationalROI #ExecutiveLeadership\n===GIORNO 5: VENERDI===\nLa tutela della proprietà intellettuale e dei dati aziendali parte dall'architettura.\n\nMantenere i database clienti, i preventivi CPQ e i flussi strategici su memoria locale crittografata elimina alla radice l'esposizione a data breach su server di terze parti.\n\nSovranità del dato e semplicità operativa devono viaggiare insieme.\n\n#CyberSecurity #DataSovereignty #RiskManagement\n===GIORNO 6: SABATO===\nLa ricerca ingegneristica ha valore quando genera strumenti immediatamente utilizzabili da chi guida le aziende.\n\nI framework depositati su CERN/Zenodo nascono con un obiettivo preciso: unire rigore metodologico e applicazione pratica immediata su ${arg} senza dipendere da infrastrutture esterne.\n\n#SystemsArchitecture #InnovationManagement #ExecutiveEducation\n===GIORNO 7: DOMENICA===\nPianificare la settimana da un'unica cabina di pilotaggio cambia la qualità delle decisioni direzionali.\n\nQuando formazione operativa, outreach B2B, contrattualistica e indicatori ESG sono integrati in un solo cruscotto, il management smette di rincorrere le urgenze e guida la crescita.\n\nBuona settimana operativa.\n\n#StrategicPlanning #ManagementConsulting #ContinuousImprovement`;
+$('q3-raw-input').value=raw7;smista7();
 }
-
-function localGen(cmd) {
-  const raw = (cmd || "Cruscotto AOM™ Zero-Server Enterprise & Lean Operations").trim();
-
-  // Estrazione intelligente parametri CPQ dal comando NLP
-  const clientMatch = raw.match(/per\s+([A-ZÀ-Ú][A-Za-zÀ-ú0-9\s&\.\-]+?(?:SpA|S\.p\.A\.|Srl|S\.r\.l\.|GmbH|SA|AG|Ltd|Inc))/i);
-  const daysMatch = raw.match(/(\d+)\s*(?:giornat|gg|licenz|days)/i);
-  const rateMatch = raw.match(/(\d{3,5})\s*(?:euro|€|eur)/i);
-  const hasBonus = /firstfree|omaggio|bonus/i.test(raw);
-
-  const clientName = clientMatch ? clientMatch[1].trim() : "Corporate Partner B2B SpA";
-  const daysVal = daysMatch ? parseInt(daysMatch[1], 10) : 5;
-  const rateVal = rateMatch ? parseInt(rateMatch[1], 10) : 1200;
-
-  // --- COMPILAZIONE QUADRANTE 1 (DISPENSA WORD CON TABELLE) ---
-  document.getElementById("q1_title").value = "Monografia Esecutiva: Architettura AOM™ Zero-Server & Lean/Kaizen Governance";
-  document.getElementById("q1_mod").value = "Executive Program per CEO, CFO, COO & IT Architects — Focus: " + clientName;
-  document.getElementById("q1_body").value =
-`1. EXECUTIVE SUMMARY & PARADIGMA ZERO-SERVER (AOM™)
-L'architettura AOM™ (Autonomous Operations Management) sviluppata dal Dott. José Sala (CERN/Zenodo Record ORCID: 0009-0008-3390-8150) elimina radicalmente i costi ricorrenti di licenze SaaS, database cloud esterni e latenze d'integrazione. L'intero Command Center opera in un singolo nodo HTML5/JS/PowerShell client-side, interfacciandosi nativamente con la suite Microsoft Office 365 (Outlook, Word, Excel) già presente in azienda.
-
-2. MATRICE COMPARATIVA KPI: ARCHITETTURA TRADIZIONALE SaaS vs CRUSCOTTO AOM™
-| KPI Strategico / Operativo | Infrastruttura Cloud/SaaS Tradizionale | AOM™ Command Center Zero-Server | Impatto Economico & Sicurezza |
-| Costo Licenze Ricorrenti (Canoni Annui) | € 18.000 - € 65.000 / anno | € 0 (Zero-Server, Licenza Una Tantum) | Risparmio 100% OPEX Software |
-| Tempo di Deploy & Onboarding | 3 - 6 Mesi (IT, DB, API, Permessi) | 24 Ore (1 Singolo File Locale Blindato) | Time-to-Value Immediato |
-| Sovranità del Dato & Cybersecurity | Dati su Server Terzi / Cloud Esterno | 100% Locale (LocalStorage + JSON) | Zero Esposizione Data Breach Cloud |
-| Automazione Outreach & Follow-Up B2B | CRM Manuale o Tool Esterni Costosi | PowerShell COM Outlook + Report Excel | +340% Produttività Commerciale |
-| Integrazione Documentale & Contratti | Copia-Incolla Manuale tra Moduli | Generazione 1-Click Word/Excel/CPQ | Zero Errori Operativi (Poka-Yoke) |
-
-3. METODOLOGIA DI IMPLEMENTAZIONE LEAN / KAIZEN IN 4 FASI (PDCA)
-- FASE 1 (PLAN - Assessment Flussi): Mappatura Value Stream dei processi direzionali, commerciali e operativi con eliminazione degli sprechi (Muda) digitali.
-- FASE 2 (DO - Deploy Nodo AOM™): Configurazione customizzata del Command Center sui flussi specifici di ${clientName}.
-- FASE 3 (CHECK - Audit KPI & Reportistica): Attivazione del monitoraggio automatico delle risposte cliente e dei margini di commessa su Excel.
-- FASE 4 (ACT - Standardizzazione): Formazione esecutiva del team interno per la piena autonomia operativa.`;
-
-  // --- COMPILAZIONE QUADRANTE 2 (MOTORE EMAIL OUTLOOK VERTICALE SUL CRUSCOTTO AOM™) ---
-  document.getElementById("q2_campName").value = "Campagna AOM™ Zero-Server — " + clientName;
-  document.getElementById("q2_subj").value = "Cruscotto Direzionale AOM™ Zero-Server: automazione Office 365 senza canoni SaaS";
-  document.getElementById("q2_body").value =
-`Gentile Direzione,
-
-la maggior parte delle aziende manifatturiere e di servizi oggi sostiene costi ricorrenti elevati per piattaforme CRM, gestionali web e abbonamenti SaaS complessi, utilizzandone meno del 20% e disperdendo ore preziose in attività manuali tra Outlook, Word ed Excel.
-
-Ho sviluppato AOM™ Command Center (architettura depositata presso CERN/Zenodo — ORCID 0009-0008-3390-8150): un cruscotto direzionale e operativo Zero-Server racchiuso in un singolo file locale blindato, che automatizza in 1 clic:
-
-1. Generazione istantanea di Preventivi CPQ, Contratti B2B e Dispense tecniche in formato Word;
-2. Invio massivo e Solleciti automatici 1-Click in Thread nativo dal vostro Outlook aziendale, con filtro anti-gaffe e Report Excel automatico sul Desktop di chi ha risposto;
-3. Totale sovranità dei dati (100% in locale sul vostro PC aziendale, zero server esterni, zero canoni mensili o annuali).
-
-In allegato trova la scheda visiva dell'architettura (Dashboard.pdf).
-
-Sarei lieto di mostrarLe il Cruscotto AOM™ in azione in una breve Demo live di 10 minuti su Teams questa settimana, personalizzandolo sui vostri flussi operativi.
-
-Quale giorno Le risulta più comodo tra Giovedì e Venerdì?
-
-Un cordiale saluto,`;
-
-  // --- COMPILAZIONE QUADRANTE 3 (7 POST LINKEDIN LUN-DOM: ASCIUTTI, MAX 3 HASHTAG, ZERO SIMBOLI COMMERCIALI) ---
-  document.getElementById("q3_topic").value = "Architettura AOM Zero-Server, Eliminazione Costi SaaS & Automazione Office 365";
-
-  const posts7 = [
-`Pagare decine di migliaia di euro all'anno in licenze SaaS per fare ciò che Office 365 può eseguire in locale a costo zero è il primo spreco digitale nelle aziende moderne.
-
-Negli ultimi mesi ho progettato un paradigma opposto: un Command Center Zero-Server racchiuso in un singolo file HTML5/JS locale che pilota nativamente Outlook, Word ed Excel.
-
-Zero database esterni.
-Zero canoni mensili.
-Dati 100% sotto il controllo della Direzione.
-
-La vera innovazione non è aggiungere un altro software in cloud, ma eliminare la complessità inutile.
-
-#OperationsManagement #LeanThinking #EnterpriseArchitecture`,
-
-`Perché i progetti di trasformazione digitale falliscono o richiedono 6 mesi di integrazione IT?
-
-Perché introducono attrito invece di rimuoverlo.
-Quando un sistema richiede server dedicati, connettori API fragili e settimane di formazione, il team operativo torna inevitabilmente ai fogli Excel sparsi.
-
-Un'architettura Zero-Server client-side risolve il problema alla radice: si apre in un secondo nel browser aziendale e dialoga direttamente con gli strumenti che il team usa già ogni giorno.
-
-Semplicità architettonica significa velocità di esecuzione.
-
-#DigitalTransformation #ITGovernance #ProcessExcellence`,
-
-`Nel Lean Management ogni attività che non genera valore diretto per il cliente è Muda (spreco).
-
-Quanto tempo perde un reparto commerciale o direzionale per:
-- Controllare manualmente in Posta in Arrivo chi ha risposto e chi va sollecitato
-- Riscrivere preventivi e lettere d'incarico in Word
-- Allineare la reportistica settimanale su Excel
-
-Automatizzando l'interazione diretta con Outlook ed Excel tramite motore locale, un processo da 3 ore si chiude in 40 secondi con precisione matematica.
-
-#LeanManufacturing #Kaizen #OperationalExcellence`,
-
-`I numeri parlano più chiaro delle presentazioni teoriche.
-
-In un recente intervento di efficientamento sui flussi direzionali e commerciali B2B:
-- Tempo di gestione follow-up su 200 aziende ridotto del 92%
-- Costi di licenze software esterne azzerati
-- Generazione contrattuale e CPQ portata in tempo reale durante la call con il cliente
-
-La velocità con cui un'azienda trasforma un contatto in un contratto blindato determina il suo vantaggio competitivo.
-
-#B2BStrategy #ExecutiveLeadership #BusinessEfficiency`,
-
-`La sicurezza dei dati aziendali non si protegge moltiplicando i fornitori cloud, ma riducendo la superficie di esposizione.
-
-Quando il tuo elenco clienti, i tuoi preventivi e le tue strategie operative risiedono esclusivamente in locale sul tuo dispositivo crittografato, elimini alla radice il rischio di data breach su server di terze parti.
-
-La sovranità del dato sarà il requisito numero uno per i Board direzionali nei prossimi cinque anni.
-
-#CyberSecurity #DataSovereignty #RiskManagement`,
-
-`La ricerca applicata ha valore solo quando produce strumenti concreti per chi guida le imprese.
-
-Depositare i framework architetturali su CERN/Zenodo con identificativo internazionale non serve a fare accademia astratta, ma a certificare metodologie replicabili che uniscono rigore ingegneristico e ritorno sull'investimento immediato.
-
-Un sistema solido si riconosce dalla sua capacità di funzionare senza dipendere da infrastrutture esterne.
-
-#SystemsEngineering #InnovationManagement #ExecutiveEducation`,
-
-`Preparare la settimana operativa significa avere tutti gli indicatori e gli strumenti di esecuzione in un'unica schermata.
-
-Dalla pianificazione tecnica alla generazione dei contratti, fino al monitoraggio automatico delle risposte clienti: quando la cabina di regia è unificata, il management smette di rincorrere le urgenze e torna a guidare la crescita.
-
-Buona settimana di lavoro a chi costruisce efficienza reale nelle imprese.
-
-#ManagementConsulting #StrategicPlanning #ContinuousImprovement`
-  ];
-
-  for (let i = 0; i < 7; i++) {
-    document.getElementById("li_" + i).value = posts7[i];
-  }
-
-  // --- COMPILAZIONE QUADRANTE 4 (DOSSIER CLIMA/ESG + SIMULATORE CPQ & MOR) ---
-  document.getElementById("q4_title").value = "Dossier Esecutivo ESG, Decarbonizzazione IT & Operational Resource Efficiency";
-  document.getElementById("q4_org").value = clientName + " — Board of Directors & ESG Committee";
-  document.getElementById("q4_body").value =
-`1. GREEN IT & RIDUZIONE CARBON FOOTPRINT DIGITALE (SCOPE 2 & SCOPE 3)
-L'adozione dell'architettura AOM™ Zero-Server riduce drasticamente il consumo energetico legato a data center cloud sempre attivi, query ridondanti su database remoti e traffico di rete continuo. L'elaborazione client-side locale abbatte l'impronta carbonica digitale (Digital Carbon Footprint) dell'infrastruttura direzionale fino al 78%.
-
-2. INTEGRAZIONE LEAN & SOSTENIBILITÀ OPERATIVA (ISO 14001 / CSRD COMPLIANCE)
-- Eliminazione totale della carta nei flussi approvativi, preventivazione CPQ e contrattualistica B2B.
-- Tracciabilità immediata dei KPI di efficienza operativa (OEE, riduzione scarti, ottimizzazione tempi di attraversamento).
-- Allineamento diretto ai criteri di Governance (G) della direttiva europea CSRD tramite audit trail locale inalterabile.`;
-
-  // Aggiornamento automatico Simulatore CPQ
-  document.getElementById("cpq_client").value = clientName;
-  document.getElementById("cpq_days").value = daysVal;
-  document.getElementById("cpq_rate").value = rateVal;
-  document.getElementById("cpq_bonus").value = hasBonus ? "FIRSTFREE" : "";
-  calcCPQ();
+if(q===4||q==='ALL'){
+$('q4-titolo').value=arg;$('q4-note').value="Riduzione consumi energetici, scarti operativi e CO2 (-22% in 6 mesi) tramite cantieri Lean Green e architettura Zero-Server.";
+const md4=`# Dossier Esecutivo Clima, Lean Green & ESG: ${arg}\n## 1. Visione Strategica ESG & Decarbonizzazione Operativa\nIl programma integra la metodologia Lean Green con la governance ESG (Scope 1, 2 e 3) per abbattere simultaneamente l'impatto emissivo di CO2 e i costi operativi di trasformazione, valorizzando i Carbon Credit EU-ETS.\n\n## 2. Tabella WBS Cantieri Kaizen Green\n| ID | Cantiere Lean Green | Area d'Impatto | Leva Operativa | Target 6 Mesi |\n|---|---|---|---|---|\n| ESG-01 | Lean Energy & Picchi | Scope 2 (Elettrico) | Bilanciamento carichi e spegnimento intelligente | -18% kWh/anno |\n| ESG-02 | Economia Circolare | Scope 3 (Materiali) | Riduzione scarti alla fonte e recupero | -22% Kg scarti |\n| ESG-03 | Zero-Server Green IT | Scope 2-3 (Digitale) | Eliminazione server cloud ridondanti e paperless | -30% impronta IT |\n\n## 3. Tabella KPI Ambientali e Ritorno Economico (ROI)\n| Metrica ESG / Finanziaria | Valore Attuale | Valore Target | Beneficio Annuo Certificato |\n|---|---|---|---|\n| Emissioni CO2 Equivalenti | 215 Ton CO2/anno | 168 Ton CO2/anno | -47 Ton CO2 abbattute |\n| Costi Energetici e Sprechi | € 142.000 / anno | € 112.500 / anno | +€ 29.500 risparmio diretto |\n| Payback Investimento Green | - | 4,5 Mesi | Cash flow positivo dal 1° anno |`;
+$('q4-output').innerHTML=md2h(md4);
 }
-
-async function runNLP() {
-  chkIP();
-  const cmdInput = document.getElementById("nlpInput");
-  const cmd = (cmdInput.value || "").trim() || "Campagna B2B Cruscotto AOM™ Zero-Server, Dispensa Lean KPI, 7 Post LinkedIn e Preventivo CPQ 5 giornate";
-  const logEl = document.getElementById("nlpLog");
-  const btn = document.getElementById("btnRunNLP");
-
-  logEl.style.display = "block";
-  logEl.innerHTML = "⚙️ <b>Smistamento Esecutivo in corso...</b> Compilazione istantanea Q1 (Dispensa + Tabelle), Q2 (Email B2B), Q3 (7 Post LinkedIn LUN-DOM), Q4 (Dossier ESG + CPQ MoR)...";
-
-  // 1. Esecuzione istantanea del Motore Generativo Autonomo Interno (Zero Latenza / Offline-Safe)
-  localGen(cmd);
-
-  // 2. Se è presente la API Key di Gemini AI, arricchisce in diretta i 4 Quadranti tramite Gemini 2.5 Flash
-  const apiKey = localStorage.getItem("aom_gemini_key");
-  if (apiKey && apiKey.startsWith("AIza")) {
-    try {
-      btn.disabled = true;
-      btn.innerText = "⏳ Gemini 2.5 Flash...";
-      const promptSys = `Sei l'AOM Executive Router del Dott. José Sala (ORCID 0009-0008-3390-8150).
-In base all'ordine dell'utente: "${cmd}", genera un oggetto JSON PURO (senza markdown \`\`\`json) con queste chiavi esatte:
-{
-  "q1_title": "Titolo dispensa tecnica",
-  "q1_mod": "Modulo e target executive",
-  "q1_body": "Testo dispensa completo in italiano con almeno una tabella in formato pipe | Col1 | Col2 | Col3 | e 3 capitoli dettagliati",
-  "q2_campName": "Nome campagna email",
-  "q2_subj": "Oggetto email B2B diretto e persuasivo sul Cruscotto AOM Zero-Server (zero riferimenti al clima)",
-  "q2_body": "Corpo email B2B asciutto e orientato a una Demo Teams di 10 minuti sul Cruscotto AOM Zero-Server",
-  "q3_topic": "Focus settimanale LinkedIn",
-  "li_days": ["Post Lunedì", "Post Martedì", "Post Mercoledì", "Post Giovedì", "Post Venerdì", "Post Sabato", "Post Domenica"],
-  "q4_title": "Titolo Dossier Clima/ESG",
-  "q4_org": "Azienda o Ente destinatario",
-  "q4_body": "Testo dettagliato del Dossier ESG e decarbonizzazione operativa"
 }
-Regola per i 7 post LinkedIn in li_days: stile executive asciutto, nessun simbolo commerciale (no ™ o ®), nessun link nel post, massimo 3 hashtag alla fine.`;
-
-      const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: promptSys }] }],
-          generationConfig: { temperature: 0.4 }
-        })
-      });
-
-      if (resp.ok) {
-        const data = await resp.json();
-        let txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        txt = txt.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
-        const parsed = JSON.parse(txt);
-
-        if (parsed.q1_title) document.getElementById("q1_title").value = parsed.q1_title;
-        if (parsed.q1_mod) document.getElementById("q1_mod").value = parsed.q1_mod;
-        if (parsed.q1_body) document.getElementById("q1_body").value = parsed.q1_body;
-        if (parsed.q2_campName) document.getElementById("q2_campName").value = parsed.q2_campName;
-        if (parsed.q2_subj) document.getElementById("q2_subj").value = parsed.q2_subj;
-        if (parsed.q2_body) document.getElementById("q2_body").value = parsed.q2_body;
-        if (parsed.q3_topic) document.getElementById("q3_topic").value = parsed.q3_topic;
-        if (Array.isArray(parsed.li_days) && parsed.li_days.length === 7) {
-          for (let i = 0; i < 7; i++) {
-            document.getElementById("li_" + i).value = parsed.li_days[i];
-          }
-        }
-        if (parsed.q4_title) document.getElementById("q4_title").value = parsed.q4_title;
-        if (parsed.q4_org) document.getElementById("q4_org").value = parsed.q4_org;
-        if (parsed.q4_body) document.getElementById("q4_body").value = parsed.q4_body;
-
-        logEl.innerHTML = "✅ <b>TASK 2 COMPLETATA (GEMINI 2.5 FLASH LIVE):</b> Tutti i 4 Quadranti (Q1 Dispensa + Tabella, Q2 Email B2B AOM™, Q3 tutti i 7 Post LinkedIn LUN-DOM, Q4 Dossier Clima + CPQ MoR) sono stati compilati direttamente nella pagina!";
-        btn.disabled = false;
-        btn.innerText = "🎯 Esegui & Smista";
-        return;
-      }
-    } catch (err) {
-      console.warn("Fallback automatico su Motore Autonomo Interno:", err);
-    } finally {
-      btn.disabled = false;
-      btn.innerText = "🎯 Esegui & Smista";
-    }
-  }
-
-  logEl.innerHTML = "✅ <b>TASK 2 COMPLETATA (MOTORE AUTONOMO ISTANTANEO):</b> Tutti i 4 Quadranti (Q1 Dispensa Word con Tabella KPI, Q2 Email Outlook AOM™, Q3 i 7 Post LinkedIn LUN-DOM, Q4 Dossier ESG + Preventivo CPQ) sono stati compilati direttamente nella pagina senza finestre esterne!";
+async function runAI(t,q){
+localGen(t,q);
+const key=(LS(K_KEY)||"").trim();
+if(!key.startsWith('AIza')){toast(`⚡ <b>Compilazione Automatica completata in pagina!</b>`);return;}
+toast(`🤖 <b>Gemini 2.5 Flash</b> sta perfezionando i testi direttamente nei quadranti...`);
+try{
+const sys=`Sei il Dott. José Sala (Principal Strategist, Lean/Kaizen Consultant, Enterprise Systems Architect AOM, CERN ORCID 0009-0008-3390-8150). Su richiesta: "${t}", restituisci SOLO un JSON valido (senza \`\`\`json) con le chiavi:
+{"q1_md":"Dispensa completa in Markdown con titoli #, ## e 2 tabelle Markdown |...|","q2_subj":"Oggetto email B2B persuasivo sul Cruscotto AOM Zero-Server (zero riferimenti al clima)","q2_body":"Corpo email B2B max 16 righe orientato a Demo Teams 10-15 min","q3_raw":"I 7 post LinkedIn separati esattamente da ===GIORNO 1: LUNEDI=== fino a ===GIORNO 7: DOMENICA=== (stile asciutto, zero simboli commerciali, max 3 hashtag per post)","q4_md":"Dossier Clima ESG in Markdown con 2 tabelle |...|"}`;
+const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:sys}]}],generationConfig:{temperature:0.35}})});
+if(r.ok){
+const j=await r.json(),raw=(j?.candidates?.[0]?.content?.parts?.[0]?.text||"").replace(/^```json\s*/i,'').replace(/```\s*$/i,'').trim(),p=JSON.parse(raw);
+if((q===1||q==='ALL')&&p.q1_md)$('q1-output').innerHTML=md2h(p.q1_md);
+if((q===2||q==='ALL')&&p.q2_subj){$('q2-subject').value=p.q2_subj;$('q2-body').value=p.q2_body||$('q2-body').value;}
+if((q===3||q==='ALL')&&p.q3_raw){$('q3-raw-input').value=p.q3_raw;smista7();}
+if((q===4||q==='ALL')&&p.q4_md)$('q4-output').innerHTML=md2h(p.q4_md);
+toast(`🟢 <b>Gemini 2.5 Flash:</b> Quadranti compilati in diretta nella pagina!`);
 }
-
-/* ============================================================================
-   3. UTILITÀ DI ESPORTAZIONE WORD (.DOC) CON SUPPORTO TABELLE NATIVE
-   ============================================================================ */
-function formatBodyWithTablesToHTML(text) {
-  const lines = (text || "").split("\n");
-  let html = "";
-  let inTable = false;
-  let isHeaderRow = false;
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (line.startsWith("|") && line.endsWith("|")) {
-      // Ignora righe separatore markdown tipo |---|---|
-      if (/^\|[\s\-:|]+\|$/.test(line)) continue;
-      if (!inTable) {
-        html += `<table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5pt;border-color:#1e293b;">`;
-        inTable = true;
-        isHeaderRow = true;
-      }
-      const cells = line.split("|").slice(1, -1).map(c => c.trim());
-      if (isHeaderRow) {
-        html += `<tr style="background:#0f172a;color:#ffffff;font-weight:bold;">` +
-                cells.map(c => `<th style="border:1px solid #334155;padding:7px;text-align:left;">${c}</th>`).join("") +
-                `</tr>`;
-        isHeaderRow = false;
-      } else {
-        html += `<tr>` +
-                cells.map(c => `<td style="border:1px solid #cbd5e1;padding:6px;">${c}</td>`).join("") +
-                `</tr>`;
-      }
-    } else {
-      if (inTable) {
-        html += `</table>`;
-        inTable = false;
-      }
-      if (!line) {
-        html += `<br>`;
-      } else if (/^\d+\.\s+[A-Z]/.test(line)) {
-        html += `<h3 style="color:#0f172a;border-bottom:1px solid #d97706;padding-bottom:3px;margin-top:14px;">${line}</h3>`;
-      } else {
-        html += `<p style="margin:4px 0;line-height:1.45;">${line}</p>`;
-      }
-    }
-  }
-  if (inTable) html += `</table>`;
-  return html;
+}catch(e){console.warn("Fallback locale attivo",e);}
 }
-
-function downloadWordDoc(filename, title, subtitle, bodyHtml) {
-  const fullHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-  <head><meta charset='utf-8'><title>${title}</title></head>
-  <body style="font-family:'Segoe UI',Calibri,Arial,sans-serif;font-size:11pt;color:#111827;line-height:1.45;">
-    <div style="border-bottom:3px solid #d97706;padding-bottom:8px;margin-bottom:16px;">
-      <div style="font-size:9pt;color:#475569;font-weight:bold;">AOM™ COMMAND CENTER | AY-NOVA ACADEMY | CERN/ZENODO GLOBAL RECORD ORCID: 0009-0008-3390-8150</div>
-      <h1 style="font-size:16pt;color:#0f172a;margin:4px 0;">${title}</h1>
-      <div style="font-size:10.5pt;color:#b45309;font-weight:bold;">${subtitle}</div>
-    </div>
-    ${bodyHtml}
-    <hr style="margin-top:24px;border:0;border-top:1px solid #cbd5e1;">
-    <div style="font-size:8.5pt;color:#64748b;margin-top:6px;">
-      Documento generato da AOM™ Command Center — Dott. José Sala | Tutela IP: ${DNA_REQ} | Data: ${new Date().toLocaleDateString("it-IT")}
-    </div>
-  </body></html>`;
-
-  const blob = new Blob(["\ufeff", fullHtml], { type: "application/msword;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+function autoFill(testo,destVista){
+const mAz=testo.match(/(?:per|cliente|azienda)\s+([A-ZÀ-Ú0-9][A-Za-zÀ-ú0-9\s.&'-]{1,35}?(?:S\.?p\.?A\.?|S\.?r\.?l\.?|Group|Holding|Snc|Sas|\b(?=\s+(?:su|corso|percorso|progetto|a|da|\d))))/i);
+const mOre=testo.match(/(\d+)\s*or[ea]/i),mPart=testo.match(/(\d+)\s*(?:partecipant[ei]|person[ea]|dipendent[ei])/i),mPiva=testo.match(/(IT\s*\d{11}|\b\d{11}\b)/i),mCeo=testo.match(/(?:ceo|amministratore|firmatario)\s+([A-Z][a-z]+\s+[A-Z][a-z]+)/i),mSede=testo.match(/(?:sede(?:\s+in)?|via|piazza)\s+([^,\n]+)/i),mEur=testo.match(/(\d{3,6}(?:[.,]\d{1,2})?)\s*(?:€|euro|eur)\b|(?:€|euro|eur)\s*(\d{3,6}(?:[.,]\d{1,2})?)/i);
+const az=mAz?mAz[1].trim():testo.substring(0,30),ore=mOre?parseInt(mOre[1]):12,part=mPart?parseInt(mPart[1]):8,imp=mEur?parseFloat((mEur[1]||mEur[2]).replace('.','').replace(',','.')):1950;
+$('prev-cliente').value=az;$('prev-titolo').value=testo;$('prev-importo').value=imp;$('prev-ore').value=ore;$('prev-partecipanti').value=part;$('prev-assessment').value=2;calcP();
+$('let-azienda').value=az;if(mSede)$('let-sede').value=mSede[1].trim();if(mPiva)$('let-piva').value=mPiva[1].replace(/\s/g,'');if(mCeo)$('let-ceo').value=mCeo[1].trim();
+$('let-titolo').value=testo;$('let-partecipanti').value=`n. ${part} partecipanti complessivi`;$('let-ore').value=`${ore} ore complessive (incluse 2 ore di Assessment)`;$('let-compenso').value=imp.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});updL();if(destVista)goV(destVista);toast(`🎯 Campi compilati in automatico!`);
 }
-
-/* ============================================================================
-   4. QUADRANTE 1: DISPENSA WORD & EXECUTIVE EDUCATION
-   ============================================================================ */
-function exportQ1Word() {
-  const title = document.getElementById("q1_title").value.trim() || "Dispensa Esecutiva AOM™";
-  const mod = document.getElementById("q1_mod").value.trim() || "Executive Education Module";
-  const body = document.getElementById("q1_body").value.trim();
-  if (!body) { alert("Inserisci o genera il contenuto della Dispensa nel Quadrante 1."); return; }
-  const html = formatBodyWithTablesToHTML(body);
-  downloadWordDoc("Dispensa_AOM_" + Date.now() + ".doc", title, mod, html);
+function smista(target){
+const testo=$('central-prompt-input').value.trim();if(!testo){alert("Scrivi prima l'istruzione nel Nucleo Centrale!");return;}
+if(target==='PREV'){autoFill(testo,'prev');return;}
+if(target==='LETT'){autoFill(testo,'lett');return;}
+if(target==='AUTO'){
+  const l=testo.toLowerCase();
+  autoFill(testo,null);
+  runAI(testo,'ALL');
+  if(l.includes('lettera')||l.includes('incarico')||l.includes('contratto'))goV('lett');
+  else if(l.includes('preventiv')||l.includes('quotazion')||l.includes('prezzo')||l.includes('offerta'))goV('prev');
+  else goV('main');
+  return;
 }
-
-function clearQ1() {
-  document.getElementById("q1_title").value = "";
-  document.getElementById("q1_mod").value = "";
-  document.getElementById("q1_body").value = "";
+if(target===1||target===2||target===3||target===4){goV('main');runAI(testo,target);$('box-q'+target).scrollIntoView({behavior:'smooth'});}
 }
-
-/* ============================================================================
-   5. QUADRANTE 2: MOTORE EMAIL OUTLOOK BLOCCO UNICO + SOLLECITI + TASK 1 EXCEL
-   ============================================================================ */
-function psEscape(str) {
-  return (str || "").replace(/'/g, "''");
+async function askAI(q){
+const A="Agisci come il Dott. José Sala ";let mp="";
+if(q===1)mp=A+`(Principal Strategist, Lean/Kaizen Consultant). Redigi una DISPENSA B2B pratica.\n- Titolo: ${$('q1-titolo').value.trim()||"Metodo Lean 5S"}\n- Settore: ${$('q1-settore').value.trim()||"PMI"}\n- Formato: ${$('q1-formato').value}\n- Destinatari: ${$('q1-target').value.trim()||"Responsabili"}\n- Direttive: ${$('q1-note').value.trim()}\nIncludi: 1. Executive Summary; 2. Metodologia Lean/Kaizen; 3. Tabella Matrice Operativa; 4. Caso Studio & Tabella KPI/ROI; 5. Checklist.`;
+else if(q===2)mp=A+`(AyNova Academy). Scrivi un'EMAIL B2B DI PROPOSTA (max 18 righe) su: ${$('q2-subject').value.trim()||"Proposta Operativa"}. Menziona Cruscotti Excel dinamici, Web-App Zero-Server e interventi Lean/Kaizen, indicando l'allegato.`;
+else if(q===3){if(!$('q3-cta').value.trim())$('q3-cta').value="Contattami in DM per una Demo B2B.";mp=A+`(AyNova Academy). Scrivi i 7 POST LINKEDIN DELLA SETTIMANA su: ${$('q3-tema').value.trim()||"Lean Management e Web-App"}. CTA: ${$('q3-cta').value.trim()}.\nSeparali con:\n===GIORNO 1: LUNEDI===\n===GIORNO 2: MARTEDI===\n===GIORNO 3: MERCOLEDI===\n===GIORNO 4: GIOVEDI===\n===GIORNO 5: VENERDI===\n===GIORNO 6: SABATO===\n===GIORNO 7: DOMENICA===`;}
+else if(q===4){if(!$('q4-note').value.trim())$('q4-note').value="Riduzione consumi, scarti e CO2 (-20% in 6 mesi).";mp=A+`Redigi un DOSSIER ESECUTIVO su: ${$('q4-titolo').value.trim()||"Progetto Clima & ESG"} (${$('q4-area').value}). Obiettivi: ${$('q4-note').value.trim()}. Includi: 1. Visione ESG; 2. Architettura Lean Green; 3. Tabella WBS; 4. Tabella KPI e ROI; 5. Piano Change Management.`;}
+try{await navigator.clipboard.writeText(mp);toast("🟠 MASTER PROMPT COPIATO! Su Claude premi CTRL+V!");}catch(e){prompt("Copia:",mp);}
+window.open('https://claude.ai/new','_blank');
 }
-
-function genBat(isFU) {
-  chkIP();
-  const rawTo = document.getElementById("q2_to").value.trim();
-  const subj = document.getElementById("q2_subj").value.trim();
-  const attName = document.getElementById("q2_att").value.trim();
-  const sigType = document.getElementById("q2_sig").value;
-  const origDate = document.getElementById("q2_origDate").value.trim() || "giorni scorsi";
-  const bodyTxt = document.getElementById("q2_body").value.trim();
-
-  if (!rawTo) { alert("⚠️ Inserisci almeno un indirizzo email nel campo Destinatari del Quadrante 2."); return; }
-  if (!subj || !bodyTxt) { alert("⚠️ Compila Oggetto e Corpo dell'email prima di lanciare il blocco Outlook."); return; }
-
-  const emails = rawTo.split(/[\s,;]+/).map(e => e.trim()).filter(e => e.includes("@"));
-  if (emails.length === 0) { alert("⚠️ Nessun indirizzo email valido rilevato."); return; }
-
-  // Costruzione Corpo HTML dell'email
-  const bodyHtmlLines = bodyTxt.split("\n").map(l => l.trim() === "" ? "<br>" : `<p style="margin:0 0 8px 0;font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111827;">${l}</p>`).join("");
-
-  let sigHtml = "";
-  let cidFile = "";
-  let cidTag = "";
-
-  if (sigType === "1") {
-    // 🎓 Firma 1: Formazione & AyNova (GIF nativa Outlook)
-    cidFile = "firma.gif";
-    cidTag = "aynova_gif";
-    sigHtml = `
-    <div style="margin-top:16px;font-family:Calibri,Arial,sans-serif;font-size:10.5pt;color:#1e293b;">
-      <b>Dott. José Sala</b><br>
-      <span style="color:#0891b2;font-weight:bold;">Executive Educator | Principal Operations & Lean/Kaizen Strategist</span><br>
-      AyNova Academy — Global Executive Portal: <a href="https://aynovaacademy.github.io/AyNova-Academy/en/" style="color:#0284c7;">aynovaacademy.github.io/AyNova-Academy/en/</a><br>
-      CERN / Zenodo Research Record ORCID: <a href="https://orcid.org/0009-0008-3390-8150" style="color:#0284c7;">0009-0008-3390-8150</a><br>
-      <div style="margin-top:8px;"><img src="cid:aynova_gif" alt="AyNova Academy" style="max-width:420px;border:0;"></div>
-    </div>`;
-  } else {
-    // 🏛️ Firma 2: Corporate CERN, FUTURARCH™ & WEF UpLink (Tabella HTML + Banner CID + Disclaimer)
-    cidFile = "banner.png";
-    cidTag = "futurarch_banner";
-    sigHtml = `
-    <table cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;font-family:Calibri,Arial,sans-serif;font-size:10pt;color:#1e293b;border-top:2px solid #d97706;padding-top:10px;max-width:600px;">
-      <tr>
-        <td style="padding-bottom:8px;">
-          <b style="font-size:11.5pt;color:#0f172a;">Dott. José Sala</b><br>
-          <span style="color:#b45309;font-weight:bold;">Principal Strategist | Enterprise Systems Architect (AOM™) | Operations & Lean Advisor</span><br>
-          <span>CERN / Zenodo Global Record ORCID: <a href="https://orcid.org/0009-0008-3390-8150" style="color:#0369a1;text-decoration:none;">0009-0008-3390-8150</a></span><br>
-          <span>Official Portal: <a href="https://aynovaacademy.github.io/AyNova-Academy/en/" style="color:#0369a1;text-decoration:none;">https://aynovaacademy.github.io/AyNova-Academy/en/</a></span>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding-top:4px;padding-bottom:8px;">
-          <img src="cid:futurarch_banner" alt="FUTURARCH AOM Command Center" style="max-width:540px;height:auto;border:0;display:block;">
-        </td>
-      </tr>
-      <tr>
-        <td style="font-size:8pt;color:#64748b;line-height:1.3;border-top:1px solid #e2e8f0;padding-top:6px;">
-          CONFIDENTIALITY & IP NOTICE: This message and any attachments contain proprietary methodologies protected under CERN/Zenodo DOI & International Copyright (${DNA_REQ}). EU B2B Administrative & Invoicing Partner (MoR): Remotify.co OÜ (VAT EE102524840).
-        </td>
-      </tr>
-    </table>`;
-  }
-
-  const fullEmailHtml = `<div style="font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111827;">${bodyHtmlLines}${sigHtml}</div>`;
-  const psEmailArray = emails.map(e => `'${psEscape(e)}'`).join(",");
-  const psSubj = psEscape(subj);
-  const psHtml = psEscape(fullEmailHtml);
-  const psAtt = psEscape(attName);
-  const psCidFile = psEscape(cidFile);
-  const psCidTag = psEscape(cidTag);
-  const psOrigDate = psEscape(origDate);
-
-  // Script PowerShell Blocco Unico Riparato al 100% + Follow-Up Thread Nativo + TASK 1 Report Excel sul Desktop
-  const psScript = `$ErrorActionPreference = 'SilentlyContinue'
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-Write-Host "================================================================" -ForegroundColor Cyan
-Write-Host " AOM COMMAND CENTER - MOTORE OUTLOOK TWO-STAGE COMMIT" -ForegroundColor Yellow
-Write-Host "================================================================" -ForegroundColor Cyan
-
-function rel($o) {
-  if ($null -ne $o) {
-    try { [System.Runtime.InteropServices.Marshal]::ReleaseComObject($o) | Out-Null } catch {}
-  }
+function fmtIn(s){return s.replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/\*(.*?)\*/g,'<i>$1</i>');}
+function md2h(md){
+const lines=(md||'').split('\n');let h='',inL=false,inT=false;
+for(let i=0;i<lines.length;i++){
+let l=lines[i].trim();if(!l){if(inL){h+='</ul>';inL=false;}if(inT){h+='</tbody></table><br/>';inT=false;}continue;}
+if(l.startsWith('|')&&l.endsWith('|')){if(l.includes('---'))continue;const c=l.split('|').slice(1,-1).map(x=>x.trim());if(!inT){h+='<table><thead><tr>';c.forEach(x=>h+=`<th>${fmtIn(x)}</th>`);h+='</tr></thead><tbody>';inT=true;}else{h+='<tr>';c.forEach(x=>h+=`<td>${fmtIn(x)}</td>`);h+='</tr>';}continue;}else if(inT){h+='</tbody></table><br/>';inT=false;}
+if(l.startsWith('### ')){if(inL){h+='</ul>';inL=false;}h+=`<h3>${fmtIn(l.substring(4))}</h3>`;}else if(l.startsWith('## ')){if(inL){h+='</ul>';inL=false;}h+=`<h2>${fmtIn(l.substring(3))}</h2>`;}else if(l.startsWith('# ')){if(inL){h+='</ul>';inL=false;}h+=`<h1>${fmtIn(l.substring(2))}</h1>`;}else if(l.startsWith('- ')||l.startsWith('* ')||l.startsWith('• ')){if(!inL){h+='<ul>';inL=true;}h+=`<li>${fmtIn(l.substring(2))}</li>`;}else{if(inL){h+='</ul>';inL=false;}h+=`<p>${fmtIn(l)}</p>`;}
 }
-
-try {
-  $ol = [Runtime.InteropServices.Marshal]::GetActiveObject('Outlook.Application')
-} catch {
-  $ol = New-Object -ComObject Outlook.Application
+if(inL)h+='</ul>';if(inT)h+='</tbody></table>';return h;
 }
-$ns = $ol.GetNamespace('MAPI')
-$ns.Logon() | Out-Null
-
-$desk = [Environment]::GetFolderPath('Desktop')
-$workDir = $PSScriptRoot
-if (-not $workDir) { $workDir = $desk }
-
-function Send-Aom($mailItem) {
-  $mailItem.Save()
-  $eid = $mailItem.EntryID
-  rel $mailItem
-  Start-Sleep -Milliseconds 350
-  $fresh = $ns.GetItemFromID($eid)
-  try {
-    $fresh.Send()
-  } catch {
-    try {
-      $insp = $fresh.GetInspector
-      $insp.Activate()
-      Start-Sleep -Milliseconds 300
-      $fresh.Send()
-    } catch {
-      $fresh.Save()
-    }
-  }
-  rel $fresh
+function prepWord(rawH,col){
+const doc=new DOMParser().parseFromString(`<div>${rawH}</div>`,'text/html'),root=doc.body.firstChild,Q=(s,st)=>root.querySelectorAll(s).forEach(e=>e.setAttribute('style',FF+st));
+Q('h1',`font-size:17pt;font-weight:bold;color:#0f172a;margin:16pt 0 8pt;border-bottom:2pt solid ${col};padding-bottom:4pt`);
+Q('h2',`font-size:14pt;font-weight:bold;color:${col};margin:14pt 0 6pt;border-bottom:1.5pt solid #94a3b8;padding-bottom:3pt`);
+Q('h3,h4',`font-size:12pt;font-weight:bold;color:#1e40af;margin:10pt 0 4pt`);
+Q('p',`font-size:11pt;color:#1f2937;line-height:1.45;margin-bottom:8pt;text-align:justify`);
+root.querySelectorAll('table').forEach(t=>{t.setAttribute('border','1');t.setAttribute('cellspacing','0');t.setAttribute('cellpadding','7');t.setAttribute('style',`width:100%;border-collapse:collapse;border:1pt solid #94a3b8;margin:12pt 0;${FF}font-size:10pt`);t.querySelectorAll('tr').forEach((r,idx)=>{const isH=(idx===0||r.querySelectorAll('th').length>0);r.querySelectorAll('th,td').forEach(c=>c.setAttribute('style',isH?`background:${col};color:#fff;font-weight:bold;border:1pt solid ${col};padding:7pt`:`background:${idx%2===0?'#f8fafc':'#fff'};color:#1e293b;border:1pt solid #cbd5e1;padding:6pt`));});});
+return root.innerHTML;
 }
-
-$targets = @(${psEmailArray})
-$subj = '${psSubj}'
-$baseHtml = '${psHtml}'
-$attName = '${psAtt}'
-$cidFile = '${psCidFile}'
-$cidTag = '${psCidTag}'
-$isFU = $${isFU ? "true" : "false"}
-$origDate = '${psOrigDate}'
-
-# Ricerca file Banner/GIF e Allegato (prima nella cartella script, poi su Desktop)
-$cidPath = Join-Path $workDir $cidFile
-if (-not (Test-Path $cidPath)) { $cidPath = Join-Path $desk $cidFile }
-
-$attPath = ""
-if ($attName -ne "") {
-  $attPath = Join-Path $workDir $attName
-  if (-not (Test-Path $attPath)) { $attPath = Join-Path $desk $attName }
+function mkWord(tD,sT,edId,col,nF){
+const ed=$(edId),rawH=ed.innerHTML.trim(),rawT=ed.innerText.trim();if(!rawT){alert("Incolla prima il documento di Claude nel Passo 2!");return false;}
+const oggi=new Date().toLocaleDateString('it-IT'),base=(!rawH.includes('<p')&&!rawH.includes('<h')&&!rawH.includes('<table'))?md2h(rawT):rawH,corpo=prepWord(base,col);
+const cP=covB64?`<div style="text-align:center"><img src="file:///C:/AyNovaDoc/copertina_ufficiale.jpg" width="625" height="885" style="width:625px;height:885px;display:block;margin:0 auto"/></div><br clear="all" style="page-break-before:always;mso-break-type:section-break"/>`:"";
+const dH=`<html ${MW}><head><meta charset='utf-8'><title>${tD}</title><!-- ${IP_DNA} --><style>@page WordSection1{size:21cm 29.7cm;margin:1.3cm 1.6cm}div.WordSection1{page:WordSection1}body{${FF}font-size:11pt;color:#1f2937}</style></head><body><div class="WordSection1">${cP}<table border="1" cellspacing="0" cellpadding="14" style="width:100%;border-collapse:collapse;border:2pt solid ${col};background:#f8fafc;margin-bottom:18pt"><tr><td style="border:2pt solid ${col};padding:14pt"><div style="font-size:9.5pt;font-weight:bold;color:${col}">AYNOVA ACADEMY &amp; FUTURARCH™ – PROTECTED IP (CERN ORCID: 0009-0008-3390-8150)</div><div style="font-size:18pt;font-weight:bold;color:#0f172a;margin:5pt 0">${tD}</div><div style="font-size:11pt;color:#475569;margin-bottom:8pt">${sT}</div><div style="font-size:9pt;color:#64748b;border-top:1pt solid #cbd5e1;padding-top:6pt"><b>Autore &amp; Principal Strategist:</b> Dott. José Sala &nbsp;|&nbsp; <b>Data:</b> ${oggi}</div></td></tr></table>${corpo}<div style="margin-top:22pt;border-top:1.5pt solid ${col};padding-top:8pt;font-size:8.5pt;color:#64748b;text-align:center">© ${new Date().getFullYear()} Dott. José Sala – FUTURARCH™ Proprietary Architecture (CERN / Zenodo Global Record ORCID: 0009-0008-3390-8150). Vietata la riproduzione o distribuzione a terzi.</div></div></body></html>`;
+if(covB64){const b="----=_NextPart_AyNovaWord_"+new Date().getTime(),mht=`MIME-Version: 1.0\r\n${CT}multipart/related; boundary="${b}"\r\n\r\n--${b}\r\nContent-Location: file:///C:/AyNovaDoc/documento.htm\r\n${TE}quoted-printable\r\n${CT}text/html; charset="utf-8"\r\n\r\n${toQP(dH)}\r\n\r\n--${b}\r\nContent-Location: file:///C:/AyNovaDoc/copertina_ufficiale.jpg\r\n${TE}base64\r\n${CT}image/jpeg\r\n\r\n${wrapB64(covB64)}\r\n\r\n--${b}--\r\n`;dlBlob([mht],'application/msword',nF);}
+else dlBlob(['\ufeff',dH],'application/msword;charset=utf-8',nF);
+return true;
 }
-
-$repliedMap = @{}
-$repRows = @()
-
-if ($isFU) {
-  Write-Host "[FILTRO ANTI-GAFFE] Scansione ultime 300 email in Posta in Arrivo..." -ForegroundColor Cyan
-  $inbox = $ns.GetDefaultFolder(6)
-  $inItems = $inbox.Items
-  $inItems.Sort('[ReceivedTime]', $true)
-  $maxScan = 300
-  $cnt = 0
-  foreach ($it in $inItems) {
-    $cnt++
-    if ($cnt -gt $maxScan) { break }
-    try {
-      $sAddr = ""
-      $sAddr = $it.SenderEmailAddress
-      if ($sAddr -like '*/O=*' -or $sAddr -notlike '*@*') {
-        try {
-          $sAddr = $it.PropertyAccessor.GetProperty('http://schemas.microsoft.com/mapi/proptag/0x39FE001F')
-        } catch {}
-      }
-      if ($sAddr) {
-        $k = $sAddr.Trim().ToLower()
-        if (-not $repliedMap.ContainsKey($k)) {
-          $bPrev = ($it.Body -replace '[\\r\\n\\t]+', ' ').Trim()
-          if ($bPrev.Length -gt 120) { $bPrev = $bPrev.Substring(0, 120) + '...' }
-          $repliedMap[$k] = @{
-            Date = $it.ReceivedTime.ToString('dd/MM/yyyy HH:mm')
-            Subj = $it.Subject
-            Prev = $bPrev
-          }
-        }
-      }
-    } catch {}
-    rel $it
-  }
+function expW1(){const t=$('q1-titolo').value.trim()||"Dispensa Operativa B2B",s=$('q1-settore').value.trim()||"Operations";if(mkWord(t,`Playbook & Dispensa – Settore: ${s}`,'q1-output','#1e3a8a',`Dispensa_${t.toLowerCase().replace(/[^a-z0-9]+/g,'_').substring(0,30)}.doc`)){addHist(1,"📘 Q1 - Dispensa Word",t,{titolo:t,settore:s,formato:$('q1-formato').value,target:$('q1-target').value,note:$('q1-note').value,outputHtml:$('q1-output').innerHTML});toast("📄 Dispensa Word scaricata!");}}
+function smista7(){const raw=$('q3-raw-input').value.trim();if(!raw){alert("Incolla prima i 7 post!");return;}const p=raw.split(/===\s*GIORNO\s*[1-7][^=]*===/i).map(x=>x.trim()).filter(x=>x.length>0);for(let i=0;i<7;i++)posts[i]=p[i]||(i===0?raw:"");selD(0);updDays();const tema=$('q3-tema').value.trim()||"Piano 7 Post LinkedIn";addHist(3,"📱 Q3 - 7 Post LinkedIn",tema,{tema,cta:$('q3-cta').value,rawInput:raw,postSettimanali:[...posts]});toast("⚡ 7 Post smistati!");}
+function selD(idx){curDay=idx;$('q3-day-editor').value=posts[idx]||"";document.querySelectorAll('#days-bar .day-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));}
+function updP(){posts[curDay]=$('q3-day-editor').value;updDays();}
+function updDays(){document.querySelectorAll('#days-bar .day-btn').forEach((b,i)=>b.classList.toggle('has-content',!!(posts[i]&&posts[i].trim().length>5)));}
+async function cpP(){const t=$('q3-day-editor').value.trim();if(!t)return false;await navigator.clipboard.writeText(t);toast("📋 Post copiato!");return true;}
+async function cpLI(){if(await cpP())window.open('https://www.linkedin.com/feed/','_blank');}
+function expW4(){const t=$('q4-titolo').value.trim()||"Progetto Clima & Change Management",a=$('q4-area').value;if(mkWord(t,`Dossier ESG – Area: ${a}`,'q4-output','#047857',`Progetto_Clima.doc`)){addHist(4,"🌍 Q4 - Progetto Clima Word",t,{titolo:t,area:a,note:$('q4-note').value,outputHtml:$('q4-output').innerHTML});toast("📗 Dossier Clima Word scaricato!");}}
+function expX4(){
+const tit=$('q4-titolo').value.trim()||"Piano Decarbonizzazione, Lean Green & ESG",area=$('q4-area').value,note=$('q4-note').value.trim()||"Riduzione 20% CO2 e sprechi",oggi=new Date().toLocaleDateString('it-IT');
+addHist(4,"📊 Q4 - Cruscotto Excel Clima",tit,{titolo:tit,area,note,outputHtml:$('q4-output').innerHTML});
+const cant=[['ESG-01','1. Lean Energy & Picchi Elettrici','kWh/A',240000,0.28,0.42,0.18,4500],['ESG-02','2. Economia Circolare & Scarti','Kg/A',65000,1.45,1.85,0.22,3800],['ESG-03','3. Logistica & Flotte (Scope 1-2)','Litri/A',32000,1.72,2.64,0.16,2500],['ESG-04','4. Efficienza Termica & Calore','Smc/A',48000,0.95,1.98,0.20,3200],['ESG-05','5. Eco-Packaging (Scope 3)','Kg/A',28000,1.10,1.35,0.25,1800],['ESG-06','6. Paperless & Flussi Ufficio','Ore/A',1500,22.00,4.50,0.30,1200]];
+const ths=['ID','Cantiere Kaizen Green','U.M.','Consumo Annuo','Costo Unit. (€)','Costo Attuale (€)','Fattore CO2','CO2 Attuale (Ton)','% Riduz.','Risparmio (€/A)','CO2 Abbattuta (Ton)','Investimento (€)','Netto 1° Anno (€)','Payback (Mesi)','Cash Flow 3 Anni (€)'].map(h=>`<th class="th">${h}</th>`).join('');
+const righe=cant.map((c,i)=>{const r=i+6;return `<tr><td><b>${c[0]}</b></td><td><b>${c[1]}</b></td><td>${c[2]}</td><td class="in" x:num="${c[3]}">${c[3]}</td><td class="in" x:num="${c[4]}">${c[4]}</td><td class="ce" x:num x:fmla="=D${r}*E${r}">0</td><td class="in" x:num="${c[5]}">${c[5]}</td><td class="co" x:num x:fmla="=(D${r}*G${r})/1000">0</td><td class="in" x:num="${c[6]}">${(c[6]*100).toFixed(1)}%</td><td class="se" x:num x:fmla="=F${r}*I${r}">0</td><td class="co" x:num x:fmla="=H${r}*I${r}">0</td><td class="in" x:num="${c[7]}">${c[7]}</td><td class="se" x:num x:fmla="=J${r}-L${r}">0</td><td x:num x:fmla="=IF(J${r}>0,(L${r}/J${r})*12,0)">0</td><td class="se" x:num x:fmla="=(J${r}*3)-L${r}">0</td></tr>`;}).join('');
+const tots=['=SUM(F6:F11)','-','=SUM(H6:H11)','=AVERAGE(I6:I11)','=SUM(J6:J11)','=SUM(K6:K11)','=SUM(L6:L11)','=SUM(M6:M11)','=IF(J12>0,(L12/J12)*12,0)','=SUM(O6:O11)'].map(f=>f==='-'?`<td class="tot">-</td>`:`<td class="tot" x:num x:fmla="${f}">0</td>`).join('');
+const ex=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{${FF}font-size:10pt}table{border-collapse:collapse}.tb{background:#064e3b;color:#fff;font-size:14pt;font-weight:bold;padding:10px}.sb{background:#047857;color:#ecfdf5;font-weight:bold;padding:6px}.th{background:#0f172a;color:#fff;font-weight:bold;border:1px solid #334155;padding:6px;text-align:center}.in{background:#fef9c3;color:#1e3a8a;font-weight:bold;border:1px solid #94a3b8;text-align:right}.ce,.co,.se,.tot{font-weight:bold;border:1px solid #94a3b8;text-align:right}.ce{background:#f8fafc}.co{background:#ecfdf5;color:#065f46}.se{background:#dcfce7;color:#166534}.tot{background:#064e3b;color:#fff;border:2px solid #022c22}</style></head><body><table border="1"><tr><td colspan="15" class="tb">CRUSCOTTO DIREZIONALE CLIMA, DECARBONIZZAZIONE CO2 &amp; ROI ESG – DOTT. JOSÉ SALA</td></tr><tr><td colspan="15" class="sb">Progetto: ${tit} | Area: ${area} | Data: ${oggi}</td></tr><tr><td colspan="15"><b>Obiettivi:</b> ${note} (Celle GIALLE modificabili)</td></tr><tr><td colspan="15"></td></tr><tr>${ths}</tr>${righe}<tr><td colspan="5" class="tot" style="text-align:left">TOTALI DI PROGETTO</td>${tots}</tr><tr><td colspan="10" style="font-weight:bold">VALORIZZAZIONE CARBON CREDIT EU-ETS (€/Ton CO2):</td><td class="in" x:num="85">85,00</td><td colspan="3" style="font-weight:bold;text-align:right">BENEFICIO TOTALE ANNUO (OPERATIVO + CO2):</td><td class="se" x:num x:fmla="=J12+(K12*K13)">0</td></tr></table></body></html>`;
+dlBlob(['\ufeff',ex],'application/vnd.ms-excel;charset=utf-8','Cruscotto_Clima_ESG.xls');toast("📊 Cruscotto Excel Clima scaricato!");
 }
-
-$sentFolder = $ns.GetDefaultFolder(5)
-
-$idx = 0
-foreach ($rcp in $targets) {
-  $idx++
-  $cleanRcp = $rcp.Trim()
-  $lowRcp = $cleanRcp.ToLower()
-  Write-Host ("[{0}/{1}] Elaborazione: {2}" -f $idx, $targets.Count, $cleanRcp) -ForegroundColor White
-
-  if ($isFU -and $repliedMap.ContainsKey($lowRcp)) {
-    $inf = $repliedMap[$lowRcp]
-    Write-Host "   -> SALTATO (Ha gia' risposto il $($inf.Date))" -ForegroundColor Green
-    $repRows += [PSCustomObject]@{
-      Email = $cleanRcp
-      Stato = "HA GIA' RISPOSTO (NON SOLLECITATO)"
-      Color = "#d1fae5"
-      DataOra = $inf.Date
-      Oggetto = $inf.Subj
-      Anteprima = $inf.Prev
-    }
-    continue
-  }
-
-  $finalHtml = $baseHtml
-
-  if ($isFU) {
-    # Ricerca della prima email in Posta Inviata per creare il Thread Nativo
-    $origThread = ""
-    try {
-      $sItems = $sentFolder.Items
-      $sItems.Sort('[SentOn]', $true)
-      $sCnt = 0
-      foreach ($sIt in $sItems) {
-        $sCnt++
-        if ($sCnt -gt 400) { break }
-        if ($sIt.To -like "*$cleanRcp*") {
-          $sDate = $sIt.SentOn.ToString('dd/MM/yyyy HH:mm')
-          $sSubj = $sIt.Subject
-          $sHtml = $sIt.HTMLBody
-          $origThread = "<br><hr style='border:none;border-top:1px solid #cbd5e1;margin:18px 0 10px 0;'><div style='font-family:Calibri,Arial,sans-serif;font-size:10pt;color:#475569;'><b>Da:</b> Dott. José Sala<br><b>Inviato:</b> $sDate<br><b>A:</b> $cleanRcp<br><b>Oggetto:</b> $sSubj</div><blockquote style='margin:10px 0 0 8px;padding-left:10px;border-left:2px solid #94a3b8;color:#334155;'>$sHtml</blockquote>"
-          rel $sIt
-          break
-        }
-        rel $sIt
-      }
-    } catch {}
-    if ($origThread -ne "") {
-      $finalHtml = $baseHtml + $origThread
-    }
-  }
-
-  $m = $ol.CreateItem(0)
-  $m.To = $cleanRcp
-  $m.Subject = $subj
-
-  # REGOLA CRITICA: HTMLBody impostato PRIMA di Attachments e PropertyAccessor
-  $m.HTMLBody = $finalHtml
-
-  if (Test-Path $cidPath) {
-    $attCid = $m.Attachments.Add($cidPath)
-    $attCid.PropertyAccessor.SetProperty('http://schemas.microsoft.com/mapi/proptag/0x3712001F', $cidTag)
-    rel $attCid
-  }
-
-  if ($attPath -ne "" -and (Test-Path $attPath)) {
-    $attDoc = $m.Attachments.Add($attPath)
-    rel $attDoc
-  }
-
-  Send-Aom $m
-  Write-Host "   -> INVIATA CON SUCCESSO!" -ForegroundColor Yellow
-
-  if ($isFU) {
-    $repRows += [PSCustomObject]@{
-      Email = $cleanRcp
-      Stato = "SOLLECITO INVIATO OGGI (IN THREAD)"
-      Color = "#fef3c7"
-      DataOra = (Get-Date).ToString('dd/MM/yyyy HH:mm')
-      Oggetto = $subj
-      Anteprima = "Sollecito B2B inviato in calce alla prima comunicazione del $origDate"
-    }
-  }
-
-  Start-Sleep -Seconds 2
-}
-
-if ($isFU) {
-  $tsFile = (Get-Date).ToString('yyyyMMdd_HHmm')
-  $repPath = Join-Path $desk "Report_Risposte_FollowUp_AOM_$tsFile.xls"
-  $htmlRep = "<html><head><meta charset='UTF-8'></head><body style='font-family:Calibri,Arial,sans-serif;'>"
-  $htmlRep += "<h2 style='color:#0f172a;'>AOM™ COMMAND CENTER — REPORT RISPOSTE & SOLLECITI B2B ($tsFile)</h2>"
-  $htmlRep += "<table border='1' cellspacing='0' cellpadding='6' style='border-collapse:collapse;width:100%;font-size:11pt;'>"
-  $htmlRep += "<tr style='background:#0f172a;color:#ffffff;font-weight:bold;'><th>Email Destinatario</th><th>Stato Operativo</th><th>Data / Ora</th><th>Oggetto</th><th>Anteprima Messaggio (120 char)</th></tr>"
-  foreach ($r in $repRows) {
-    $htmlRep += "<tr style='background:$($r.Color);'><td><b>$($r.Email)</b></td><td><b>$($r.Stato)</b></td><td>$($r.DataOra)</td><td>$($r.Oggetto)</td><td>$($r.Anteprima)</td></tr>"
-  }
-  $htmlRep += "</table></body></html>"
-  [System.IO.File]::WriteAllText($repPath, $htmlRep, [System.Text.Encoding]::UTF8)
-  Write-Host "================================================================" -ForegroundColor Green
-  Write-Host " TASK 1 COMPLETATA: Report Excel salvato sul Desktop!" -ForegroundColor Green
-  Write-Host " Apertura automatica di: $repPath" -ForegroundColor Yellow
-  Write-Host "================================================================" -ForegroundColor Green
-  Start-Process $repPath
-}
-
-Write-Host "Operazione completata." -ForegroundColor Green
-Start-Sleep -Seconds 3
-`;
-
-  // Codifica Base64 UTF-16LE per eseguire PowerShell da un unico file .BAT senza file temporanei bloccati
-  const utf16leBytes = [];
-  for (let i = 0; i < psScript.length; i++) {
-    const code = psScript.charCodeAt(i);
-    utf16leBytes.push(code & 0xff, (code >> 8) & 0xff);
-  }
-  let binStr = "";
-  for (let i = 0; i < utf16leBytes.length; i++) {
-    binStr += String.fromCharCode(utf16leBytes[i]);
-  }
-  const b64 = btoa(binStr);
-
-  const batContent = `@echo off\r\nchcp 65001 >nul\r\ncd /d "%~dp0"\r\necho Avvio Motore Outlook AOM Command Center...\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand ${b64}\r\n`;
-
-  const blob = new Blob([batContent], { type: "application/bat" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = isFU ? "LANCIA_SOLLECITO_AOM_REPORT_EXCEL.bat" : "LANCIA_BLOCCO_OUTLOOK_AOM.bat";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-}
-
-function cleanQ2() {
-  document.getElementById("q2_campName").value = "";
-  document.getElementById("q2_to").value = "";
-  document.getElementById("q2_subj").value = "";
-  document.getElementById("q2_origDate").value = "";
-  document.getElementById("q2_body").value = "";
-}
-
-function saveQ2AndClean() {
-  saveTask("Q2", true);
-}
-
-function prepFU(idx) {
-  const hist = JSON.parse(localStorage.getItem("aom_history") || "[]");
-  const item = hist[idx];
-  if (!item) return;
-
-  const origSubj = (item.subj || item.title || "Cruscotto Direzionale AOM™ Zero-Server").replace(/^RE:\s*/i, "");
-  const origDate = item.ts ? item.ts.split(",")[0] : "giorni scorsi";
-
-  document.getElementById("q2_campName").value = "FOLLOW-UP: " + (item.title || origSubj);
-  document.getElementById("q2_to").value = item.to || "";
-  document.getElementById("q2_subj").value = "RE: " + origSubj;
-  document.getElementById("q2_origDate").value = origDate;
-  if (item.att) document.getElementById("q2_att").value = item.att;
-  if (item.sig) document.getElementById("q2_sig").value = item.sig;
-
-  document.getElementById("q2_body").value =
-`Gentile Direzione,
-
-riprendo brevemente la mia comunicazione inviata in data ${origDate} (che trova riportata qui sotto in calce) relativa al Cruscotto Direzionale AOM™ Zero-Server per l'automazione nativa di Office 365 senza canoni SaaS.
-
-Comprendendo i ritmi operativi, Le chiedo semplicemente se può essere di Suo interesse valutare lo strumento in una rapida Demo live di 10 minuti su Teams questa settimana, così da mostrarLe il funzionamento pratico sui vostri flussi.
-
-Un cordiale saluto,`;
-
-  document.getElementById("boxQ2").scrollIntoView({ behavior: "smooth" });
-}
-
-/* ============================================================================
-   6. QUADRANTE 3: PIANO EDITORIALE LINKEDIN 7 GIORNI (LUN-DOM)
-   ============================================================================ */
-const DAYS_LABELS = ["LUNEDÌ", "MARTEDÌ", "MERCOLEDÌ", "GIOVEDÌ", "VENERDÌ", "SABATO", "DOMENICA"];
-
-function copyLI(dayIdx) {
-  const txt = document.getElementById("li_" + dayIdx).value.trim();
-  if (!txt) { alert("Il box di " + DAYS_LABELS[dayIdx] + " è vuoto."); return; }
-  navigator.clipboard.writeText(txt);
-  alert("✅ Post di " + DAYS_LABELS[dayIdx] + " copiato negli appunti!\n(Ricorda: pubblicalo su LinkedIn e dopo 2-3 minuti incolla il 1° Commento con il pulsante '💬 1° Commento AyNova').");
-}
-
-function copyLIComment(dayIdx) {
-  const commentTxt = `Per approfondire l'architettura Zero-Server, i paper depositati su CERN/Zenodo (ORCID 0009-0008-3390-8150) e i programmi Executive per le imprese: https://aynovaacademy.github.io/AyNova-Academy/en/`;
-  navigator.clipboard.writeText(commentTxt);
-  alert("💬 1° Commento Strategico (con link AyNova Academy & CERN/Zenodo) copiato negli appunti!");
-}
-
-function exportQ3Word() {
-  const topic = document.getElementById("q3_topic").value.trim() || "Piano Editoriale Settimanale LinkedIn";
-  let html = "";
-  for (let i = 0; i < 7; i++) {
-    const p = (document.getElementById("li_" + i).value || "").trim().replace(/\n/g, "<br>");
-    html += `<div style="border:1px solid #cbd5e1;border-left:4px solid #7c3aed;padding:10px;margin-bottom:12px;">
-      <h3 style="margin:0 0 6px 0;color:#5b21b6;">📅 ${DAYS_LABELS[i]}</h3>
-      <div>${p || "<i>Non compilato</i>"}</div>
-      <div style="margin-top:8px;font-size:9.5pt;color:#475569;background:#f8fafc;padding:6px;">
-        <b>1° Commento (da inserire dopo 2-3 min):</b> https://aynovaacademy.github.io/AyNova-Academy/en/
-      </div>
-    </div>`;
-  }
-  downloadWordDoc("Piano_7_Post_LinkedIn_AOM.doc", "PIANO EDITORIALE LINKEDIN 7 GIORNI (LUN-DOM)", topic, html);
-}
-
-function clearQ3() {
-  document.getElementById("q3_topic").value = "";
-  for (let i = 0; i < 7; i++) document.getElementById("li_" + i).value = "";
-}
-
-/* ============================================================================
-   7. QUADRANTE 4: DOSSIER CLIMA/ESG + SIMULATORE CPQ & CONTRATTO MoR ESTONIA
-   ============================================================================ */
-function exportQ4Word() {
-  const title = document.getElementById("q4_title").value.trim() || "Dossier Esecutivo Clima, ESG & Operations";
-  const org = document.getElementById("q4_org").value.trim() || "Executive Board";
-  const body = document.getElementById("q4_body").value.trim();
-  if (!body) { alert("Inserisci o genera il contenuto del Dossier nel Quadrante 4."); return; }
-  const html = formatBodyWithTablesToHTML(body);
-  downloadWordDoc("Dossier_ESG_AOM_" + Date.now() + ".doc", title, "Destinatario: " + org, html);
-}
-
-function clearQ4() {
-  document.getElementById("q4_title").value = "";
-  document.getElementById("q4_org").value = "";
-  document.getElementById("q4_body").value = "";
-}
-
-function calcCPQ() {
-  const days = Math.max(1, parseInt(document.getElementById("cpq_days").value || "1", 10));
-  const rate = Math.max(0, parseFloat(document.getElementById("cpq_rate").value || "1200"));
-  const bonus = (document.getElementById("cpq_bonus").value || "").trim().toUpperCase();
-
-  const gross = days * rate;
-  const discount = (bonus === "FIRSTFREE" && days >= 1) ? rate : 0;
-  const net = Math.max(0, gross - discount);
-
-  const fmt = n => n.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  document.getElementById("cpq_total_box").innerHTML =
-    `Lordo: € ${fmt(gross)} ${discount > 0 ? "| Bonus FIRSTFREE (1ª gg Omaggio): -€ " + fmt(discount) : ""} | <b>Imponibile Netto B2B: € ${fmt(net)}</b> | IVA 0% (Reverse Charge UE Art. 17 / TD17) | <b>Totale Bonifico SEPA Anticipato: € ${fmt(net)}</b>`;
-
-  return { days, rate, bonus, gross, discount, net, fmt };
-}
-
-function exportCPQWord() {
-  const c = calcCPQ();
-  const client = document.getElementById("cpq_client").value.trim() || "Spett.le Azienda Cliente";
-  const piva = document.getElementById("cpq_piva").value.trim() || "N/D";
-  const addr = document.getElementById("cpq_addr").value.trim() || "Sede Legale Cliente";
-  const desc = document.getElementById("cpq_desc").value.trim();
-
-  const html = `
-    <p><b>DESTINATARIO OFFERTA B2B:</b><br>
-    Ragione Sociale: <b>${client}</b> | P.IVA / VAT: <b>${piva}</b> | Sede: ${addr}</p>
-    <h3 style="color:#0f172a;border-bottom:1px solid #d97706;">PROSPETTO ECONOMICO CPQ — LICENZA CRUSCOTTO AOM™ & EXECUTIVE ADVISORY</h3>
-    <table border="1" cellspacing="0" cellpadding="8" style="width:100%;border-collapse:collapse;margin:12px 0;">
-      <tr style="background:#0f172a;color:#fff;font-weight:bold;">
-        <th>Descrizione Fornitura</th><th>Giornate / Unità</th><th>Tariffa Unitaria</th><th>Totale</th>
-      </tr>
-      <tr>
-        <td>${desc}</td>
-        <td align="center">${c.days}</td>
-        <td align="right">€ ${c.fmt(c.rate)}</td>
-        <td align="right">€ ${c.fmt(c.gross)}</td>
-      </tr>
-      ${c.discount > 0 ? `<tr style="color:#059669;font-weight:bold;"><td colspan="3">Applicazione Codice Promo Executive FIRSTFREE (1ª Giornata Omaggio)</td><td align="right">- € ${c.fmt(c.discount)}</td></tr>` : ""}
-      <tr style="background:#fef3c7;font-weight:bold;font-size:12pt;">
-        <td colspan="3">TOTALE IMPONIBILE NETTO (IVA 0% Reverse Charge Intra-UE Art. 17 / TD17)</td>
-        <td align="right">€ ${c.fmt(c.net)}</td>
-      </tr>
-    </table>
-    <p><b>COORDINATE DI FATTURAZIONE E BONIFICO SEPA (MERCHANT OF RECORD UE):</b><br>
-    Ente Fatturante: <b>Remotify.co OÜ</b> (Tallinn, Estonia) — P.IVA VIES: <b>EE102524840</b><br>
-    IBAN Bonifico SEPA: <b>LU94 4080 0000 5219 5203</b> — BIC/SWIFT: <b>BCIRLULL</b><br>
-    Regime Fiscale: <b>Inversione Contabile / Reverse Charge IVA 0% (Codice TD17)</b><br>
-    Condizioni di Pagamento: <b>100% Anticipato all'ordine ex art. 1460 c.c.</b></p>`;
-
-  downloadWordDoc("Preventivo_CPQ_AOM_" + client.replace(/\s+/g, "_") + ".doc", "PREVENTIVO ESECUTIVO B2B (CPQ)", "Rif. Cliente: " + client, html);
-}
-
-function exportMoRWord() {
-  const c = calcCPQ();
-  const client = document.getElementById("cpq_client").value.trim() || "___________________________";
-  const piva = document.getElementById("cpq_piva").value.trim() || "________________";
-  const addr = document.getElementById("cpq_addr").value.trim() || "___________________________";
-  const desc = document.getElementById("cpq_desc").value.trim();
-
-  const html = `
-    <p><b>TRA</b><br>
-    <b>Dott. José Sala</b> (ORCID: 0009-0008-3390-8150), rappresentato ai fini amministrativi, fiscali e di incasso B2B dal Merchant of Record europeo <b>Remotify.co OÜ</b>, con sede legale in Tallinn (Estonia), P.IVA VIES <b>EE102524840</b> (di seguito "Fornitore / Principal Architect");</p>
-    <p><b>E</b><br>
-    La società <b>${client}</b>, con sede legale in <b>${addr}</b>, P.IVA / Codice Fiscale <b>${piva}</b>, in persona del legale rappresentante pro-tempore (di seguito "Committente").</p>
-
-    <h3 style="color:#0f172a;border-bottom:1px solid #d97706;">ART. 1 — OGGETTO DELL'INCARICO E LICENZA D'USO AOM™</h3>
-    <p>Il presente contratto regola l'erogazione della fornitura: <b>${desc}</b> per complessive <b>${c.days} giornate/unità</b>. Al Committente viene concessa una licenza d'uso interna, non esclusiva e non trasferibile, del Cruscotto AOM™ Command Center Zero-Server personalizzato.</p>
-
-    <h3 style="color:#0f172a;border-bottom:1px solid #d97706;">ART. 2 — CORRISPETTIVO, REGIME IVA REVERSE CHARGE E PAGAMENTO ANTICIPATO (ART. 1460 C.C.)</h3>
-    <p>Il corrispettivo complessivo netto pattuito è pari a <b>€ ${c.fmt(c.net)}</b> (oltre IVA 0% in regime di Inversione Contabile / Reverse Charge Intra-UE ex Art. 17 DPR 633/72 — Codice SDI <b>TD17</b> tramite fattura emessa da <b>Remotify.co OÜ - P.IVA EE102524840</b>).<br>
-    Ai sensi dell'<b>art. 1460 c.c.</b>, il pagamento avviene nella misura del <b>100% anticipato</b> prima del rilascio del codice e dell'avvio operativo, tramite Bonifico Bancario SEPA su:<br>
-    <b>Beneficiario:</b> Remotify.co OÜ | <b>IBAN:</b> LU94 4080 0000 5219 5203 | <b>BIC/SWIFT:</b> BCIRLULL.</p>
-
-    <h3 style="color:#0f172a;border-bottom:1px solid #d97706;">ART. 3 — TUTELA PROPRIETÀ INTELLETTUALE E CLAUSOLA PENALE IRRIDUCIBILE (€ 250.000,00)</h3>
-    <p>Il codice sorgente, l'architettura AOM™ Zero-Server, gli script PowerShell e il DNA crittografico (<b>${DNA_REQ}</b>) depositati presso CERN/Zenodo restano di proprietà intellettuale esclusiva del Dott. José Sala. È fatto divieto assoluto al Committente di copiare, decompilare, rivendere, cedere a terzi o rimuovere i sigilli crittografici del software.<br>
-    In caso di violazione anche parziale del presente articolo, il Committente sarà tenuto al pagamento immediato, a titolo di <b>Clausola Penale irriducibile ex art. 1382 c.c.</b> (espressamente concordata come congrua e non soggetta a riduzione), dell'importo di <b>€ 250.000,00 (duecentocinquantamila/00 Euro)</b>, fatto salvo il risarcimento del maggior danno.</p>
-
-    <br><table style="width:100%;margin-top:24px;">
-      <tr>
-        <td style="width:50%;">Luogo e Data: ____________________<br><br><b>Per il Fornitore (Dott. José Sala / MoR Remotify.co OÜ)</b><br><br>_______________________________</td>
-        <td style="width:50%;">Per accettazione integrale (inclusi Artt. 2 e 3 ex artt. 1341-1342 e 1382 c.c.):<br><br><b>Il Committente (${client})</b><br><br>_______________________________</td>
-      </tr>
-    </table>`;
-
-  downloadWordDoc("Lettera_Incarico_MoR_Remotify_" + client.replace(/\s+/g, "_") + ".doc", "LETTERA D'INCARICO B2B & LICENZA AOM™", "Tutela Legale & Fiscale MoR Remotify.co OÜ (EE102524840)", html);
-}
-
-/* ============================================================================
-   8. REGISTRO STORICO CAMPAGNE & BACKUP/RESTORE .JSON
-   ============================================================================ */
-function saveTask(quad, andClean) {
-  const hist = JSON.parse(localStorage.getItem("aom_history") || "[]");
-  const ts = new Date().toLocaleString("it-IT");
-  let item = { ts, quad };
-
-  if (quad === "Q1") {
-    item.title = document.getElementById("q1_title").value.trim() || "Dispensa Q1";
-    item.detail = document.getElementById("q1_mod").value.trim();
-    item.body = document.getElementById("q1_body").value;
-    if (andClean) clearQ1();
-  } else if (quad === "Q2") {
-    const toVal = document.getElementById("q2_to").value.trim();
-    const count = toVal ? toVal.split(/[\s,;]+/).filter(x => x.includes("@")).length : 0;
-    item.title = document.getElementById("q2_campName").value.trim() || document.getElementById("q2_subj").value.trim() || "Campagna Email B2B";
-    item.subj = document.getElementById("q2_subj").value.trim();
-    item.to = toVal;
-    item.att = document.getElementById("q2_att").value.trim();
-    item.sig = document.getElementById("q2_sig").value;
-    item.body = document.getElementById("q2_body").value;
-    item.detail = count + " destinatari | Oggetto: " + item.subj;
-    if (andClean) cleanQ2();
-  } else if (quad === "Q3") {
-    item.title = document.getElementById("q3_topic").value.trim() || "Piano 7 Post LinkedIn";
-    item.days = [];
-    for (let i = 0; i < 7; i++) item.days.push(document.getElementById("li_" + i).value);
-    item.detail = "7 Post Settimanali (LUN-DOM)";
-    if (andClean) clearQ3();
-  } else if (quad === "Q4") {
-    item.title = document.getElementById("q4_title").value.trim() || "Dossier Clima & CPQ";
-    item.org = document.getElementById("q4_org").value.trim();
-    item.body = document.getElementById("q4_body").value;
-    item.detail = "Target: " + item.org;
-    if (andClean) clearQ4();
-  }
-
-  hist.unshift(item);
-  localStorage.setItem("aom_history", JSON.stringify(hist));
-  renderHistory();
-}
-
-function renderHistory() {
-  const tbody = document.getElementById("histBody");
-  if (!tbody) return;
-  const hist = JSON.parse(localStorage.getItem("aom_history") || "[]");
-  if (hist.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">Nessuna campagna o task salvata nello storico locale.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = hist.map((h, i) => `
-    <tr>
-      <td>${h.ts}</td>
-      <td><span class="badge">${h.quad}</span></td>
-      <td><b>${h.title || "-"}</b></td>
-      <td style="max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${h.detail || "-"}</td>
-      <td>
-        <div class="btn-row" style="margin:0;">
-          ${h.quad === "Q2" ? `<button type="button" class="btn btn-orange" style="padding:4px 9px;font-size:11px;" onclick="prepFU(${i})">🔄 Follow-Up</button>` : ""}
-          <button type="button" class="btn btn-dark" style="padding:4px 9px;font-size:11px;" onclick="loadHist(${i})">📂 Ricarica</button>
-          <button type="button" class="btn btn-red" style="padding:4px 9px;font-size:11px;" onclick="delHist(${i})">🗑️</button>
-        </div>
-      </td>
-    </tr>
-  `).join("");
-}
-
-function loadHist(idx) {
-  const hist = JSON.parse(localStorage.getItem("aom_history") || "[]");
-  const h = hist[idx];
-  if (!h) return;
-
-  if (h.quad === "Q1") {
-    document.getElementById("q1_title").value = h.title || "";
-    document.getElementById("q1_mod").value = h.detail || "";
-    document.getElementById("q1_body").value = h.body || "";
-    document.getElementById("boxQ1").scrollIntoView({ behavior: "smooth" });
-  } else if (h.quad === "Q2") {
-    document.getElementById("q2_campName").value = h.title || "";
-    document.getElementById("q2_to").value = h.to || "";
-    document.getElementById("q2_subj").value = h.subj || "";
-    document.getElementById("q2_att").value = h.att || "Dashboard.pdf";
-    document.getElementById("q2_sig").value = h.sig || "2";
-    document.getElementById("q2_body").value = h.body || "";
-    document.getElementById("boxQ2").scrollIntoView({ behavior: "smooth" });
-  } else if (h.quad === "Q3") {
-    document.getElementById("q3_topic").value = h.title || "";
-    if (Array.isArray(h.days)) {
-      for (let i = 0; i < 7; i++) document.getElementById("li_" + i).value = h.days[i] || "";
-    }
-    document.getElementById("boxQ3").scrollIntoView({ behavior: "smooth" });
-  } else if (h.quad === "Q4") {
-    document.getElementById("q4_title").value = h.title || "";
-    document.getElementById("q4_org").value = h.org || "";
-    document.getElementById("q4_body").value = h.body || "";
-    document.getElementById("boxQ4").scrollIntoView({ behavior: "smooth" });
-  }
-}
-
-function delHist(idx) {
-  const hist = JSON.parse(localStorage.getItem("aom_history") || "[]");
-  hist.splice(idx, 1);
-  localStorage.setItem("aom_history", JSON.stringify(hist));
-  renderHistory();
-}
-
-function clearAllHistory() {
-  if (!confirm("Vuoi davvero svuotare tutto il Registro Storico Campagne?")) return;
-  localStorage.removeItem("aom_history");
-  renderHistory();
-}
-
-function exportBackupJSON() {
-  const payload = {
-    version: "2027.22-AOM-FINAL",
-    dna: DNA_REQ,
-    exportedAt: new Date().toISOString(),
-    aom_history: JSON.parse(localStorage.getItem("aom_history") || "[]"),
-    aom_sec_log: JSON.parse(localStorage.getItem("aom_sec_log") || "[]")
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "AOM_Backup_" + new Date().toISOString().slice(0, 10) + ".json";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-}
-
-function importBackupJSON(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    try {
-      const data = JSON.parse(ev.target.result);
-      if (Array.isArray(data.aom_history)) {
-        localStorage.setItem("aom_history", JSON.stringify(data.aom_history));
-      }
-      if (Array.isArray(data.aom_sec_log)) {
-        localStorage.setItem("aom_sec_log", JSON.stringify(data.aom_sec_log));
-      }
-      renderHistory();
-      renderSecLog();
-      alert("✅ Backup .JSON ripristinato con successo!");
-    } catch (err) {
-      alert("⚠️ File .JSON non valido.");
-    }
-  };
-  reader.readAsText(file);
-}
-
-/* ============================================================================
-   9. INIZIALIZZAZIONE AL CARICAMENTO DELLA PAGINA
-   ============================================================================ */
-window.addEventListener("DOMContentLoaded", () => {
-  chkIP();
-  updateAIBadge();
-  calcCPQ();
-  renderHistory();
-  renderSecLog();
-});
+function expJ(){const s={versione:"2027.21-AOM-FINAL",timestamp:new Date().toISOString(),copertinaWordBase64:covB64,archivioStorico:histArr,registroAccessi:logArr};dlBlob([JSON.stringify(s,null,2)],'application/json',`Backup_Command_Center_Jose_Sala_${new Date().toISOString().slice(0,10)}.json`);toast("💾 Backup JSON esportato!");}
+function impJ(event){const f=event.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const s=JSON.parse(e.target.result);if(s.copertinaWordBase64!==undefined){covB64=s.copertinaWordBase64;LS(K_COV,covB64||"");updCovBtn();}if(Array.isArray(s.archivioStorico)){histArr=s.archivioStorico;LS(K_HIST,JSON.stringify(histArr));drawHist();}if(Array.isArray(s.registroAccessi)){logArr=s.registroAccessi;LS(K_ACC,JSON.stringify(logArr));drawLog();}toast("✅ Archivio JSON ripristinato!");}catch(err){alert("File JSON non valido.");}};r.readAsText(f);}
+window.addEventListener('DOMContentLoaded',()=>{resetAll();const sc=LS(K_COV);if(sc&&sc.length>100)covB64=sc;try{const p=JSON.parse(LS(K_HIST));if(Array.isArray(p))histArr=p;}catch(e){}try{const pa=JSON.parse(LS(K_ACC));if(Array.isArray(pa))logArr=pa;}catch(e){}updCovBtn();updKeyBtn();drawHist();drawLog();});
 </script>
 </body>
 </html>
